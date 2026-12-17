@@ -37,5 +37,9 @@ const items = [
   { name: "transactions", icon: "lucide:arrow-left-right", label: "nav.transactions" },
 ] as const;
 
-const isActive = (name: string) => String(baseName(route) ?? '').split('-')[0] === name;
+// the page itself, or one of its sub-pages (e.g. "overtime" is active on "overtime-new" and "overtime-id")
+const isActive = (name: string) => {
+  const current = String(baseName(route) ?? "");
+  return current === name || current.startsWith(`${name}-`);
+};
 </script>

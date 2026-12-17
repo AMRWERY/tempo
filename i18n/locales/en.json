@@ -216,20 +216,6 @@
   "leave": {
     "subtitle": "Track your personal leave categories, units, and manual balance movements.",
     "addType": "Add leave type",
-    "totals": "Totals per unit",
-    "total": {
-      "days": "Total available (day-based leave)",
-      "hours": "Total available (hour-based leave)"
-    },
-    "totalShort": {
-      "days": "Total (Days)",
-      "hours": "Total (Hours)"
-    },
-    "totalNote": {
-      "days": "Only day-unit balances combined",
-      "hours": "Kept separate from days"
-    },
-    "typeCount": "{n} types | {n} type | {n} types",
     "units": {
       "days": "days",
       "hours": "hours"

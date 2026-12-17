@@ -1,11 +1,9 @@
 import type {
   LeaveMovementInput,
   LeaveStats,
-  LeaveTotal,
   LeaveType,
   LeaveTypeCreateInput,
   LeaveTypeInput,
-  LeaveUnit,
 } from "~/types";
 
 const round = (n: number) => Math.round(n * 1000) / 1000;
@@ -40,16 +38,6 @@ export const useLeaveStore = defineStore("leave", () => {
       available: round(rows.reduce((s, t) => s + t.amount, 0)),
     };
   };
-
-  /** One total per unit: days and hours are never added together. */
-  const totals = computed<LeaveTotal[]>(() =>
-    (["days", "hours"] as LeaveUnit[])
-      .map((unit) => {
-        const ofUnit = types.value.filter((x) => x.unit === unit);
-        return { unit, count: ofUnit.length, total: round(ofUnit.reduce((s, x) => s + statsOf(x.id).available, 0)) };
-      })
-      .filter((g) => g.count > 0),
-  );
 
   const flash = (id: string) => {
     lastChangedId.value = id;
@@ -86,5 +74,5 @@ export const useLeaveStore = defineStore("leave", () => {
     loaded.value = false;
   }
 
-  return { types, totals, loaded, lastChangedId, load, statsOf, hasTransactions, addType, updateType, record, nameOf, reset };
+  return { types, loaded, lastChangedId, load, statsOf, hasTransactions, addType, updateType, record, nameOf, reset };
 });

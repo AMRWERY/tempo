@@ -38,9 +38,3 @@ export interface LeaveStats {
   adjustments: number;
   available: number;
 }
-
-export interface LeaveTotal {
-  unit: LeaveUnit;
-  count: number;
-  total: number;
-}

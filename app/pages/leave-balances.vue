@@ -23,6 +23,10 @@ const remainingDays = computed(() => Math.max(0, WORK.annualLeaveDays - usedThis
 const usedPct = computed(() => Math.min(100, (usedThisYear.value / WORK.annualLeaveDays) * 100));
 const remainingShown = useAnimatedNumber(remainingDays);
 
+const PER_PAGE = 10;
+const page = ref(1);
+const pagedTypes = computed(() => store.types.slice((page.value - 1) * PER_PAGE, page.value * PER_PAGE));
+
 const typeOpen = ref(false);
 const editingType = ref<LeaveType | null>(null);
 const openType = (type: LeaveType | null = null) => {
@@ -80,23 +84,6 @@ const actions = [
     <VEmptyState v-else-if="!store.types.length" icon="lucide:calendar-check" :title="$t('leave.empty.title')" :body="$t('leave.empty.body')" />
 
     <template v-else>
-      <!-- Totals are per unit: days and hours are never added together. -->
-      <section class="grid grid-cols-2 gap-4" :aria-label="$t('leave.totals')">
-        <div v-for="g in store.totals" :key="g.unit" class="enter-up rounded-card border border-border bg-surface p-4 sm:p-5">
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="text-[13px] font-medium text-text-muted">
-              <span class="max-sm:hidden">{{ $t(`leave.total.${g.unit}`) }}</span>
-              <span class="sm:hidden">{{ $t(`leave.totalShort.${g.unit}`) }}</span>
-            </h2>
-            <span class="numeric max-sm:hidden rounded-full bg-surface-muted px-2.5 py-1 text-xs font-medium text-text-muted">{{ $t("leave.typeCount", g.count, { named: { n: fmt.number(g.count) } }) }}</span>
-          </div>
-          <div class="mt-3 flex flex-wrap items-end justify-between gap-x-3">
-            <p class="numeric text-2xl font-bold text-positive sm:text-3xl"><animated-value :value="g.total" :format="(n: number) => view.value(n, g.unit)" /></p>
-            <p class="pb-1 text-xs text-info max-sm:hidden">{{ $t(`leave.totalNote.${g.unit}`) }}</p>
-          </div>
-        </div>
-      </section>
-
       <section class="enter-up rounded-card border border-border bg-surface p-4 sm:p-5" :aria-label="$t('work.annualTitle')">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -112,7 +99,7 @@ const actions = [
 
       <ul class="grid gap-4 md:grid-cols-2">
         <li
-          v-for="type in store.types"
+          v-for="type in pagedTypes"
           :key="type.id"
           class="enter-up card-hover rounded-card border border-border bg-surface p-4 sm:p-5"
           :class="{ 'row-flash': store.lastChangedId === type.id }"
@@ -152,6 +139,8 @@ const actions = [
           </div>
         </li>
       </ul>
+
+      <VPagination v-model="page" :total="store.types.length" :per-page="PER_PAGE" />
     </template>
 
     <VDialog v-model="typeOpen" :title="$t(editingType ? 'leave.editType' : 'leave.addType')" :description="$t('leave.form.dialogSubtitle')">
