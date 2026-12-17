@@ -137,12 +137,10 @@ const fromEntry = (e: OvertimeEntry): OvertimeFormValues => ({
   minutes: e.duration % 60,
   notes: e.notes,
 });
-// "Register" on the work-hours card arrives with ?minutes=N: start with it filled in
-const suggested = Number(useRoute().query.minutes) || 0;
 const blank = (): OvertimeFormValues => ({
   date: todayISO(),
-  hours: suggested > 0 ? Math.floor(suggested / 60) : "",
-  minutes: suggested > 0 ? suggested % 60 : "",
+  hours: "",
+  minutes: "",
   notes: "",
 });
 const initial =

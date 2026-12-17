@@ -20,9 +20,6 @@ const parseISO = (iso: string) => {
 
 export const isDayOff = (iso: string): boolean => !!iso && (WORK.daysOff as readonly number[]).includes(parseISO(iso).getDay());
 
-/** Overtime for a month: every minute worked above the target. Days off are added separately. */
-export const overtimeAboveTarget = (workedMinutes: number): number => Math.max(0, Math.round(workedMinutes) - WORK.monthlyMinutes);
-
 const toISO = (d: Date) => {
   const p = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;

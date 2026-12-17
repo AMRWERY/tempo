@@ -392,20 +392,14 @@
   },
   "work": {
     "title": "Work hours · {month}",
-    "rule": "{daily} a day, Sun–Thu · target {target} a month. Anything above is overtime.",
-    "worked": "Hours worked this month (Sun–Thu)",
-    "hoursUnit": "h",
-    "progress": "Progress toward the monthly target",
-    "remaining": "{time} left to reach the target",
+    "rule": "{daily} a day, Sun–Thu. Every overtime entry counts above the target.",
     "above": "Above target",
     "dayOff": "Registered on days off",
-    "unregistered": "Not registered yet",
-    "hint": "Worked hours above the target aren’t in your overtime balance yet.",
-    "register": "Register {time}",
     "dayOffHint": "This is a day off (Fri/Sat): every hour counts as overtime.",
     "annualFill": "Annual entitlement · {n} days",
     "annualTitle": "Annual vacation · {year}",
     "annualLeft": "{n} days left",
-    "annualUsed": "{used} used of {total} days"
+    "annualUsed": "{used} used of {total} days",
+    "target": "Monthly target (minimum)"
   }
 }
