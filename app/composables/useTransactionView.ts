@@ -61,7 +61,10 @@ export function useTransactionView() {
       minimumFractionDigits: 1,
       maximumFractionDigits: 2,
     }).format(abs);
-    return t(`units.${unit}`, abs, { named: { n: num } });
+    // vue-i18n picks the plural form by index, and throws for fractions below 2 (0.5, 1.3…), which
+    // the count-up animation passes through. So choose the form explicitly: 0 / 1 / many.
+    const plural = abs === 0 ? 0 : abs === 1 ? 1 : 2;
+    return t(`units.${unit}`, plural, { named: { n: num } });
   };
   /** Amount with an explicit sign: direction never relies on colour alone. */
   const amount = (tx: Transaction) =>
