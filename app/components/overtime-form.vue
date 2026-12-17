@@ -4,6 +4,7 @@
       :label="$t('overtime.form.date')"
       :for="`${id}-date`"
       :error="errors.date"
+      :hint="isDayOff(date) ? $t('work.dayOffHint') : undefined"
       required
     >
       <input
@@ -241,15 +242,17 @@ const fromEntry = (e: OvertimeEntry): OvertimeFormValues => ({
   minutes: e.duration % 60,
   notes: e.notes,
 });
+// "Register" on the work-hours card arrives with ?minutes=N: start in manual mode with it filled in
+const suggested = Number(useRoute().query.minutes) || 0;
 const blank = (): OvertimeFormValues => ({
   date: todayISO(),
-  method: "range",
+  method: suggested > 0 ? "manual" : "range",
   start: "",
   end: "",
   overnight: false,
   breakMin: 0,
-  hours: "",
-  minutes: "",
+  hours: suggested > 0 ? Math.floor(suggested / 60) : "",
+  minutes: suggested > 0 ? suggested % 60 : "",
   notes: "",
 });
 const initial =

@@ -7,6 +7,21 @@ const store = useLeaveStore();
 const view = useTransactionView();
 usePageSeo({ title: () => t("nav.leaveBalances"), description: () => t("leave.subtitle"), index: false });
 
+const ledger = useLedgerStore();
+// vacation days used this calendar year (days-unit leave only), net of corrections
+const year = String(new Date().getFullYear());
+const usedThisYear = computed(() => {
+  const byId = new Map(ledger.transactions.map((x) => [x.id, x]));
+  const net = ledger.transactions
+    .filter((x) => x.unit === "days" && x.date.startsWith(year))
+    .filter((x) => x.type === "leave_used" || (x.type === "reversal" && byId.get(x.reversalOf ?? "")?.type === "leave_used"))
+    .reduce((s, x) => s + x.amount, 0);
+  return Math.max(0, -net);
+});
+const remainingDays = computed(() => Math.max(0, WORK.annualLeaveDays - usedThisYear.value));
+const usedPct = computed(() => Math.min(100, (usedThisYear.value / WORK.annualLeaveDays) * 100));
+const remainingShown = useAnimatedNumber(remainingDays);
+
 const typeOpen = ref(false);
 const editingType = ref<LeaveType | null>(null);
 const openType = (type: LeaveType | null = null) => {
@@ -82,6 +97,19 @@ const actions = [
             <p class="numeric text-2xl font-bold text-positive sm:text-3xl"><animated-value :value="g.total" :format="(n: number) => view.value(n, g.unit)" /></p>
             <p class="pb-1 text-xs text-info max-sm:hidden">{{ $t(`leave.totalNote.${g.unit}`) }}</p>
           </div>
+        </div>
+      </section>
+
+      <section class="enter-up rounded-card border border-border bg-surface p-4 sm:p-5" :aria-label="$t('work.annualTitle')">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 class="text-[13px] font-medium text-text-muted">{{ $t("work.annualTitle", { year }) }}</h2>
+            <p class="numeric mt-2 text-2xl font-bold text-positive sm:text-3xl">{{ $t("work.annualLeft", { n: dec(remainingShown) }) }}</p>
+          </div>
+          <p class="numeric pb-1 text-xs text-text-subtle">{{ $t("work.annualUsed", { used: dec(usedThisYear), total: fmt.number(WORK.annualLeaveDays) }) }}</p>
+        </div>
+        <div class="mt-3 h-2 overflow-hidden rounded-full bg-surface-muted" role="progressbar" :aria-valuenow="Math.round(usedPct)" aria-valuemin="0" aria-valuemax="100" :aria-label="$t('work.annualTitle')">
+          <div class="h-full rounded-full bg-primary transition-[width] duration-(--motion-smooth) ease-(--ease-standard)" :style="{ width: `${usedPct}%` }" />
         </div>
       </section>
 

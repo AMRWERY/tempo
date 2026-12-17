@@ -9,6 +9,7 @@ const store = useLeaveStore();
 const toast = useToast();
 const view = useTransactionView();
 const id = useId();
+const fmt = useFormat();
 
 const available = computed(() => store.statsOf(props.type.id).available);
 const money = (n: number) => view.value(n, props.type.unit);
@@ -98,6 +99,15 @@ const change = computed(() => (amount.value === "" || !Number.isFinite(Number(am
         </label>
       </div>
     </fieldset>
+
+    <button
+      v-if="kind === 'add' && type.unit === 'days'"
+      type="button"
+      class="-mb-2 inline-flex items-center gap-1.5 self-start rounded-full border border-border bg-surface-muted px-3 py-1.5 text-xs font-medium text-text-muted transition-colors hover:border-primary hover:text-primary"
+      @click="amount = String(WORK.annualLeaveDays)"
+    >
+      <Icon name="lucide:calendar-plus" class="size-3.5" aria-hidden="true" />{{ $t("work.annualFill", { n: fmt.number(WORK.annualLeaveDays) }) }}
+    </button>
 
     <VField :label="$t('leave.form.date')" :for="`${id}-date`" :error="errors.date" required>
       <input :id="`${id}-date`" v-model="date" v-bind="dateAttrs" type="date" :class="inputClass" :aria-invalid="!!errors.date" />

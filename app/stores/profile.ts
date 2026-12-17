@@ -1,4 +1,3 @@
-import { defineStore } from "pinia";
 import type { UserProfile } from "#shared/types";
 import { toSquareAvatar } from "~/utils/image";
 

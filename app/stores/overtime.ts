@@ -1,4 +1,3 @@
-import { defineStore } from "pinia";
 import type { OvertimeEntry, OvertimeInput, OvertimeMovementInput } from "#shared/types";
 
 export const useOvertimeStore = defineStore("overtime", () => {

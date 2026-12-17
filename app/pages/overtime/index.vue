@@ -77,6 +77,8 @@ const timeRange = (e: (typeof store.entries)[number]) => {
       </div>
     </div>
 
+    <work-hours-card v-if="store.loaded" />
+
     <section class="grid gap-4 md:grid-cols-2" :aria-label="$t('overtime.summary')">
       <div class="enter-up rounded-card border border-border bg-surface p-5">
         <div class="flex items-center justify-between gap-3">
