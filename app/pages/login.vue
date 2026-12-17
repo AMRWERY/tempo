@@ -50,9 +50,7 @@ const submit = handleSubmit(async (v) => {
 
 <template>
   <div class="enter-up w-full max-w-md rounded-card border border-border bg-surface p-6 sm:p-8">
-    <span class="grid size-11 place-items-center rounded-control bg-primary-soft text-primary">
-      <Icon name="lucide:clock" class="size-5" aria-hidden="true" />
-    </span>
+    <app-logo size="size-12" />
     <h1 class="mt-5 text-[28px] font-bold leading-tight">{{ $t("auth.title") }}</h1>
     <p class="mt-1 text-sm text-text-muted">{{ $t("auth.subtitle") }}</p>
 
