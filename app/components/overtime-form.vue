@@ -99,13 +99,8 @@
         v-if="errors.end"
         :id="`${id}-end-error`"
         role="alert"
-        class="enter-up -mt-3 flex items-start gap-1.5 text-xs text-danger"
+        class="enter-up -mt-3 text-xs text-danger"
       >
-        <Icon
-          name="lucide:circle-alert"
-          class="mt-px size-3.5 shrink-0"
-          aria-hidden="true"
-        />
         {{ errors.end }}
       </p>
       <label class="-mt-1 flex items-center gap-2.5 text-sm text-text-muted">

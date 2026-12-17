@@ -138,8 +138,8 @@ const txType = { use: "overtime_used", adjust: "overtime_adjustment" } as const;
         <input :id="`${id}-m`" v-model="minutes" v-bind="minutesAttrs" type="number" inputmode="numeric" min="0" max="59" step="1" placeholder="0" :class="inputClass" :aria-invalid="!!errors.minutes" :aria-describedby="errors.minutes ? `${id}-m-error` : undefined" />
       </VField>
     </div>
-    <p v-if="errors.minutes" :id="`${id}-m-error`" role="alert" class="enter-up -mt-3 flex items-start gap-1.5 text-xs text-danger">
-      <Icon name="lucide:circle-alert" class="mt-px size-3.5 shrink-0" aria-hidden="true" />{{ errors.minutes }}
+    <p v-if="errors.minutes" :id="`${id}-m-error`" role="alert" class="enter-up -mt-3 text-xs text-danger">
+      {{ errors.minutes }}
     </p>
 
     <VField :label="$t(kind === 'adjust' ? 'leave.form.reason' : 'leave.form.reasonOptional')" :for="`${id}-note`" :error="errors.note" :optional="kind !== 'adjust'" :required="kind === 'adjust'">

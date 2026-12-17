@@ -78,8 +78,8 @@ async function onRemove() {
       @pick="onPick"
       @remove="onRemove"
     >
-      <p v-if="problem" role="alert" class="enter-up mt-2 flex items-start gap-1.5 text-xs text-danger">
-        <Icon name="lucide:circle-alert" class="mt-px size-3.5 shrink-0" aria-hidden="true" />{{ $t(`settings.avatar.problem.${problem}`) }}
+      <p v-if="problem" role="alert" class="enter-up mt-2 text-xs text-danger">
+        {{ $t(`settings.avatar.problem.${problem}`) }}
       </p>
     </avatar-picker>
 

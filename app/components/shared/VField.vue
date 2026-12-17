@@ -14,13 +14,8 @@
         v-if="error"
         :id="`${$props.for}-error`"
         role="alert"
-        class="enter-up flex items-start gap-1.5 text-xs text-danger"
+        class="enter-up text-xs text-danger"
       >
-        <Icon
-          name="lucide:circle-alert"
-          class="mt-px size-3.5 shrink-0"
-          aria-hidden="true"
-        />
         {{ error }}
       </p>
     </Transition>
