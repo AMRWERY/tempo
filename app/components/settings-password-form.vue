@@ -1,7 +1,7 @@
 <template>
   <form class="flex flex-col gap-5" novalidate @submit.prevent="submit">
     <VField
-      :label="$t('settings.password.current')"
+      :label="t('settings.password.current')"
       :for="`${id}-current`"
       :error="errors.current"
       required
@@ -15,10 +15,10 @@
       />
     </VField>
     <VField
-      :label="$t('settings.password.new')"
+      :label="t('settings.password.new')"
       :for="`${id}-next`"
       :error="errors.next"
-      :hint="$t('settings.password.hint')"
+      :hint="t('settings.password.hint')"
       required
     >
       <VPasswordInput
@@ -30,7 +30,7 @@
       />
     </VField>
     <VField
-      :label="$t('settings.password.confirm')"
+      :label="t('settings.password.confirm')"
       :for="`${id}-confirm`"
       :error="errors.confirm"
       required
@@ -49,7 +49,7 @@
         variant="primary"
         class="w-full sm:w-auto"
         :loading="saving"
-        >{{ $t("settings.password.save") }}</VButton
+        >{{ t("settings.password.save") }}</VButton
       >
     </div>
   </form>

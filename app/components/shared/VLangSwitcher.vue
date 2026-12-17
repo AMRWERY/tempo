@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-const { locale, setLocale } = useI18n();
+const { t, locale, setLocale } = useI18n();
 
 // Short, recognisable labels: Latin "En" and Arabic "ع"
 const items = [
@@ -14,7 +14,7 @@ function choose(code: "en" | "ar") {
 </script>
 
 <template>
-  <div role="group" :aria-label="$t('header.language')" class="flex rounded-control border border-border bg-surface p-0.5">
+  <div role="group" :aria-label="t('header.language')" class="flex rounded-control border border-border bg-surface p-0.5">
     <button
       v-for="l in items"
       :key="l.code"

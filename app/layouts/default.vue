@@ -7,7 +7,7 @@
         <nuxt-link-locale
           :to="localePath('settings')"
           :aria-current="onSettings ? 'page' : undefined"
-          :title="$t('nav.settings')"
+          :title="t('nav.settings')"
           class="flex items-center gap-3 rounded-control px-3 py-2 text-sm font-medium transition-colors duration-(--motion-normal) md:justify-center lg:justify-start"
           :class="onSettings ? 'bg-primary-soft text-primary' : 'text-text-muted hover:bg-surface-muted hover:text-text'"
         >
@@ -22,12 +22,12 @@
         </nuxt-link-locale>
         <button
           type="button"
-          :title="$t('nav.logout')"
+          :title="t('nav.logout')"
           class="flex items-center gap-3 rounded-control px-3 py-2.5 text-sm font-medium text-text-muted transition-colors duration-(--motion-normal) hover:bg-danger-soft hover:text-danger md:justify-center lg:justify-start"
           @click="logout"
         >
           <Icon name="lucide:log-out" class="size-[18px] shrink-0 rtl:rotate-180" aria-hidden="true" />
-          <span class="md:sr-only lg:not-sr-only">{{ $t("nav.logout") }}</span>
+          <span class="md:sr-only lg:not-sr-only">{{ t("nav.logout") }}</span>
         </button>
       </div>
     </aside>
@@ -36,10 +36,10 @@
       <header class="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border bg-bg/60 px-4 backdrop-blur-xl md:hidden">
         <brand-mark />
         <div class="flex items-center gap-1">
-          <nuxt-link-locale :to="localePath('settings')" :aria-label="$t('nav.settings')" :aria-current="onSettings ? 'page' : undefined" class="grid size-11 place-items-center rounded-lg" :class="onSettings ? 'text-primary' : 'text-text-muted'">
+          <nuxt-link-locale :to="localePath('settings')" :aria-label="t('nav.settings')" :aria-current="onSettings ? 'page' : undefined" class="grid size-11 place-items-center rounded-lg" :class="onSettings ? 'text-primary' : 'text-text-muted'">
             <user-avatar :src="profile.profile.avatarUrl" :name="profile.displayName" size="size-8 text-xs" />
           </nuxt-link-locale>
-          <VIconButton icon="lucide:log-out" :label="$t('nav.logout')" class="rtl:[&_svg]:rotate-180" @click="logout" />
+          <VIconButton icon="lucide:log-out" :label="t('nav.logout')" class="rtl:[&_svg]:rotate-180" @click="logout" />
         </div>
       </header>
 
@@ -56,6 +56,8 @@
 </template>
 
 <script lang="ts" setup>
+const { t } = useI18n();
+
 const profile = useProfileStore();
 const fmt = useFormat();
 const mounted = useMounted();

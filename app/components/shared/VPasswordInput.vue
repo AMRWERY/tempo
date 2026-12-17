@@ -13,7 +13,7 @@
     <button
       type="button"
       class="absolute inset-y-0 end-1 my-auto grid size-10 place-items-center rounded-lg text-text-subtle transition-colors duration-(--motion-fast) hover:text-text"
-      :aria-label="$t(show ? 'auth.hide' : 'auth.show')"
+      :aria-label="t(show ? 'auth.hide' : 'auth.show')"
       :aria-pressed="show"
       @click="show = !show"
     >
@@ -27,6 +27,8 @@
 </template>
 
 <script lang="ts" setup>
+const { t } = useI18n();
+
 defineOptions({ inheritAttrs: false });
 
 const model = defineModel<string>({ required: true });

@@ -5,15 +5,15 @@
     <div class="min-w-0">
       <p class="numeric font-mono text-xs text-text-subtle">{{ tx.ref }}</p>
       <h2 class="mt-1 text-lg font-semibold">
-        {{ $t("transactions.details.title") }}
+        {{ t("transactions.details.title") }}
       </h2>
       <p class="mt-0.5 text-sm text-text-muted">
-        {{ $t("transactions.details.subtitle") }}
+        {{ t("transactions.details.subtitle") }}
       </p>
     </div>
     <VIconButton
       icon="lucide:x"
-      :label="$t('common.close')"
+      :label="t('common.close')"
       @click="emit('close')"
     />
   </header>
@@ -28,18 +28,18 @@
       ><Icon name="lucide:circle-check" class="size-7" aria-hidden="true"
     /></span>
     <h3 class="text-lg font-semibold">
-      {{ $t("transactions.correct.doneTitle") }}
+      {{ t("transactions.correct.doneTitle") }}
     </h3>
     <p class="max-w-xs text-sm text-text-muted">
       {{
-        $t("transactions.correct.doneBody", {
+        t("transactions.correct.doneBody", {
           ref: created?.ref ?? "",
           balance: view.balance(current, tx),
         })
       }}
     </p>
     <VButton variant="primary" class="mt-3" @click="emit('close')">{{
-      $t("transactions.correct.done")
+      t("transactions.correct.done")
     }}</VButton>
   </div>
 
@@ -49,20 +49,20 @@
     class="flex flex-1 flex-col gap-5 overflow-y-auto px-5 py-5"
   >
     <h3 class="text-base font-semibold">
-      {{ $t("transactions.correct.confirmTitle") }}
+      {{ t("transactions.correct.confirmTitle") }}
     </h3>
     <p class="text-sm text-text-muted">
-      {{ $t("transactions.correct.confirmBody", { ref: tx.ref }) }}
+      {{ t("transactions.correct.confirmBody", { ref: tx.ref }) }}
     </p>
     <dl
       class="grid grid-cols-3 gap-2 rounded-card border border-border bg-surface-muted p-4"
     >
       <div>
-        <dt class="text-xs text-text-muted">{{ $t("leave.form.before") }}</dt>
+        <dt class="text-xs text-text-muted">{{ t("leave.form.before") }}</dt>
         <dd class="numeric mt-1 font-bold">{{ view.balance(current, tx) }}</dd>
       </div>
       <div class="text-center">
-        <dt class="text-xs text-text-muted">{{ $t("leave.form.change") }}</dt>
+        <dt class="text-xs text-text-muted">{{ t("leave.form.change") }}</dt>
         <dd
           class="numeric mt-1 font-bold"
           :class="tx.amount > 0 ? 'text-danger' : 'text-positive'"
@@ -71,7 +71,7 @@
         </dd>
       </div>
       <div class="text-end">
-        <dt class="text-xs text-text-muted">{{ $t("leave.form.after") }}</dt>
+        <dt class="text-xs text-text-muted">{{ t("leave.form.after") }}</dt>
         <dd
           class="numeric mt-1 text-lg font-bold"
           :class="{ 'text-danger': wouldGoNegative }"
@@ -92,7 +92,7 @@
         name="lucide:circle-alert"
         class="mt-px size-3.5 shrink-0"
         aria-hidden="true"
-      />{{ $t("transactions.correct.negative") }}
+      />{{ t("transactions.correct.negative") }}
     </p>
     <p
       v-if="failed"
@@ -103,7 +103,7 @@
         name="lucide:circle-alert"
         class="mt-px size-3.5 shrink-0"
         aria-hidden="true"
-      />{{ $t("common.error") }}
+      />{{ t("common.error") }}
     </p>
     <div class="mt-auto flex flex-col gap-3 sm:flex-row-reverse">
       <VButton
@@ -111,10 +111,10 @@
         :disabled="wouldGoNegative"
         :loading="saving"
         @click="confirm"
-        >{{ $t("transactions.correct.confirm") }}</VButton
+        >{{ t("transactions.correct.confirm") }}</VButton
       >
       <VButton @click="step = 'details'">{{
-        $t("transactions.correct.back")
+        t("transactions.correct.back")
       }}</VButton>
     </div>
   </div>
@@ -132,7 +132,7 @@
               :name="view.styles[tx.type].icon"
               class="size-3"
               aria-hidden="true"
-            />{{ $t(`transactions.types.${tx.type}`) }}
+            />{{ t(`transactions.types.${tx.type}`) }}
           </span>
           <span class="numeric text-xs text-text-muted">{{
             fmt.date(tx.date)
@@ -145,7 +145,7 @@
             >{{ view.amount(tx) }}</span
           >
           <span class="text-xs text-text-muted">{{
-            $t(`transactions.unitLabel.${unit}`)
+            t(`transactions.unitLabel.${unit}`)
           }}</span>
         </p>
         <dl
@@ -153,7 +153,7 @@
         >
           <div class="flex justify-between gap-3">
             <dt class="text-text-muted">
-              {{ $t("transactions.details.balanceBefore") }}
+              {{ t("transactions.details.balanceBefore") }}
             </dt>
             <dd class="numeric font-semibold">
               {{ view.balance(tx.balanceBefore, tx) }}
@@ -161,7 +161,7 @@
           </div>
           <div class="flex justify-between gap-3">
             <dt class="text-text-muted">
-              {{ $t("transactions.details.balanceAfter") }}
+              {{ t("transactions.details.balanceAfter") }}
             </dt>
             <dd class="numeric font-semibold">
               {{ view.balance(tx.balanceAfter, tx) }}
@@ -173,16 +173,16 @@
       <dl class="mt-5 flex flex-col divide-y divide-border text-sm">
         <div class="py-3">
           <dt class="text-xs text-text-muted">
-            {{ $t("transactions.details.date") }}
+            {{ t("transactions.details.date") }}
           </dt>
           <dd class="mt-1 font-semibold">{{ fmt.dateLong(tx.date) }}</dd>
         </div>
         <div class="py-3">
           <dt class="text-xs text-text-muted">
-            {{ $t("transactions.details.unit") }}
+            {{ t("transactions.details.unit") }}
           </dt>
           <dd class="mt-1 font-semibold">
-            {{ $t(`transactions.unitLabel.${unit}`)
+            {{ t(`transactions.unitLabel.${unit}`)
             }}<template v-if="tx.balanceKey !== 'overtime'">
               · {{ view.category(tx) }}</template
             >
@@ -190,30 +190,30 @@
         </div>
         <div class="py-3">
           <dt class="text-xs text-text-muted">
-            {{ $t("transactions.details.notes") }}
+            {{ t("transactions.details.notes") }}
           </dt>
           <dd class="mt-1 font-semibold">{{ view.description(tx) }}</dd>
         </div>
       </dl>
 
       <h3 class="mt-3 text-xs font-medium text-text-muted">
-        {{ $t("transactions.details.metadata") }}
+        {{ t("transactions.details.metadata") }}
       </h3>
       <dl
         class="mt-2 flex flex-col gap-3 rounded-card border border-border bg-surface-muted p-4 text-sm"
       >
         <div>
           <dt class="text-xs text-text-muted">
-            {{ $t("transactions.details.recorded") }}
+            {{ t("transactions.details.recorded") }}
           </dt>
           <dd class="numeric mt-0.5 font-mono font-semibold">{{ recorded }}</dd>
         </div>
         <div>
           <dt class="text-xs text-text-muted">
-            {{ $t("transactions.details.source") }}
+            {{ t("transactions.details.source") }}
           </dt>
           <dd class="mt-0.5 font-semibold">
-            {{ tx.source ? $t(`transactions.sources.${tx.source}`) : "—" }}
+            {{ tx.source ? t(`transactions.sources.${tx.source}`) : "—" }}
           </dd>
         </div>
       </dl>
@@ -227,10 +227,10 @@
         /></span>
         <div>
           <p class="text-sm font-semibold">
-            {{ $t("transactions.details.appendTitle") }}
+            {{ t("transactions.details.appendTitle") }}
           </p>
           <p class="mt-1 text-xs leading-relaxed text-text-muted">
-            {{ $t("transactions.details.appendBody") }}
+            {{ t("transactions.details.appendBody") }}
           </p>
         </div>
       </div>
@@ -240,11 +240,11 @@
       class="flex items-center justify-end gap-3 border-t border-border px-5 py-4"
     >
       <p v-if="alreadyCorrected" class="me-auto text-xs text-text-subtle">
-        {{ $t("transactions.correct.already") }}
+        {{ t("transactions.correct.already") }}
       </p>
       <VButton v-if="canCorrect" @click="step = 'confirm'">
         <Icon name="lucide:undo-2" aria-hidden="true" />{{
-          $t("transactions.correct.open")
+          t("transactions.correct.open")
         }}
       </VButton>
     </footer>

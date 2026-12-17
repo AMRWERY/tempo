@@ -84,13 +84,13 @@ const openDetails = (tx: Transaction) => {
   <div class="flex flex-col gap-6">
     <div class="flex items-start justify-between gap-4">
       <div>
-        <h1 class="text-[28px] font-bold leading-tight">{{ $t("nav.transactions") }}</h1>
-        <p class="mt-1 text-sm text-text-muted">{{ $t("transactions.subtitle") }}</p>
+        <h1 class="text-[28px] font-bold leading-tight">{{ t("nav.transactions") }}</h1>
+        <p class="mt-1 text-sm text-text-muted">{{ t("transactions.subtitle") }}</p>
       </div>
     </div>
 
     <!-- overtime / vacations -->
-    <div role="tablist" :aria-label="$t('transactions.tabsLabel')" class="grid grid-cols-2 rounded-control border border-border bg-surface-muted p-0.5 sm:inline-grid sm:w-fit">
+    <div role="tablist" :aria-label="t('transactions.tabsLabel')" class="grid grid-cols-2 rounded-control border border-border bg-surface-muted p-0.5 sm:inline-grid sm:w-fit">
       <button
         v-for="x in tabs"
         :id="`tx-tab-${x.value}`"
@@ -109,23 +109,23 @@ const openDetails = (tx: Transaction) => {
     </div>
 
     <!-- compact filters -->
-    <section class="rounded-card border border-border bg-surface p-4" :aria-label="$t('transactions.filters')">
+    <section class="rounded-card border border-border bg-surface p-4" :aria-label="t('transactions.filters')">
       <div class="grid grid-cols-2 gap-3 md:grid-cols-[1.6fr_1fr_auto] md:items-end">
         <div class="col-span-2 flex flex-col gap-1.5 md:col-span-1">
-          <label for="tx-search" class="text-[13px] font-medium text-info">{{ $t("transactions.search") }}</label>
+          <label for="tx-search" class="text-[13px] font-medium text-info">{{ t("transactions.search") }}</label>
           <div class="relative">
             <Icon name="lucide:search" class="pointer-events-none absolute inset-y-0 start-3 my-auto size-4 text-text-subtle" aria-hidden="true" />
             <input
               id="tx-search"
               v-model="filters.search"
               type="search"
-              :placeholder="$t('transactions.searchPlaceholder')"
+              :placeholder="t('transactions.searchPlaceholder')"
               class="h-12 w-full rounded-control border border-border bg-surface-muted ps-9 pe-3 text-base md:h-11 md:text-sm placeholder:text-text-subtle focus-visible:border-focus"
             />
           </div>
         </div>
-        <VSelect v-model="filters.range" :label="$t('transactions.dateRange')" :options="rangeOptions" />
-        <VButton variant="ghost" class="max-md:col-span-2" :disabled="!isFiltered" @click="reset">{{ $t("transactions.reset") }}</VButton>
+        <VSelect v-model="filters.range" :label="t('transactions.dateRange')" :options="rangeOptions" />
+        <VButton variant="ghost" class="max-md:col-span-2" :disabled="!isFiltered" @click="reset">{{ t("transactions.reset") }}</VButton>
       </div>
     </section>
 
@@ -135,23 +135,23 @@ const openDetails = (tx: Transaction) => {
     </div>
 
     <!-- load error -->
-    <VEmptyState v-else-if="ledger.loadError" tone="danger" icon="lucide:triangle-alert" :title="$t('transactions.error.title')" :body="$t('transactions.error.body')" />
+    <VEmptyState v-else-if="ledger.loadError" tone="danger" icon="lucide:triangle-alert" :title="t('transactions.error.title')" :body="t('transactions.error.body')" />
 
     <!-- first use -->
-    <VEmptyState v-else-if="!all.length" icon="lucide:arrow-left-right" :title="$t('transactions.empty.title')" :body="$t('transactions.empty.body')" />
+    <VEmptyState v-else-if="!all.length" icon="lucide:arrow-left-right" :title="t('transactions.empty.title')" :body="t('transactions.empty.body')" />
 
     <!-- filtered to nothing -->
-    <VEmptyState v-else-if="!rows.length" icon="lucide:search-x" :title="$t('transactions.noResults.title')" :body="$t('transactions.noResults.body')" />
+    <VEmptyState v-else-if="!rows.length" icon="lucide:search-x" :title="t('transactions.noResults.title')" :body="t('transactions.noResults.body')" />
 
     <template v-else>
       <!-- ended work months (overtime) -->
-      <section v-if="tab === 'overtime' && endedMonths.length" class="rounded-card border border-border bg-surface p-4" :aria-label="$t('transactions.ended.title')">
-        <h2 class="text-[13px] font-medium text-text-muted">{{ $t("transactions.ended.title") }}</h2>
+      <section v-if="tab === 'overtime' && endedMonths.length" class="rounded-card border border-border bg-surface p-4" :aria-label="t('transactions.ended.title')">
+        <h2 class="text-[13px] font-medium text-text-muted">{{ t("transactions.ended.title") }}</h2>
         <ul class="mt-3 flex flex-col divide-y divide-border">
           <li v-for="m in endedMonths" :key="m.start" class="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
             <div>
               <p class="numeric text-sm font-semibold">{{ fmt.period(m.start) }}</p>
-              <p class="mt-0.5 text-xs text-text-subtle">{{ $t("transactions.ended.count", m.count, { named: { n: fmt.number(m.count) } }) }}</p>
+              <p class="mt-0.5 text-xs text-text-subtle">{{ t("transactions.ended.count", m.count, { named: { n: fmt.number(m.count) } }) }}</p>
             </div>
             <p class="numeric text-lg font-bold" :class="m.net > 0 ? 'text-positive' : m.net < 0 ? 'text-danger' : ''">{{ fmt.signedDuration(m.net) }}</p>
           </li>
@@ -163,12 +163,12 @@ const openDetails = (tx: Transaction) => {
         <table class="w-full text-sm">
           <thead>
             <tr class="bg-surface-muted/60 text-[13px] text-text-muted">
-              <th scope="col" class="px-5 py-3 text-start font-medium">{{ $t("transactions.cols.date") }}</th>
-              <th scope="col" class="px-3 py-3 text-start font-medium">{{ $t("transactions.cols.type") }}</th>
-              <th scope="col" class="px-3 py-3 text-start font-medium">{{ $t("transactions.cols.description") }}</th>
-              <th scope="col" class="px-3 py-3 text-start font-medium">{{ $t("transactions.cols.balanceType") }}</th>
-              <th scope="col" class="px-3 py-3 text-end font-medium">{{ $t("transactions.cols.amount") }}</th>
-              <th scope="col" class="px-5 py-3 text-end font-medium">{{ $t("transactions.cols.balanceAfter") }}</th>
+              <th scope="col" class="px-5 py-3 text-start font-medium">{{ t("transactions.cols.date") }}</th>
+              <th scope="col" class="px-3 py-3 text-start font-medium">{{ t("transactions.cols.type") }}</th>
+              <th scope="col" class="px-3 py-3 text-start font-medium">{{ t("transactions.cols.description") }}</th>
+              <th scope="col" class="px-3 py-3 text-start font-medium">{{ t("transactions.cols.balanceType") }}</th>
+              <th scope="col" class="px-3 py-3 text-end font-medium">{{ t("transactions.cols.amount") }}</th>
+              <th scope="col" class="px-5 py-3 text-end font-medium">{{ t("transactions.cols.balanceAfter") }}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-border">
@@ -181,7 +181,7 @@ const openDetails = (tx: Transaction) => {
               <td class="numeric whitespace-nowrap px-5 py-3.5 font-semibold">{{ fmt.date(tx.date) }}</td>
               <td class="px-3 py-3.5">
                 <span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold" :class="view.styles[tx.type].badge">
-                  <Icon :name="view.styles[tx.type].icon" class="size-3" aria-hidden="true" />{{ $t(`transactions.types.${tx.type}`) }}
+                  <Icon :name="view.styles[tx.type].icon" class="size-3" aria-hidden="true" />{{ t(`transactions.types.${tx.type}`) }}
                 </span>
               </td>
               <td class="max-w-72 px-3 py-3.5 font-medium">
@@ -201,7 +201,7 @@ const openDetails = (tx: Transaction) => {
           <button type="button" class="card-hover w-full rounded-card border border-border bg-surface p-4 text-start" @click="openDetails(tx)">
             <div class="flex items-center justify-between gap-3">
               <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold" :class="view.styles[tx.type].badge">
-                <Icon :name="view.styles[tx.type].icon" class="size-3" aria-hidden="true" />{{ $t(`transactions.types.${tx.type}`) }}
+                <Icon :name="view.styles[tx.type].icon" class="size-3" aria-hidden="true" />{{ t(`transactions.types.${tx.type}`) }}
               </span>
               <span class="numeric font-semibold" :class="view.styles[tx.type].amount">{{ view.amount(tx) }}</span>
             </div>
@@ -218,7 +218,7 @@ const openDetails = (tx: Transaction) => {
     </template>
 
     <!-- details -->
-    <VDrawer v-model="detailsOpen" :label="$t('transactions.details.title')">
+    <VDrawer v-model="detailsOpen" :label="t('transactions.details.title')">
       <transaction-details v-if="selected" :key="selected.id" :tx="selected" @close="detailsOpen = false" />
     </VDrawer>
   </div>

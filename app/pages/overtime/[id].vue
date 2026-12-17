@@ -14,12 +14,12 @@ const back = () => {
 </script>
 
 <template>
-  <overtime-form-page :title="$t('overtime.form.editTitle')" :subtitle="$t('overtime.form.pageSubtitle')">
+  <overtime-form-page :title="t('overtime.form.editTitle')" :subtitle="t('overtime.form.pageSubtitle')">
     <overtime-form v-if="entry" :entry="entry" @saved="back" @cancel="back" />
     <div v-else-if="!store.loaded" class="h-64 animate-pulse rounded-control bg-surface-muted" aria-busy="true" />
     <div v-else class="py-8 text-center">
-      <p class="font-semibold">{{ $t("overtime.form.notFound") }}</p>
-      <VButton class="mt-4" :to="localePath('overtime')">{{ $t("overtime.form.backTo") }}</VButton>
+      <p class="font-semibold">{{ t("overtime.form.notFound") }}</p>
+      <VButton class="mt-4" :to="localePath('overtime')">{{ t("overtime.form.backTo") }}</VButton>
     </div>
   </overtime-form-page>
 </template>

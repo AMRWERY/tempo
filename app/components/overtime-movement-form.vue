@@ -3,14 +3,14 @@
     <div
       class="flex items-center justify-between gap-3 rounded-control border border-border bg-surface-muted px-3.5 py-2.5 text-sm"
     >
-      <span class="text-text-muted">{{ $t("overtime.move.available") }}</span>
+      <span class="text-text-muted">{{ t("overtime.move.available") }}</span>
       <span class="numeric font-bold text-positive">{{
         fmt.duration(Math.round(availableShown))
       }}</span>
     </div>
 
     <fieldset>
-      <legend class="sr-only">{{ $t("leave.form.action") }}</legend>
+      <legend class="sr-only">{{ t("leave.form.action") }}</legend>
       <div
         class="grid grid-cols-2 rounded-control border border-border bg-surface-muted p-0.5"
       >
@@ -31,13 +31,13 @@
             :value="tab.value"
             class="sr-only"
           />
-          {{ $t(tab.label) }}
+          {{ t(tab.label) }}
         </label>
       </div>
     </fieldset>
 
     <VField
-      :label="$t('leave.form.date')"
+      :label="t('leave.form.date')"
       :for="`${id}-date`"
       :error="errors.date"
       required
@@ -54,7 +54,7 @@
 
     <fieldset v-if="kind === 'adjust'">
       <legend class="mb-1.5 text-[13px] font-medium">
-        {{ $t("overtime.move.direction") }}
+        {{ t("overtime.move.direction") }}
       </legend>
       <div
         class="grid grid-cols-2 rounded-control border border-border bg-surface-muted p-0.5"
@@ -76,14 +76,14 @@
             :value="d"
             class="sr-only"
           />
-          {{ $t(`overtime.move.${d}`) }}
+          {{ t(`overtime.move.${d}`) }}
         </label>
       </div>
     </fieldset>
 
     <div class="grid grid-cols-2 gap-4">
       <VField
-        :label="$t('overtime.form.hours')"
+        :label="t('overtime.form.hours')"
         :for="`${id}-h`"
         :error="errors.hours"
       >
@@ -100,7 +100,7 @@
           :aria-invalid="!!errors.hours"
         />
       </VField>
-      <VField :label="$t('overtime.form.minutes')" :for="`${id}-m`">
+      <VField :label="t('overtime.form.minutes')" :for="`${id}-m`">
         <input
           :id="`${id}-m`"
           v-model="minutes"
@@ -127,7 +127,7 @@
     </p>
 
     <VField
-      :label="$t('leave.form.reason')"
+      :label="t('leave.form.reason')"
       :for="`${id}-note`"
       :error="errors.note"
       :optional="kind !== 'adjust'"
@@ -138,7 +138,7 @@
         v-model="note"
         rows="2"
         maxlength="200"
-        :placeholder="$t(`overtime.move.placeholder.${kind}`)"
+        :placeholder="t(`overtime.move.placeholder.${kind}`)"
         :class="[inputClass, 'h-auto resize-none py-2.5']"
         :aria-invalid="!!errors.note"
       />
@@ -152,25 +152,25 @@
         class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs"
       >
         <p class="font-medium text-text-muted">
-          {{ $t("overtime.move.preview") }}
+          {{ t("overtime.move.preview") }}
         </p>
         <p class="text-text-subtle">
           {{
-            $t("leave.form.creates", {
-              type: $t(`transactions.types.${txType[kind]}`),
+            t("leave.form.creates", {
+              type: t(`transactions.types.${txType[kind]}`),
             })
           }}
         </p>
       </div>
       <dl class="mt-3 grid grid-cols-3 items-end gap-2">
         <div>
-          <dt class="text-xs text-text-muted">{{ $t("leave.form.before") }}</dt>
+          <dt class="text-xs text-text-muted">{{ t("leave.form.before") }}</dt>
           <dd class="numeric mt-1 font-bold">
             {{ fmt.duration(Math.round(availableShown)) }}
           </dd>
         </div>
         <div class="text-center">
-          <dt class="text-xs text-text-muted">{{ $t("leave.form.change") }}</dt>
+          <dt class="text-xs text-text-muted">{{ t("leave.form.change") }}</dt>
           <dd
             class="numeric mt-1 font-bold"
             :class="
@@ -187,7 +187,7 @@
           </dd>
         </div>
         <div class="text-end">
-          <dt class="text-xs text-text-muted">{{ $t("leave.form.after") }}</dt>
+          <dt class="text-xs text-text-muted">{{ t("leave.form.after") }}</dt>
           <dd
             class="numeric mt-1 text-lg font-bold"
             :class="
@@ -210,10 +210,10 @@
       class="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row-reverse sm:justify-start"
     >
       <VButton type="submit" variant="primary" :loading="saving">{{
-        $t("leave.form.saveTransaction")
+        t("leave.form.saveTransaction")
       }}</VButton>
 
-      <VButton @click="emit('cancel')">{{ $t("common.cancel") }}</VButton>
+      <VButton @click="emit('cancel')">{{ t("common.cancel") }}</VButton>
     </div>
   </form>
 </template>

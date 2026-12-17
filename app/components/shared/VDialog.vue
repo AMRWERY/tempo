@@ -27,7 +27,7 @@
         </div>
         <VIconButton
           icon="lucide:x"
-          :label="$t('common.close')"
+          :label="t('common.close')"
           @click="open = false"
         />
       </header>
@@ -39,6 +39,8 @@
 </template>
 
 <script lang="ts" setup>
+const { t } = useI18n();
+
 const open = defineModel<boolean>({ required: true });
 
 defineProps<{

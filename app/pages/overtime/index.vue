@@ -55,16 +55,16 @@ const timeRange = (e: (typeof store.entries)[number]) => {
   <div class="flex flex-col gap-6">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
       <div>
-        <h1 class="text-[28px] font-bold leading-tight">{{ $t("overtime.title") }}</h1>
-        <p class="mt-1 text-sm text-text-muted">{{ $t("overtime.subtitle") }}</p>
+        <h1 class="text-[28px] font-bold leading-tight">{{ t("overtime.title") }}</h1>
+        <p class="mt-1 text-sm text-text-muted">{{ t("overtime.subtitle") }}</p>
       </div>
       <div class="flex flex-col gap-3 sm:flex-row">
         <VButton class="w-full sm:w-auto" @click="openMove('use')">
-          <Icon name="lucide:circle-minus" aria-hidden="true" />{{ $t("overtime.move.open") }}
+          <Icon name="lucide:circle-minus" aria-hidden="true" />{{ t("overtime.move.open") }}
         </VButton>
         <VButton variant="primary" class="w-full sm:w-auto" :to="localePath('overtime-new')">
         <Icon name="lucide:plus" aria-hidden="true" />
-        {{ $t("overtime.add") }}
+        {{ t("overtime.add") }}
       </VButton>
       </div>
     </div>
@@ -73,8 +73,8 @@ const timeRange = (e: (typeof store.entries)[number]) => {
 
     <section aria-labelledby="entries-heading" class="flex flex-col gap-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="entries-heading" class="text-base font-semibold">{{ $t("overtime.entries") }}</h2>
-        <nuxt-link-locale :to="localePath('transactions')" class="text-xs text-info hover:underline">{{ $t("overtime.reversalNote") }}</nuxt-link-locale>
+        <h2 id="entries-heading" class="text-base font-semibold">{{ t("overtime.entries") }}</h2>
+        <nuxt-link-locale :to="localePath('transactions')" class="text-xs text-info hover:underline">{{ t("overtime.reversalNote") }}</nuxt-link-locale>
       </div>
 
       <!-- loading skeleton (matches final shape) -->
@@ -83,7 +83,7 @@ const timeRange = (e: (typeof store.entries)[number]) => {
       </div>
 
       <!-- empty -->
-      <VEmptyState v-else-if="!store.entries.length" icon="lucide:clock" :title="$t('overtime.empty.title')" :body="$t('overtime.empty.body')" />
+      <VEmptyState v-else-if="!store.entries.length" icon="lucide:clock" :title="t('overtime.empty.title')" :body="t('overtime.empty.body')" />
 
       <template v-else>
         <!-- desktop table -->
@@ -91,10 +91,10 @@ const timeRange = (e: (typeof store.entries)[number]) => {
           <table class="w-full text-sm">
             <thead>
               <tr class="bg-surface-muted/60 text-start text-[13px] text-text-muted">
-                <th scope="col" class="px-5 py-3 text-start font-medium">{{ $t("overtime.list.date") }}</th>
-                <th scope="col" class="px-3 py-3 text-start font-medium">{{ $t("overtime.list.notes") }}</th>
-                <th scope="col" class="px-3 py-3 text-end font-medium">{{ $t("overtime.list.duration") }}</th>
-                <th scope="col" class="px-5 py-3 text-end font-medium">{{ $t("overtime.list.actions") }}</th>
+                <th scope="col" class="px-5 py-3 text-start font-medium">{{ t("overtime.list.date") }}</th>
+                <th scope="col" class="px-3 py-3 text-start font-medium">{{ t("overtime.list.notes") }}</th>
+                <th scope="col" class="px-3 py-3 text-end font-medium">{{ t("overtime.list.duration") }}</th>
+                <th scope="col" class="px-5 py-3 text-end font-medium">{{ t("overtime.list.actions") }}</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-border">
@@ -109,9 +109,9 @@ const timeRange = (e: (typeof store.entries)[number]) => {
                 <td class="numeric whitespace-nowrap px-3 py-3.5 text-end font-semibold text-positive">{{ fmt.signedDuration(e.duration) }}</td>
                 <td class="px-5 py-2">
                   <div class="flex justify-end">
-                    <VIconButton icon="lucide:pencil" :label="$t('common.edit')" :to="editPath(e.id)" />
+                    <VIconButton icon="lucide:pencil" :label="t('common.edit')" :to="editPath(e.id)" />
                 
-                    <VIconButton icon="lucide:trash-2" :label="$t('common.delete')" danger @click="toDelete = e.id" />
+                    <VIconButton icon="lucide:trash-2" :label="t('common.delete')" danger @click="toDelete = e.id" />
                   </div>
                 </td>
               </tr>
@@ -135,9 +135,9 @@ const timeRange = (e: (typeof store.entries)[number]) => {
             </div>
             <p v-if="e.notes" class="mt-2 text-sm text-text-muted">{{ e.notes }}</p>
             <div class="mt-2 flex justify-end">
-              <VIconButton icon="lucide:pencil" :label="$t('common.edit')" :to="editPath(e.id)" />
+              <VIconButton icon="lucide:pencil" :label="t('common.edit')" :to="editPath(e.id)" />
           
-              <VIconButton icon="lucide:trash-2" :label="$t('common.delete')" danger @click="toDelete = e.id" />
+              <VIconButton icon="lucide:trash-2" :label="t('common.delete')" danger @click="toDelete = e.id" />
             </div>
           </li>
         </ul>
@@ -148,8 +148,8 @@ const timeRange = (e: (typeof store.entries)[number]) => {
 
     <VDialog
       v-model="moveOpen"
-      :title="$t(moveMeta[moveKind].title)"
-      :description="$t(moveMeta[moveKind].sub)"
+      :title="t(moveMeta[moveKind].title)"
+      :description="t(moveMeta[moveKind].sub)"
       :icon="moveMeta[moveKind].icon"
       :tone="moveMeta[moveKind].tone"
     >
@@ -158,9 +158,9 @@ const timeRange = (e: (typeof store.entries)[number]) => {
 
     <confirm-dialog
       v-model="confirmOpen"
-      :title="$t('overtime.delete.title')"
-      :message="$t('overtime.delete.message')"
-      :confirm-label="$t('common.delete')"
+      :title="t('overtime.delete.title')"
+      :message="t('overtime.delete.message')"
+      :confirm-label="t('common.delete')"
       @confirm="doDelete"
     />
   </div>

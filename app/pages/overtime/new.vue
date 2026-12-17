@@ -11,7 +11,7 @@ const back = () => {
 </script>
 
 <template>
-  <overtime-form-page :title="$t('overtime.form.pageTitle')" :subtitle="$t('overtime.form.pageSubtitle')">
+  <overtime-form-page :title="t('overtime.form.pageTitle')" :subtitle="t('overtime.form.pageSubtitle')">
     <overtime-form @saved="back" @cancel="back" />
   </overtime-form-page>
 </template>

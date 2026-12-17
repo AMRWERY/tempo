@@ -1,7 +1,7 @@
 <template>
   <form class="flex flex-col gap-5" novalidate @submit.prevent="submit">
     <VField
-      :label="$t('leave.form.name')"
+      :label="t('leave.form.name')"
       :for="`${id}-name`"
       :error="errors.name"
       required
@@ -12,7 +12,7 @@
         v-bind="nameAttrs"
         type="text"
         maxlength="40"
-        :placeholder="$t('leave.form.namePlaceholder')"
+        :placeholder="t('leave.form.namePlaceholder')"
         :class="inputClass"
         :aria-invalid="!!errors.name"
       />
@@ -20,7 +20,7 @@
 
     <template v-if="!editing">
       <div class="flex flex-col gap-5">
-        <VField :label="$t('leave.form.start')" :for="`${id}-start`" :error="errors.start" required>
+        <VField :label="t('leave.form.start')" :for="`${id}-start`" :error="errors.start" required>
           <input
             :id="`${id}-start`"
             v-model="start"
@@ -31,7 +31,7 @@
             required
           />
         </VField>
-        <VField :label="$t('leave.form.end')" :for="`${id}-end`" :error="errors.end" required>
+        <VField :label="t('leave.form.end')" :for="`${id}-end`" :error="errors.end" required>
           <input
             :id="`${id}-end`"
             v-model="end"
@@ -50,13 +50,13 @@
         aria-live="polite"
       >
         <Icon name="lucide:calendar-minus" class="mt-0.5 size-4 shrink-0 text-info" aria-hidden="true" />
-        {{ $t("leave.form.deductNote", { n: fmt.number(days), limit: fmt.number(WORK.annualLeaveDays) }, days) }}
+        {{ t("leave.form.deductNote", { n: fmt.number(days), limit: fmt.number(WORK.annualLeaveDays) }, days) }}
       </p>
     </template>
 
     <fieldset v-if="editing" :disabled="unitLocked">
       <legend class="mb-1.5 text-[13px] font-medium">
-        {{ $t("leave.form.unit") }}
+        {{ t("leave.form.unit") }}
       </legend>
       <div
         class="grid grid-cols-2 rounded-control border border-border bg-surface-muted p-0.5"
@@ -82,13 +82,13 @@
             :value="u.value"
             class="sr-only"
           />
-          {{ $t(u.label) }}
+          {{ t(u.label) }}
         </label>
       </div>
     </fieldset>
 
     <VField
-      :label="$t('leave.form.opening')"
+      :label="t('leave.form.opening')"
       :for="`${id}-opening`"
       :error="errors.opening"
     >
@@ -107,7 +107,7 @@
         />
         <span
           class="pointer-events-none absolute inset-y-0 end-3 flex items-center text-xs text-text-subtle"
-          >{{ $t(`leave.units.${unit}`) }}</span
+          >{{ t(`leave.units.${unit}`) }}</span
         >
       </div>
     </VField>
@@ -121,16 +121,16 @@
         class="mt-0.5 size-4 shrink-0 text-info"
         aria-hidden="true"
       />
-      {{ $t("leave.form.unitNote") }}
+      {{ t("leave.form.unitNote") }}
     </p>
 
-    <VField :label="$t('leave.form.description')" :for="`${id}-desc`" optional>
+    <VField :label="t('leave.form.description')" :for="`${id}-desc`" optional>
       <input
         :id="`${id}-desc`"
         v-model="description"
         type="text"
         maxlength="80"
-        :placeholder="$t('leave.form.descriptionPlaceholder')"
+        :placeholder="t('leave.form.descriptionPlaceholder')"
         :class="inputClass"
       />
     </VField>
@@ -139,9 +139,9 @@
       class="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row-reverse sm:justify-start"
     >
       <VButton type="submit" variant="primary" :loading="saving">{{
-        $t("leave.form.saveType")
+        t("leave.form.saveType")
       }}</VButton>
-      <VButton @click="emit('cancel')">{{ $t("common.cancel") }}</VButton>
+      <VButton @click="emit('cancel')">{{ t("common.cancel") }}</VButton>
     </div>
   </form>
 </template>

@@ -1,11 +1,11 @@
 <template>
-  <nav :aria-label="$t('nav.label')">
+  <nav :aria-label="t('nav.label')">
     <ul :class="variant === 'side' ? 'flex flex-col gap-1' : 'grid grid-cols-3'">
       <li v-for="i in items" :key="i.name">
         <nuxt-link-locale
           :to="localePath(i.name)"
           :aria-current="isActive(i.name) ? 'page' : undefined"
-          :title="$t(i.label)"
+          :title="t(i.label)"
           class="flex items-center rounded-control text-sm font-medium transition-colors duration-(--motion-normal)"
           :class="[
             variant === 'side'
@@ -17,7 +17,7 @@
           ]"
         >
           <Icon :name="i.icon" class="size-[18px] shrink-0" aria-hidden="true" />
-          <span :class="variant === 'side' ? 'md:sr-only lg:not-sr-only' : ''">{{ $t(i.label) }}</span>
+          <span :class="variant === 'side' ? 'md:sr-only lg:not-sr-only' : ''">{{ t(i.label) }}</span>
         </nuxt-link-locale>
       </li>
     </ul>
@@ -25,6 +25,8 @@
 </template>
 
 <script lang="ts" setup>
+const { t } = useI18n();
+
 withDefaults(defineProps<{ variant?: "side" | "bottom" }>(), { variant: "side" });
 
 const localePath = useLocalePath();

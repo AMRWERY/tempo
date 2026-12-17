@@ -3,22 +3,22 @@
     <avatar-picker
       :src="profile.profile.avatarUrl"
       :name="profile.displayName"
-      :label="$t('settings.avatar.change')"
-      :remove-label="$t('settings.avatar.remove')"
-      :hint="$t('settings.avatar.hint')"
+      :label="t('settings.avatar.change')"
+      :remove-label="t('settings.avatar.remove')"
+      :hint="t('settings.avatar.hint')"
       :busy="busy"
       :removable="!!profile.profile.avatarUrl"
       @pick="onPick"
       @remove="onRemove"
     >
       <p v-if="problem" role="alert" class="enter-up mt-2 text-xs text-danger">
-        {{ $t(`settings.avatar.problem.${problem}`) }}
+        {{ t(`settings.avatar.problem.${problem}`) }}
       </p>
     </avatar-picker>
 
     <form class="flex flex-col gap-5" novalidate @submit.prevent="save">
       <VField
-        :label="$t('settings.name')"
+        :label="t('settings.name')"
         :for="`${id}-name`"
         :error="errors.name"
         required
@@ -35,9 +35,9 @@
         />
       </VField>
       <VField
-        :label="$t('auth.email')"
+        :label="t('auth.email')"
         :for="`${id}-email`"
-        :hint="$t('settings.emailHint')"
+        :hint="t('settings.emailHint')"
       >
         <input
           :id="`${id}-email`"
@@ -55,7 +55,7 @@
           class="w-full sm:w-auto"
           :loading="saving"
           :disabled="!meta.dirty"
-          >{{ $t("settings.saveProfile") }}</VButton
+          >{{ t("settings.saveProfile") }}</VButton
         >
       </div>
     </form>

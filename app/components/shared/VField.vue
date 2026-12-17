@@ -4,7 +4,7 @@
       {{ label }}
       <span v-if="required" class="text-danger" aria-hidden="true">*</span>
       <span v-if="optional" class="font-normal text-text-subtle"
-        >({{ $t("common.optional") }})</span
+        >({{ t("common.optional") }})</span
       >
     </label>
     <slot />
@@ -23,6 +23,8 @@
 </template>
 
 <script lang="ts" setup>
+const { t } = useI18n();
+
 defineProps<{
   label: string;
   for: string;

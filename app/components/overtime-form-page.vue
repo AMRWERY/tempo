@@ -13,7 +13,7 @@
             class="size-3.5 rtl:rotate-180"
             aria-hidden="true"
           />
-          {{ $t("overtime.form.backTo") }}
+          {{ t("overtime.form.backTo") }}
         </nuxt-link-locale>
         <h1 class="mt-2 text-[28px] font-bold leading-tight">{{ title }}</h1>
         <p class="mt-1 text-sm text-text-muted">{{ subtitle }}</p>
@@ -21,7 +21,7 @@
       <div
         class="enter-up shrink-0 rounded-card border border-border bg-surface px-4 py-3"
       >
-        <p class="text-xs text-text-muted">{{ $t("overtime.available") }}</p>
+        <p class="text-xs text-text-muted">{{ t("overtime.available") }}</p>
         <div class="mt-1 flex items-center justify-between gap-4">
           <p class="numeric text-2xl font-bold text-positive">
             {{ fmt.duration(Math.round(balanceShown)) }}
@@ -30,7 +30,7 @@
             class="inline-flex items-center gap-1 rounded-full bg-positive-soft px-2.5 py-1 text-xs font-semibold text-positive"
           >
             <Icon name="lucide:plus" class="size-3" aria-hidden="true" />{{
-              $t("overtime.earned")
+              t("overtime.earned")
             }}
           </span>
         </div>
@@ -43,6 +43,8 @@
 </template>
 
 <script lang="ts" setup>
+const { t } = useI18n();
+
 defineProps<{ title: string; subtitle: string }>();
 
 const localePath = useLocalePath();

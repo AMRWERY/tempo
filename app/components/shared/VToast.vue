@@ -1,5 +1,8 @@
 <script lang="ts" setup>
 /** App-wide toast stack. Push messages with useToast(); mounted once per layout. */
+
+const { t } = useI18n();
+
 const { toasts, dismiss } = useToast();
 
 const styles = {
@@ -15,24 +18,24 @@ const styles = {
   >
     <TransitionGroup name="v-toast">
       <div
-        v-for="t in toasts"
-        :key="t.id"
-        :role="t.kind === 'error' ? 'alert' : 'status'"
+        v-for="toast in toasts"
+        :key="toast.id"
+        :role="toast.kind === 'error' ? 'alert' : 'status'"
         class="pointer-events-auto relative flex w-full max-w-sm items-center gap-3 overflow-hidden rounded-control border border-border bg-surface-raised px-4 py-3 text-sm shadow-[var(--shadow-pop)] backdrop-blur-xl"
       >
-        <span class="grid size-8 shrink-0 place-items-center rounded-full bg-surface-muted" :class="styles[t.kind].tone">
-          <Icon :name="styles[t.kind].icon" class="size-5" aria-hidden="true" />
+        <span class="grid size-8 shrink-0 place-items-center rounded-full bg-surface-muted" :class="styles[toast.kind].tone">
+          <Icon :name="styles[toast.kind].icon" class="size-5" aria-hidden="true" />
         </span>
-        <span class="flex-1 font-medium">{{ t.message }}</span>
+        <span class="flex-1 font-medium">{{ toast.message }}</span>
         <button
           type="button"
           class="rounded-md p-1 text-text-subtle transition-colors hover:bg-surface-muted hover:text-text"
-          :aria-label="$t('common.close')"
-          @click="dismiss(t.id)"
+          :aria-label="t('common.close')"
+          @click="dismiss(toast.id)"
         >
           <Icon name="lucide:x" class="size-4" aria-hidden="true" />
         </button>
-        <span class="v-toast-bar absolute inset-x-0 bottom-0 h-0.5 origin-[left_center] rtl:origin-[right_center]" :class="styles[t.kind].bar" aria-hidden="true" />
+        <span class="v-toast-bar absolute inset-x-0 bottom-0 h-0.5 origin-[left_center] rtl:origin-[right_center]" :class="styles[toast.kind].bar" aria-hidden="true" />
       </div>
     </TransitionGroup>
   </div>

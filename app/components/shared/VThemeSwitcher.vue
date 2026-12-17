@@ -1,7 +1,7 @@
 <template>
   <div
     role="group"
-    :aria-label="$t('header.theme.label')"
+    :aria-label="t('header.theme.label')"
     class="flex rounded-control border border-border bg-surface p-0.5"
   >
     <button
@@ -9,7 +9,7 @@
       :key="o.value"
       type="button"
       :aria-pressed="mode === o.value"
-      :title="$t(o.label)"
+      :title="t(o.label)"
       class="flex items-center gap-1.5 rounded-[9px] px-3 py-2.5 text-xs md:px-2.5 md:py-1.5 font-semibold transition-colors duration-(--motion-fast)"
       :class="
         mode === o.value
@@ -19,12 +19,14 @@
       @click="choose(o.value)"
     >
       <Icon :name="o.icon" class="size-3.5" aria-hidden="true" />
-      <span class="max-sm:sr-only">{{ $t(o.label) }}</span>
+      <span class="max-sm:sr-only">{{ t(o.label) }}</span>
     </button>
   </div>
 </template>
 
 <script lang="ts" setup>
+const { t } = useI18n();
+
 const mode = useColorMode({
   attribute: "data-theme",
   storageKey: "tempo-theme",

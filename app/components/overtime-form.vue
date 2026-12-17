@@ -1,10 +1,10 @@
 <template>
   <form class="flex flex-col gap-5" novalidate @submit.prevent="submit">
     <VField
-      :label="$t('overtime.form.date')"
+      :label="t('overtime.form.date')"
       :for="`${id}-date`"
       :error="errors.date"
-      :hint="isDayOff(date) ? $t('work.dayOffHint') : undefined"
+      :hint="isDayOff(date) ? t('work.dayOffHint') : undefined"
       required
     >
       <input
@@ -20,7 +20,7 @@
 
     <div class="grid grid-cols-2 gap-4">
       <VField
-        :label="$t('overtime.form.hours')"
+        :label="t('overtime.form.hours')"
         :for="`${id}-h`"
         :error="errors.hours"
       >
@@ -39,7 +39,7 @@
         />
       </VField>
       <VField
-        :label="$t('overtime.form.minutes')"
+        :label="t('overtime.form.minutes')"
         :for="`${id}-m`"
         :error="errors.minutes"
       >
@@ -65,10 +65,10 @@
     >
       <div class="min-w-0">
         <p class="text-[13px] font-medium text-info">
-          {{ $t("overtime.form.calculated") }}
+          {{ t("overtime.form.calculated") }}
         </p>
         <p class="mt-1 text-xs text-text-subtle">
-          {{ $t("overtime.form.willRecord") }}
+          {{ t("overtime.form.willRecord") }}
         </p>
       </div>
       <p
@@ -79,24 +79,24 @@
           preview ? Math.floor(preview / 60) : "–"
         }}</span>
         <span class="me-2 text-xs text-text-muted">{{
-          $t("overtime.form.hoursWord")
+          t("overtime.form.hoursWord")
         }}</span>
         <span class="text-3xl font-bold">{{
           preview ? preview % 60 : "–"
         }}</span>
         <span class="text-xs text-text-muted">{{
-          $t("overtime.form.minutesWord")
+          t("overtime.form.minutesWord")
         }}</span>
       </p>
     </div>
 
-    <VField :label="$t('overtime.form.notes')" :for="`${id}-notes`" optional>
+    <VField :label="t('overtime.form.notes')" :for="`${id}-notes`" optional>
       <textarea
         :id="`${id}-notes`"
         v-model="notes"
         rows="2"
         maxlength="300"
-        :placeholder="$t('overtime.form.notesPlaceholder')"
+        :placeholder="t('overtime.form.notesPlaceholder')"
         :class="[inputClass, 'h-auto resize-none py-2.5']"
       />
     </VField>
@@ -104,9 +104,9 @@
     <div
       class="mt-1 flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:justify-end"
     >
-      <VButton @click="emit('cancel')">{{ $t("common.cancel") }}</VButton>
+      <VButton @click="emit('cancel')">{{ t("common.cancel") }}</VButton>
       <VButton type="submit" variant="primary" :loading="saving">
-        {{ $t(entry ? "overtime.form.saveChanges" : "overtime.form.save") }}
+        {{ t(entry ? "overtime.form.saveChanges" : "overtime.form.save") }}
       </VButton>
     </div>
   </form>
