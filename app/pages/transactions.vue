@@ -106,23 +106,13 @@ const openDetails = (tx: Transaction) => {
     </div>
 
     <!-- load error -->
-    <state-panel v-else-if="ledger.loadError" tone="danger" icon="lucide:triangle-alert" :title="$t('transactions.error.title')" :body="$t('transactions.error.body')">
-      <VButton variant="primary" @click="reloadNuxtApp()">
-        <Icon name="lucide:refresh-cw" aria-hidden="true" />{{ $t("transactions.error.retry") }}
-      </VButton>
-    </state-panel>
+    <VEmptyState v-else-if="ledger.loadError" tone="danger" icon="lucide:triangle-alert" :title="$t('transactions.error.title')" :body="$t('transactions.error.body')" />
 
     <!-- first use -->
-    <state-panel v-else-if="!all.length" icon="lucide:arrow-left-right" :title="$t('transactions.empty.title')" :body="$t('transactions.empty.body')">
-      <VButton variant="primary" :to="useLocalePath()('overtime-new')">
-        <Icon name="lucide:plus" aria-hidden="true" />{{ $t("overtime.add") }}
-      </VButton>
-    </state-panel>
+    <VEmptyState v-else-if="!all.length" icon="lucide:arrow-left-right" :title="$t('transactions.empty.title')" :body="$t('transactions.empty.body')" />
 
     <!-- filtered to nothing -->
-    <state-panel v-else-if="!rows.length" icon="lucide:search-x" :title="$t('transactions.noResults.title')" :body="$t('transactions.noResults.body')">
-      <VButton @click="reset">{{ $t("transactions.reset") }}</VButton>
-    </state-panel>
+    <VEmptyState v-else-if="!rows.length" icon="lucide:search-x" :title="$t('transactions.noResults.title')" :body="$t('transactions.noResults.body')" />
 
     <template v-else>
       <!-- desktop table -->

@@ -76,11 +76,7 @@ const actions = [
       <div v-for="n in 4" :key="n" class="h-40 animate-pulse rounded-card bg-surface-muted" />
     </div>
 
-    <state-panel v-else-if="!store.types.length" icon="lucide:calendar-check" :title="$t('leave.empty.title')" :body="$t('leave.empty.body')">
-      <VButton variant="primary" @click="openType()">
-        <Icon name="lucide:plus" aria-hidden="true" />{{ $t("leave.addType") }}
-      </VButton>
-    </state-panel>
+    <VEmptyState v-else-if="!store.types.length" icon="lucide:calendar-check" :title="$t('leave.empty.title')" :body="$t('leave.empty.body')" />
 
     <template v-else>
       <!-- Totals are per unit: days and hours are never added together. -->

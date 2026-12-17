@@ -83,11 +83,7 @@ const timeRange = (e: (typeof store.entries)[number]) => {
       </div>
 
       <!-- empty -->
-      <state-panel v-else-if="!store.entries.length" icon="lucide:clock" :title="$t('overtime.empty.title')" :body="$t('overtime.empty.body')">
-        <VButton variant="primary" :to="localePath('overtime-new')">
-          <Icon name="lucide:plus" aria-hidden="true" />{{ $t("overtime.add") }}
-        </VButton>
-      </state-panel>
+      <VEmptyState v-else-if="!store.entries.length" icon="lucide:clock" :title="$t('overtime.empty.title')" :body="$t('overtime.empty.body')" />
 
       <template v-else>
         <!-- desktop table -->

@@ -15,9 +15,6 @@
     </span>
     <p class="mt-4 font-semibold">{{ title }}</p>
     <p v-if="body" class="mt-1 max-w-sm text-sm text-text-muted">{{ body }}</p>
-    <div v-if="$slots.default" class="mt-5 flex flex-wrap justify-center gap-3">
-      <slot />
-    </div>
   </div>
 </template>
 
