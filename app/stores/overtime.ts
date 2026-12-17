@@ -59,5 +59,6 @@ export const useOvertimeStore = defineStore("overtime", () => {
     loaded.value = false;
   }
 
-  return { entries, loaded, lastChangedId, load, add, update, remove, recordMovement, reset };
+  // `all` must be returned: Pinia only serializes/hydrates returned refs, otherwise SSR data never reaches the client.
+  return { all, entries, loaded, lastChangedId, load, add, update, remove, recordMovement, reset };
 });
