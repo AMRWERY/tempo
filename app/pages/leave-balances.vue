@@ -50,15 +50,17 @@ const cardStats = (type: LeaveType) => {
 
 <template>
   <div class="flex flex-col gap-6">
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+    <div class="flex items-start justify-between gap-4">
       <div>
-        <h1 class="text-[28px] font-bold leading-tight">{{ t("nav.leaveBalances") }}</h1>
+        <h1 class="text-2xl font-bold leading-tight sm:text-[28px]">{{ t("nav.leaveBalances") }}</h1>
         <p class="mt-1 text-sm text-text-muted">{{ t("leave.subtitle") }}</p>
       </div>
-      <VButton variant="primary" class="w-full sm:w-auto" @click="openType()">
+      <VButton variant="primary" class="max-md:hidden" @click="openType()">
         <Icon name="lucide:plus" aria-hidden="true" />{{ t("leave.addType") }}
       </VButton>
     </div>
+    <!-- mobile: floating add button -->
+    <VFab :label="t('leave.addType')" @click="openType()" />
 
     <div v-if="!store.loaded" class="grid gap-4 md:grid-cols-2" aria-busy="true">
       <div v-for="n in 4" :key="n" class="h-40 animate-pulse rounded-card bg-surface-muted" />

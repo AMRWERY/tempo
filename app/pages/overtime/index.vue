@@ -41,18 +41,18 @@ const timeRange = (e: (typeof store.entries)[number]) => {
 
 <template>
   <div class="flex flex-col gap-6">
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+    <div class="flex items-start justify-between gap-4">
       <div>
-        <h1 class="text-[28px] font-bold leading-tight">{{ t("overtime.title") }}</h1>
+        <h1 class="text-2xl font-bold leading-tight sm:text-[28px]">{{ t("overtime.title") }}</h1>
         <p class="mt-1 text-sm text-text-muted">{{ t("overtime.subtitle") }}</p>
       </div>
-      <div class="flex flex-col gap-3 sm:flex-row">
-        <VButton variant="primary" class="w-full sm:w-auto" :to="localePath('overtime-new')">
+      <VButton variant="primary" class="max-md:hidden" :to="localePath('overtime-new')">
         <Icon name="lucide:plus" aria-hidden="true" />
         {{ t("overtime.add") }}
       </VButton>
-      </div>
     </div>
+    <!-- mobile: floating add button -->
+    <VFab :label="t('overtime.add')" :to="localePath('overtime-new')" />
 
     <work-hours-card v-if="store.loaded" />
 
