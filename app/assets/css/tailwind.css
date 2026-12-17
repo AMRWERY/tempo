@@ -28,8 +28,10 @@
   --color-info: #55b8f5;
   --color-focus: #b4acff;
 
-  --shadow-card: inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 12px 32px -14px rgb(0 0 0 / 0.6);
-  --shadow-pop: inset 0 1px 0 0 rgb(255 255 255 / 0.08), 0 28px 70px -16px rgb(0 0 0 / 0.75);
+  --shadow-card:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 12px 32px -14px rgb(0 0 0 / 0.6);
+  --shadow-pop:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.08), 0 28px 70px -16px rgb(0 0 0 / 0.75);
   --glow-a: rgb(139 124 255 / 0.14);
   --glow-b: rgb(57 214 180 / 0.08);
 
@@ -70,8 +72,10 @@
   --color-info: #1f6fa5;
   --color-focus: #6557e8;
 
-  --shadow-card: 0 1px 0 0 rgb(20 20 40 / 0.04), 0 12px 32px -16px rgb(80 70 200 / 0.2);
-  --shadow-pop: 0 24px 64px -16px rgb(60 50 170 / 0.28), 0 4px 12px rgb(20 20 40 / 0.06);
+  --shadow-card:
+    0 1px 0 0 rgb(20 20 40 / 0.04), 0 12px 32px -16px rgb(80 70 200 / 0.2);
+  --shadow-pop:
+    0 24px 64px -16px rgb(60 50 170 / 0.28), 0 4px 12px rgb(20 20 40 / 0.06);
   --glow-a: rgb(101 87 232 / 0.1);
   --glow-b: rgb(13 159 131 / 0.07);
 }
@@ -374,7 +378,11 @@ dialog.tp-drawer[open]::backdrop {
 }
 @media (hover: hover) {
   .card-hover:hover {
-    border-color: color-mix(in oklab, var(--color-primary) 38%, var(--color-border));
+    border-color: color-mix(
+      in oklab,
+      var(--color-primary) 38%,
+      var(--color-border)
+    );
     box-shadow: var(--shadow-pop);
   }
 }
