@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { LeaveAction, LeaveType } from "~/types";
+import type { LeaveType } from "~/types";
 
 const { t } = useI18n();
 const fmt = useFormat();
@@ -33,13 +33,6 @@ const openType = (type: LeaveType | null = null) => {
   editingType.value = type;
   typeOpen.value = true;
 };
-const action = ref<{ type: LeaveType; kind: LeaveAction } | null>(null);
-const actionOpen = ref(false); // `action` is kept after closing so the dialog animates out with its content
-const openAction = (type: LeaveType, kind: LeaveAction) => {
-  action.value = { type, kind };
-  actionOpen.value = true;
-};
-
 const dec = (n: number, signed = false) => {
   const s = new Intl.NumberFormat(fmt.tag.value, { minimumFractionDigits: 1, maximumFractionDigits: 2 }).format(Math.abs(n));
   return signed ? `${n < 0 ? "−" : "+"}${s}` : s;
@@ -53,16 +46,6 @@ const cardStats = (type: LeaveType) => {
     { key: "adjustments", value: s.adjustments === 0 ? dec(0) : dec(s.adjustments, true), tone: "" },
   ];
 };
-const actionMeta = {
-  add: { icon: "lucide:circle-plus", tone: "positive" },
-  use: { icon: "lucide:circle-minus", tone: "danger" },
-  adjust: { icon: "lucide:sliders-horizontal", tone: "warning" },
-} as const;
-const actions = [
-  { kind: "add", variant: "secondary" },
-  { kind: "use", variant: "secondary" },
-  { kind: "adjust", variant: "ghost" },
-] as const;
 </script>
 
 <template>
@@ -124,19 +107,6 @@ const actions = [
               <dd class="numeric mt-0.5 text-sm font-semibold" :class="s.tone">{{ s.value }}<span class="sr-only"> {{ $t(`leave.units.${type.unit}`) }}</span></dd>
             </div>
           </dl>
-
-          <div class="mt-4 grid grid-cols-3 gap-2 border-t border-border pt-4 sm:flex sm:flex-wrap">
-            <VButton
-              v-for="a in actions"
-              :key="a.kind"
-              :variant="a.variant"
-              class="min-h-11 px-3 text-xs sm:min-h-10 sm:px-4"
-              @click="openAction(type, a.kind)"
-            >
-              <span class="max-sm:hidden">{{ $t(`leave.actions.${a.kind}`) }}</span>
-              <span class="sm:hidden">{{ $t(`leave.actionsShort.${a.kind}`) }}</span>
-            </VButton>
-          </div>
         </li>
       </ul>
 
@@ -145,16 +115,6 @@ const actions = [
 
     <VDialog v-model="typeOpen" :title="$t(editingType ? 'leave.editType' : 'leave.addType')" :description="$t('leave.form.dialogSubtitle')">
       <leave-type-form :type="editingType" @saved="typeOpen = false" @cancel="typeOpen = false" />
-    </VDialog>
-
-    <VDialog
-      v-model="actionOpen"
-      :title="action ? $t(`leave.actions.${action.kind}`) : ''"
-      :description="action ? $t('leave.form.typeUnit', { name: action.type.name, unit: $t(`leave.units.${action.type.unit}`) }) : undefined"
-      :icon="action ? actionMeta[action.kind].icon : undefined"
-      :tone="action ? actionMeta[action.kind].tone : undefined"
-    >
-      <leave-action-form v-if="action" v-model:kind="action.kind" :type="action.type" @saved="actionOpen = false" @cancel="actionOpen = false" />
     </VDialog>
   </div>
 </template>

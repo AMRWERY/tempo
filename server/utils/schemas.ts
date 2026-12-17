@@ -47,11 +47,4 @@ export const leaveTakenSchema = z
 
 export const leaveTypePatchSchema = leaveTypeCreateSchema.omit({ opening: true }).partial();
 
-export const leaveMovementSchema = z.object({
-  kind: z.enum(["add", "use", "adjust"]),
-  date: isoDate,
-  amount: amount2dp.refine((n) => n !== 0, "non-zero"),
-  note: z.string().trim().max(300),
-});
-
 export const idParamSchema = z.object({ id: z.string().uuid() });

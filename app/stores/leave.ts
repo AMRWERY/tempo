@@ -1,5 +1,4 @@
 import type {
-  LeaveMovementInput,
   LeaveTakenInput,
   LeaveStats,
   LeaveType,
@@ -69,12 +68,6 @@ export const useLeaveStore = defineStore("leave", () => {
     flash(id);
   }
 
-  async function record(type: LeaveType, input: LeaveMovementInput) {
-    await fetcher(`/api/leave-types/${type.id}/movements`, { method: "POST", body: input });
-    await ledger.load();
-    flash(type.id);
-  }
-
   const nameOf = (tx: { leaveTypeId?: string; leaveTypeName?: string }) =>
     types.value.find((x) => x.id === tx.leaveTypeId)?.name ?? tx.leaveTypeName;
 
@@ -83,5 +76,5 @@ export const useLeaveStore = defineStore("leave", () => {
     loaded.value = false;
   }
 
-  return { types, loaded, lastChangedId, load, statsOf, hasTransactions, addType, addTaken, updateType, record, nameOf, reset };
+  return { types, loaded, lastChangedId, load, statsOf, hasTransactions, addType, addTaken, updateType, nameOf, reset };
 });

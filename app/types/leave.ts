@@ -1,5 +1,4 @@
 export type LeaveUnit = "days" | "hours";
-export type LeaveAction = "add" | "use" | "adjust";
 export type LeaveColor = "none" | "primary" | "positive" | "warning" | "danger" | "info";
 
 export interface LeaveType {
@@ -32,14 +31,6 @@ export interface LeaveTakenInput {
   end: string;
   /** working days between start and end */
   days: number;
-}
-
-export interface LeaveMovementInput {
-  kind: LeaveAction;
-  date: string;
-  /** signed: positive adds to the balance, negative deducts */
-  amount: number;
-  note: string;
 }
 
 export interface LeaveStats {

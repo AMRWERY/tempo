@@ -26,12 +26,6 @@ export interface LeaveTypeFormValues {
   color: LeaveColor;
 }
 
-export interface LeaveActionFormValues {
-  date: string;
-  amount: number | string;
-  note: string;
-}
-
 export interface LoginFormValues {
   email: string;
   password: string;

@@ -219,7 +219,7 @@
     }
   },
   "leave": {
-    "subtitle": "Track your personal leave categories, units, and manual balance movements.",
+    "subtitle": "Track your personal leave types and the vacations you take.",
     "addType": "Add leave type",
     "units": {
       "days": "days",
@@ -237,16 +237,6 @@
       "used": "Used",
       "adjustments": "Adj"
     },
-    "actions": {
-      "add": "Add Balance",
-      "use": "Record Leave Used",
-      "adjust": "Adjust Balance"
-    },
-    "actionsShort": {
-      "add": "Add",
-      "use": "Use",
-      "adjust": "Adjust"
-    },
     "empty": {
       "title": "No leave types yet",
       "body": "Create a leave type, like Annual or Sick leave, to start tracking its balance."
@@ -258,25 +248,13 @@
       "opening": "Opening balance",
       "description": "Short description",
       "saveType": "Save leave type",
-      "amount": "Amount",
-      "adjustAmount": "Adjustment",
-      "adjustHint": "Use a negative number to deduct.",
-      "note": "Note / Reason",
       "reason": "Note / Reason",
       "saveTransaction": "Save Transaction",
       "dialogSubtitle": "Configure a personal leave category, unit, and opening balance.",
-      "openingLocked": "The opening balance is part of the ledger. Use Adjust Balance to change it.",
       "unitNote": "Changing a unit after transactions exist is disabled or requires a balance-safe migration to keep the ledger accurate.",
       "descriptionPlaceholder": "e.g., Paid time off for exams, courses, or study days",
-      "typeUnit": "{name} · Unit: {unit}",
       "action": "Action",
       "date": "Transaction date",
-      "placeholder": {
-        "add": "e.g., Year-end allowance credit or holiday time off",
-        "use": "e.g., Family trip or doctor appointment",
-        "adjust": "e.g., Correction after HR statement"
-      },
-      "impact": "Balance impact preview",
       "creates": "Creates: {type}",
       "before": "Before",
       "change": "Change",
@@ -289,12 +267,6 @@
       "nameRequired": "Enter a name for the leave type.",
       "nameTaken": "A leave type with this name already exists.",
       "openingInvalid": "Enter 0 or more, with up to two decimals.",
-      "amountRequired": "Enter an amount.",
-      "amountInvalid": "Enter a number with up to two decimals.",
-      "amountPositive": "Amount must be greater than zero.",
-      "adjustNonZero": "Adjustment can’t be zero.",
-      "exceeds": "This is more than the available balance ({available}).",
-      "negative": "This would make the balance negative (available: {available}).",
       "reasonRequired": "A reason is required for adjustments.",
       "startRequired": "Choose a start date.",
       "endRequired": "Choose an end date.",
@@ -303,7 +275,6 @@
     },
     "toast": {
       "typeAdded": "Leave type “{name}” added.",
-      "balanceUpdated": "{name} balance updated: {balance} available.",
       "typeUpdated": "Leave type “{name}” updated.",
       "typeAddedDeducted": "Leave type “{name}” added. {n} days deducted from your annual balance."
     },
@@ -385,7 +356,6 @@
     "above": "Above target",
     "dayOff": "Total days off this month",
     "dayOffHint": "This is a day off (Fri/Sat): every hour counts as overtime.",
-    "annualFill": "Annual entitlement · {n} days",
     "annualTitle": "Annual vacation · {year}",
     "annualLeft": "{n} days left",
     "annualUsed": "{used} used of {total} days",

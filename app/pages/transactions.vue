@@ -87,9 +87,6 @@ const openDetails = (tx: Transaction) => {
         <h1 class="text-[28px] font-bold leading-tight">{{ $t("nav.transactions") }}</h1>
         <p class="mt-1 text-sm text-text-muted">{{ $t("transactions.subtitle") }}</p>
       </div>
-      <p v-if="ledger.loaded" class="numeric shrink-0 pt-2 text-xs font-medium text-info">
-        {{ $t("transactions.movements", all.length, { named: { n: fmt.number(Math.round(countShown)) } }) }}
-      </p>
     </div>
 
     <!-- overtime / vacations -->

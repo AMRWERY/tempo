@@ -91,7 +91,6 @@
       :label="$t('leave.form.opening')"
       :for="`${id}-opening`"
       :error="errors.opening"
-      :hint="editing ? $t('leave.form.openingLocked') : undefined"
     >
       <div class="relative">
         <input
