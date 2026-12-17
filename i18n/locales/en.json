@@ -1,0 +1,359 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "edit": "Edit",
+    "delete": "Delete",
+    "optional": "Optional"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "overtime": "Overtime",
+    "transactions": "Transactions",
+    "leaveBalances": "Leave Balances",
+    "logout": "Log out"
+  },
+  "header": {
+    "language": "Language",
+    "theme": {
+      "label": "Theme",
+      "dark": "Dark",
+      "light": "Light"
+    }
+  },
+  "duration": {
+    "hm": "{h}h {m}m"
+  },
+  "overtime": {
+    "title": "Overtime",
+    "subtitle": "Register extra working time and review saved overtime entries.",
+    "add": "Add overtime",
+    "summary": "Overtime summary",
+    "available": "Available overtime",
+    "earned": "Earned",
+    "currentBalance": "Current balance",
+    "recordedIn": "Recorded in {month}",
+    "savedEntries": "{n} saved entries | {n} saved entry | {n} saved entries",
+    "entries": "Saved entries",
+    "reversalNote": "Edits & removals log a reversal in Transactions",
+    "empty": {
+      "title": "No overtime entries yet",
+      "body": "Add your first entry to start your overtime balance."
+    },
+    "list": {
+      "date": "Date",
+      "timeRange": "Time range",
+      "notes": "Notes",
+      "duration": "Duration",
+      "actions": "Actions",
+      "manual": "Manual duration",
+      "nextDay": "(next day)",
+      "break": "{m}m break"
+    },
+    "form": {
+      "editTitle": "Edit overtime",
+      "date": "Date",
+      "method": "Entry method",
+      "methodRange": "Calculate from time",
+      "methodManual": "Enter duration manually",
+      "start": "Start time",
+      "end": "End time",
+      "overnight": "End time is on the next day",
+      "break": "Break (minutes)",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "calculated": "Calculated overtime duration",
+      "notes": "Note",
+      "save": "Save Overtime",
+      "saveChanges": "Save changes",
+      "pageTitle": "Register overtime",
+      "pageSubtitle": "Log extra working time as an overtime-earned transaction.",
+      "backTo": "Back to Overtime",
+      "notFound": "This entry no longer exists.",
+      "methodRangeShort": "From time",
+      "methodManualShort": "Manual",
+      "willRecord": "Will be recorded as an overtime-earned transaction",
+      "hoursWord": "hours",
+      "minutesWord": "minutes",
+      "notesPlaceholder": "e.g., Release deployment verification"
+    },
+    "delete": {
+      "title": "Delete this entry?",
+      "message": "The entry will be removed and a reversal will be added to Transactions. Your balance history stays intact."
+    },
+    "toast": {
+      "saved": "Overtime saved: {duration} added to your balance.",
+      "updated": "Entry updated. A correction was logged in Transactions.",
+      "deleted": "Entry deleted. A reversal was logged in Transactions.",
+      "failed": "Couldn't save the entry. Your input is kept, please try again."
+    },
+    "move": {
+      "open": "Use / adjust",
+      "titleUse": "Record Overtime Used",
+      "subUse": "Deduct hours from your banked overtime balance.",
+      "titleAdjust": "Adjust Overtime",
+      "subAdjust": "Manually correct your overtime balance, with a reason.",
+      "available": "Available overtime balance",
+      "tabUse": "Record Used",
+      "tabAdjust": "Manual Adjustment",
+      "direction": "Direction",
+      "add": "Add time",
+      "deduct": "Deduct time",
+      "preview": "Resulting balance preview",
+      "placeholder": {
+        "use": "e.g., Compensatory afternoon off",
+        "adjust": "e.g., Correction after manager review"
+      },
+      "exceeds": "This is more than your available overtime ({available}).",
+      "negative": "This would make your overtime balance negative (available: {available}).",
+      "toast": "Saved. Overtime balance is now {balance}."
+    }
+  },
+  "validation": {
+    "dateRequired": "Choose a date.",
+    "startRequired": "Enter a start time.",
+    "endRequired": "Enter an end time.",
+    "endAfterStart": "End time must be after the start time. If the session ends the next day, check “Ends the next day”.",
+    "breakTooLong": "The break is as long as, or longer than, the session.",
+    "breakInvalid": "Enter the break as a whole number of minutes (0 or more).",
+    "hoursInvalid": "Hours must be a whole number from 0 to 24.",
+    "minutesInvalid": "Minutes must be a whole number from 0 to 59.",
+    "durationPositive": "Enter a duration greater than zero."
+  },
+  "units": {
+    "days": "{n} days | {n} day | {n} days",
+    "hours": "{n} hours | {n} hour | {n} hours"
+  },
+  "transactions": {
+    "subtitle": "Unified chronological ledger of all overtime and leave balance movements.",
+    "movements": "{n} movements | {n} movement | {n} movements",
+    "filters": "Filters",
+    "search": "Search",
+    "searchPlaceholder": "Search description or note...",
+    "dateRange": "Date range",
+    "dates": {
+      "all": "All dates",
+      "days7": "Last 7 days",
+      "days30": "Last 30 days",
+      "month": "This month",
+      "year": "This year"
+    },
+    "category": "Category",
+    "categories": {
+      "all": "All categories",
+      "overtime": "Overtime",
+      "leave": "Leave"
+    },
+    "leaveType": "Leave type",
+    "allLeaveTypes": "All leave types",
+    "reset": "Reset",
+    "cols": {
+      "date": "Date",
+      "type": "Transaction type",
+      "description": "Description",
+      "balanceType": "Balance / Leave type",
+      "amount": "Amount",
+      "balanceAfter": "Balance after"
+    },
+    "types": {
+      "overtime_earned": "Overtime Earned",
+      "overtime_used": "Overtime Used",
+      "overtime_adjustment": "Overtime Adjustment",
+      "leave_added": "Leave Balance Added",
+      "leave_used": "Leave Used",
+      "leave_adjustment": "Leave Adjustment",
+      "opening_balance": "Opening Balance",
+      "reversal": "Reversal / Correction"
+    },
+    "desc": {
+      "reversalEdit": "Reversal: entry of {date} was edited",
+      "reversalDelete": "Reversal: entry of {date} was deleted",
+      "reversalCorrect": "Correction: reversal of {ref}"
+    },
+    "empty": {
+      "title": "No transactions yet",
+      "body": "Every overtime or leave balance change will appear here."
+    },
+    "noResults": {
+      "title": "No transactions found",
+      "body": "Try different filters or clear them to see everything."
+    },
+    "details": {
+      "title": "Transaction details",
+      "balanceBefore": "Balance before",
+      "balanceAfter": "Balance after",
+      "recorded": "Recorded",
+      "subtitle": "Immutable ledger record and balance impact.",
+      "date": "Transaction date",
+      "unit": "Unit",
+      "notes": "Description & notes",
+      "metadata": "Creation metadata",
+      "source": "Source",
+      "appendTitle": "Append-only ledger record",
+      "appendBody": "Historical balance changes are never silently edited or deleted. To fix a mistake, create a linked reversal or compensating entry."
+    },
+    "unitLabel": {
+      "minutes": "hours & minutes",
+      "days": "days",
+      "hours": "hours"
+    },
+    "sources": {
+      "overtime_registration": "Overtime Registration",
+      "overtime_movement": "Overtime Balance",
+      "leave_balances": "Leave Balances",
+      "correction": "Correction"
+    },
+    "correct": {
+      "open": "Correct transaction",
+      "already": "Already corrected by a linked reversal.",
+      "confirmTitle": "Create a correcting entry?",
+      "confirmBody": "The original transaction {ref} stays in the ledger. A new reversal linked to it is added, which cancels its effect on the balance.",
+      "negative": "This correction would make the balance negative, so it can’t be created.",
+      "confirm": "Create correction",
+      "back": "Back",
+      "toast": "Correction recorded.",
+      "doneTitle": "Correction recorded",
+      "doneBody": "Reversal {ref} was added and linked to the original. The balance is now {balance}.",
+      "done": "Done"
+    },
+    "error": {
+      "title": "Couldn’t load transactions",
+      "body": "Your saved history couldn’t be read. Try again; if it keeps failing, check that your browser allows site storage.",
+      "retry": "Retry"
+    }
+  },
+  "leave": {
+    "subtitle": "Track your personal leave categories, units, and manual balance movements.",
+    "addType": "Add leave type",
+    "totals": "Totals per unit",
+    "total": {
+      "days": "Total available (day-based leave)",
+      "hours": "Total available (hour-based leave)"
+    },
+    "totalShort": {
+      "days": "Total (Days)",
+      "hours": "Total (Hours)"
+    },
+    "totalNote": {
+      "days": "Only day-unit balances combined",
+      "hours": "Kept separate from days"
+    },
+    "typeCount": "{n} types | {n} type | {n} types",
+    "availableIn": "Available balance · {unit}",
+    "units": {
+      "days": "days",
+      "hours": "hours"
+    },
+    "stats": {
+      "opening": "Opening",
+      "additions": "Additions",
+      "used": "Used",
+      "adjustments": "Adjustments"
+    },
+    "statsShort": {
+      "opening": "Open",
+      "additions": "Add",
+      "used": "Used",
+      "adjustments": "Adj"
+    },
+    "actions": {
+      "add": "Add Balance",
+      "use": "Record Leave Used",
+      "adjust": "Adjust Balance"
+    },
+    "actionsShort": {
+      "add": "Add",
+      "use": "Use",
+      "adjust": "Adjust"
+    },
+    "empty": {
+      "title": "No leave types yet",
+      "body": "Create a leave type, like Annual or Sick leave, to start tracking its balance."
+    },
+    "form": {
+      "name": "Leave type name",
+      "namePlaceholder": "e.g., Annual Leave",
+      "unit": "Unit",
+      "opening": "Opening balance",
+      "description": "Short description",
+      "saveType": "Save leave type",
+      "amount": "Amount",
+      "adjustAmount": "Adjustment",
+      "adjustHint": "Use a negative number to deduct.",
+      "note": "Note / Reason",
+      "reason": "Note / Reason",
+      "saveTransaction": "Save Transaction",
+      "dialogSubtitle": "Configure a personal leave category, unit, and opening balance.",
+      "openingLocked": "The opening balance is part of the ledger. Use Adjust Balance to change it.",
+      "unitNote": "Changing a unit after transactions exist is disabled or requires a balance-safe migration to keep the ledger accurate.",
+      "descriptionPlaceholder": "e.g., Paid time off for exams, courses, or study days",
+      "color": "Visual marker color",
+      "typeUnit": "{name} · Unit: {unit}",
+      "action": "Action",
+      "date": "Transaction date",
+      "placeholder": {
+        "add": "e.g., Year-end allowance credit or holiday time off",
+        "use": "e.g., Family trip or doctor appointment",
+        "adjust": "e.g., Correction after HR statement"
+      },
+      "impact": "Balance impact preview",
+      "creates": "Creates: {type}",
+      "before": "Before",
+      "change": "Change",
+      "after": "After"
+    },
+    "validation": {
+      "nameRequired": "Enter a name for the leave type.",
+      "nameTaken": "A leave type with this name already exists.",
+      "openingInvalid": "Enter 0 or more, with up to two decimals.",
+      "amountRequired": "Enter an amount.",
+      "amountInvalid": "Enter a number with up to two decimals.",
+      "amountPositive": "Amount must be greater than zero.",
+      "adjustNonZero": "Adjustment can’t be zero.",
+      "exceeds": "This is more than the available balance ({available}).",
+      "negative": "This would make the balance negative (available: {available}).",
+      "reasonRequired": "A reason is required for adjustments."
+    },
+    "toast": {
+      "typeAdded": "Leave type “{name}” added.",
+      "balanceUpdated": "{name} balance updated: {balance} available.",
+      "typeUpdated": "Leave type “{name}” updated."
+    },
+    "editType": "Edit leave type",
+    "colors": {
+      "none": "None",
+      "primary": "Indigo",
+      "positive": "Mint",
+      "warning": "Amber",
+      "danger": "Red",
+      "info": "Blue"
+    },
+    "tabs": {
+      "add": "Add Balance",
+      "use": "Record Used",
+      "adjust": "Adjust"
+    }
+  },
+  "app": {
+    "description": "Tempo: a personal overtime and leave balance tracker."
+  },
+  "auth": {
+    "title": "Sign in",
+    "subtitle": "Sign in to your Tempo account to see your overtime and leave balances.",
+    "email": "Email",
+    "password": "Password",
+    "show": "Show password",
+    "hide": "Hide password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "error": {
+      "invalid": "Email or password is incorrect.",
+      "generic": "Couldn’t sign you in. Check your connection and try again."
+    },
+    "validation": {
+      "emailRequired": "Enter your email.",
+      "emailInvalid": "Enter a valid email address.",
+      "passwordRequired": "Enter your password."
+    }
+  }
+}

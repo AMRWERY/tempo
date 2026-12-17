@@ -1,0 +1,40 @@
+/** Locale-aware display helpers. Stored values stay machine-readable (minutes, ISO dates). */
+export function useFormat() {
+  const { locale, t } = useI18n();
+
+  // Gregorian calendar and Latin digits in both languages keeps times/dates unambiguous.
+  const tag = computed(() =>
+    locale.value === "ar" ? "ar-EG-u-ca-gregory-nu-latn" : "en-US",
+  );
+
+  const pad2 = (n: number) => String(n).padStart(2, "0");
+
+  const duration = (minutes: number) => {
+    const abs = Math.abs(Math.round(minutes));
+    return t("duration.hm", { h: Math.floor(abs / 60), m: pad2(abs % 60) });
+  };
+  /** Always carries an explicit + or − so direction never relies on color alone. */
+  const signedDuration = (minutes: number) =>
+    `${minutes < 0 ? "−" : "+"}${duration(minutes)}`;
+
+  const parse = (iso: string) => {
+    const [y, m, d] = iso.split("-").map(Number);
+    return new Date(y!, (m ?? 1) - 1, d);
+  };
+  const date = (iso: string) =>
+    new Intl.DateTimeFormat(tag.value, {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    }).format(parse(iso));
+  const dateLong = (iso: string) =>
+    new Intl.DateTimeFormat(tag.value, { weekday: "long", month: "short", day: "numeric", year: "numeric" }).format(parse(iso));
+  const month = (iso: string) =>
+    new Intl.DateTimeFormat(tag.value, {
+      month: "long",
+      year: "numeric",
+    }).format(parse(iso));
+  const number = (n: number) => new Intl.NumberFormat(tag.value).format(n);
+
+  return { tag, dateLong, duration, signedDuration, date, month, number };
+}
