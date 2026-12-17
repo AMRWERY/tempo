@@ -124,9 +124,7 @@ const actions = [
                 <span class="truncate">{{ type.name }}</span>
                 <VIconButton icon="lucide:pencil" :label="$t('leave.editType')" class="-my-1 !size-9 md:!size-7" @click="openType(type)" />
               </h2>
-              <p class="mt-0.5 text-xs text-text-muted">{{ $t("leave.availableIn", { unit: $t(`leave.units.${type.unit}`) }) }}</p>
             </div>
-            <p class="numeric shrink-0 text-2xl font-bold text-positive sm:text-[28px]"><animated-value :value="store.statsOf(type.id).available" :format="(n: number) => view.value(n, type.unit)" /></p>
           </div>
           <p v-if="type.description" class="mt-2 text-xs text-text-subtle">{{ type.description }}</p>
 

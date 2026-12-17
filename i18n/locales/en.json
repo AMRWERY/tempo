@@ -230,7 +230,6 @@
       "hours": "Kept separate from days"
     },
     "typeCount": "{n} types | {n} type | {n} types",
-    "availableIn": "Available balance · {unit}",
     "units": {
       "days": "days",
       "hours": "hours"
