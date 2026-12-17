@@ -39,3 +39,13 @@ export const inWorkPeriod = (iso: string, reference: string): boolean => {
   const { start, end } = workPeriod(reference);
   return iso >= start && iso <= end;
 };
+
+/** Working days from `start` to `end`, both included, skipping the days off (Fri/Sat). 0 when the range is invalid. */
+export const workingDays = (start: string, end: string): number => {
+  if (!start || !end || end < start) return 0;
+  let n = 0;
+  for (let d = parseISO(start); toISO(d) <= end; d.setDate(d.getDate() + 1)) {
+    if (!(WORK.daysOff as readonly number[]).includes(d.getDay())) n++;
+  }
+  return n;
+};

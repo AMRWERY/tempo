@@ -278,7 +278,6 @@
       "openingLocked": "The opening balance is part of the ledger. Use Adjust Balance to change it.",
       "unitNote": "Changing a unit after transactions exist is disabled or requires a balance-safe migration to keep the ledger accurate.",
       "descriptionPlaceholder": "e.g., Paid time off for exams, courses, or study days",
-      "color": "Visual marker color",
       "typeUnit": "{name} · Unit: {unit}",
       "action": "Action",
       "date": "Transaction date",
@@ -291,7 +290,10 @@
       "creates": "Creates: {type}",
       "before": "Before",
       "change": "Change",
-      "after": "After"
+      "after": "After",
+      "start": "Start date",
+      "end": "End date",
+      "deductNote": "{n} working day will be deducted from your annual balance of {limit} days (Fri/Sat excluded). | {n} working day will be deducted from your annual balance of {limit} days (Fri/Sat excluded). | {n} working days will be deducted from your annual balance of {limit} days (Fri/Sat excluded)."
     },
     "validation": {
       "nameRequired": "Enter a name for the leave type.",
@@ -303,22 +305,19 @@
       "adjustNonZero": "Adjustment can’t be zero.",
       "exceeds": "This is more than the available balance ({available}).",
       "negative": "This would make the balance negative (available: {available}).",
-      "reasonRequired": "A reason is required for adjustments."
+      "reasonRequired": "A reason is required for adjustments.",
+      "startRequired": "Choose a start date.",
+      "endRequired": "Choose an end date.",
+      "endBeforeStart": "End date can’t be before the start date.",
+      "noWorkingDays": "This period has no working days (Fri/Sat are days off)."
     },
     "toast": {
       "typeAdded": "Leave type “{name}” added.",
       "balanceUpdated": "{name} balance updated: {balance} available.",
-      "typeUpdated": "Leave type “{name}” updated."
+      "typeUpdated": "Leave type “{name}” updated.",
+      "typeAddedDeducted": "Leave type “{name}” added. {n} days deducted from your annual balance."
     },
     "editType": "Edit leave type",
-    "colors": {
-      "none": "None",
-      "primary": "Indigo",
-      "positive": "Mint",
-      "warning": "Amber",
-      "danger": "Red",
-      "info": "Blue"
-    },
     "tabs": {
       "add": "Add Balance",
       "use": "Record Used",

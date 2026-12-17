@@ -18,6 +18,9 @@ export interface OvertimeMovementFormValues {
 export interface LeaveTypeFormValues {
   name: string;
   unit: LeaveUnit;
+  /** YYYY-MM-DD, required when creating */
+  start: string;
+  end: string;
   opening: number | string;
   description: string;
   color: LeaveColor;

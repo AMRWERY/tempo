@@ -18,7 +18,43 @@
       />
     </VField>
 
-    <fieldset :disabled="unitLocked">
+    <template v-if="!editing">
+      <div class="flex flex-col gap-5">
+        <VField :label="$t('leave.form.start')" :for="`${id}-start`" :error="errors.start" required>
+          <input
+            :id="`${id}-start`"
+            v-model="start"
+            v-bind="startAttrs"
+            type="date"
+            :class="inputClass"
+            :aria-invalid="!!errors.start"
+            required
+          />
+        </VField>
+        <VField :label="$t('leave.form.end')" :for="`${id}-end`" :error="errors.end" required>
+          <input
+            :id="`${id}-end`"
+            v-model="end"
+            v-bind="endAttrs"
+            type="date"
+            :min="start || undefined"
+            :class="inputClass"
+            :aria-invalid="!!errors.end"
+            required
+          />
+        </VField>
+      </div>
+      <p
+        v-if="days > 0"
+        class="-mt-2 flex items-start gap-2.5 rounded-control border border-border bg-surface-muted px-3.5 py-3 text-xs leading-relaxed text-text-muted"
+        aria-live="polite"
+      >
+        <Icon name="lucide:calendar-minus" class="mt-0.5 size-4 shrink-0 text-info" aria-hidden="true" />
+        {{ $t("leave.form.deductNote", { n: fmt.number(days), limit: fmt.number(WORK.annualLeaveDays) }, days) }}
+      </p>
+    </template>
+
+    <fieldset v-if="editing" :disabled="unitLocked">
       <legend class="mb-1.5 text-[13px] font-medium">
         {{ $t("leave.form.unit") }}
       </legend>
@@ -66,8 +102,8 @@
           inputmode="decimal"
           min="0"
           step="any"
-          :disabled="editing"
-          :class="[inputClass, 'pe-16 disabled:opacity-60']"
+          readonly
+          :class="[inputClass, 'pe-16 read-only:cursor-default read-only:opacity-70']"
           :aria-invalid="!!errors.opening"
         />
         <span
@@ -78,6 +114,7 @@
     </VField>
 
     <p
+      v-if="editing"
       class="flex items-start gap-2.5 rounded-control border border-border bg-surface-muted px-3.5 py-3 text-xs leading-relaxed text-text-muted"
     >
       <Icon
@@ -99,45 +136,6 @@
       />
     </VField>
 
-    <fieldset>
-      <legend class="mb-2 text-[13px] font-medium">
-        {{ $t("leave.form.color") }}
-        <span class="font-normal text-text-subtle"
-          >({{ $t("common.optional") }})</span
-        >
-      </legend>
-      <div class="flex flex-wrap items-center gap-3">
-        <label v-for="c in colors" :key="c" class="cursor-pointer">
-          <input
-            v-model="color"
-            type="radio"
-            name="color"
-            :value="c"
-            class="peer sr-only"
-          />
-          <span
-            class="block size-7 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-surface-raised transition-shadow duration-(--motion-fast) peer-checked:ring-text peer-focus-visible:outline-2 peer-focus-visible:outline-focus"
-            :class="`bg-${c}`"
-            :title="$t(`leave.colors.${c}`)"
-          />
-          <span class="sr-only">{{ $t(`leave.colors.${c}`) }}</span>
-        </label>
-        <label class="cursor-pointer">
-          <input
-            v-model="color"
-            type="radio"
-            name="color"
-            value="none"
-            class="peer sr-only"
-          />
-          <span
-            class="block rounded-full border border-border bg-surface-muted px-3 py-1 text-xs text-text-muted peer-checked:border-text peer-checked:text-text peer-focus-visible:outline-2 peer-focus-visible:outline-focus"
-            >{{ $t("leave.colors.none") }}</span
-          >
-        </label>
-      </div>
-    </fieldset>
-
     <div
       class="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row-reverse sm:justify-start"
     >
@@ -150,7 +148,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { LeaveColor, LeaveType, LeaveTypeFormValues } from "~/types";
+import type { LeaveType, LeaveTypeFormValues } from "~/types";
 
 const props = defineProps<{ type?: LeaveType | null }>();
 const emit = defineEmits<{ saved: []; cancel: [] }>();
@@ -158,6 +156,7 @@ const { t } = useI18n();
 const store = useLeaveStore();
 const view = useTransactionView();
 const toast = useToast();
+const fmt = useFormat();
 const id = useId();
 
 const editing = !!props.type;
@@ -169,11 +168,13 @@ const currentOpening = computed(() =>
   props.type ? store.statsOf(props.type.id).opening : 0,
 );
 
-const { errors, defineField, handleSubmit, setFieldError } =
+const { errors, defineField, handleSubmit, setFieldError, validateField } =
   useForm<LeaveTypeFormValues>({
     initialValues: {
       name: props.type?.name ?? "",
       unit: props.type?.unit ?? "days",
+      start: "",
+      end: "",
       opening: editing ? currentOpening.value : 0,
       description: props.type?.description ?? "",
       color: props.type?.color ?? "primary",
@@ -190,6 +191,15 @@ const { errors, defineField, handleSubmit, setFieldError } =
           ) || t("leave.validation.nameTaken")
         );
       },
+      start: (v: string) => editing || !!v || t("leave.validation.startRequired"),
+      end: (v: string, ctx: any) => {
+        if (editing) return true;
+        if (!v) return t("leave.validation.endRequired");
+        const f = ctx.form as LeaveTypeFormValues;
+        if (!f.start) return true;
+        if (v < f.start) return t("leave.validation.endBeforeStart");
+        return workingDays(f.start, v) > 0 || t("leave.validation.noWorkingDays");
+      },
       opening: (v: unknown) => {
         if (editing || v === "" || v == null) return true;
         const n = Number(v);
@@ -202,9 +212,17 @@ const { errors, defineField, handleSubmit, setFieldError } =
   });
 const [name, nameAttrs] = defineField("name");
 const [unit] = defineField("unit");
+const [start, startAttrs] = defineField("start");
+const [end, endAttrs] = defineField("end");
 const [opening, openingAttrs] = defineField("opening");
 const [description] = defineField("description");
-const [color] = defineField("color");
+
+/** Working days between the two dates; they are deducted from the annual balance on save. */
+const days = computed(() => (editing ? 0 : workingDays(start.value, end.value)));
+
+watch(start, () => end.value && validateField("end"));
+// When creating, the opening balance is simply the selected days (it is then recorded as used).
+if (!editing) watch(days, (n) => (opening.value = n), { immediate: true });
 
 const saving = ref(false);
 const submit = handleSubmit(async (v) => {
@@ -219,12 +237,21 @@ const submit = handleSubmit(async (v) => {
       await store.updateType(props.type.id, { ...base, unit: v.unit });
       toast.success(t("leave.toast.typeUpdated", { name: base.name }));
     } else {
-      await store.addType({
+      // The days are funded by the opening balance, then recorded as used: this type ends at 0
+      // and the annual (21-day) figure drops by the working days of the period.
+      const n = workingDays(v.start, v.end);
+      const created = await store.addType({
         ...base,
-        unit: v.unit,
-        opening: Number(v.opening) || 0,
+        unit: "days",
+        opening: n,
       });
-      toast.success(t("leave.toast.typeAdded", { name: base.name }));
+      await store.record(created, {
+        kind: "use",
+        date: v.start,
+        amount: n,
+        note: `${v.start} → ${v.end}`,
+      });
+      toast.success(t("leave.toast.typeAddedDeducted", { name: base.name, n: fmt.number(n) }));
     }
     emit("saved");
   } catch (e) {
@@ -240,12 +267,4 @@ const units = [
   { value: "days", label: "leave.units.days" },
   { value: "hours", label: "leave.units.hours" },
 ] as const;
-
-const colors: LeaveColor[] = [
-  "primary",
-  "positive",
-  "warning",
-  "danger",
-  "info",
-];
 </script>
