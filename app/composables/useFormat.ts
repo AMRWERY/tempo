@@ -40,10 +40,15 @@ export function useFormat() {
     const f = new Intl.DateTimeFormat(tag.value, { day: "numeric", month: "short" });
     return `${f.format(parse(start))} – ${f.format(parse(end))}`;
   };
+  /** "13 Jul 2026 – 12 Jul 2027" for the work year containing `iso` */
+  const yearRange = (iso: string) => {
+    const { start, end } = workYear(iso);
+    return `${date(start)} – ${date(end)}`;
+  };
   const time = (d: Date) => new Intl.DateTimeFormat(tag.value, { hour: "numeric", minute: "2-digit" }).format(d);
   const dayShort = (d: Date) =>
     new Intl.DateTimeFormat(tag.value, { weekday: "short", month: "short", day: "numeric" }).format(d);
   const number = (n: number) => new Intl.NumberFormat(tag.value).format(n);
 
-  return { tag, time, dayShort, dateLong, duration, signedDuration, date, month, period, number };
+  return { tag, time, dayShort, dateLong, duration, signedDuration, date, month, period, yearRange, number };
 }

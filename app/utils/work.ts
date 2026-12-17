@@ -8,8 +8,10 @@ export const WORK = {
   daysOff: [5, 6],
   /** a work "month" runs from the 22nd to the 21st of the next month (e.g. 22 Nov – 21 Dec) */
   periodStartDay: 22,
-  /** vacation entitlement per year, in days */
+  /** vacation entitlement per work year, in days */
   annualLeaveDays: 21,
+  /** the work year starts on 13 July and the vacation balance resets then (month is 1-based) */
+  yearStart: { month: 7, day: 13 },
 } as const;
 
 /** Parse YYYY-MM-DD as a local date (no timezone shift). */
@@ -48,4 +50,15 @@ export const workingDays = (start: string, end: string): number => {
     if (!(WORK.daysOff as readonly number[]).includes(d.getDay())) n++;
   }
   return n;
+};
+
+/** The work year that contains `iso`: 13 July to 12 July of the next year (inclusive, YYYY-MM-DD). */
+export const workYear = (iso: string): { start: string; end: string } => {
+  const d = parseISO(iso);
+  const { month, day } = WORK.yearStart;
+  const startYear = d >= new Date(d.getFullYear(), month - 1, day) ? d.getFullYear() : d.getFullYear() - 1;
+  return {
+    start: toISO(new Date(startYear, month - 1, day)),
+    end: toISO(new Date(startYear + 1, month - 1, day - 1)),
+  };
 };

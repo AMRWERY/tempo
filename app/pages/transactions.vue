@@ -25,7 +25,7 @@ const cutoff = (range: string) => {
   if (range === "days7") d.setDate(d.getDate() - 7);
   else if (range === "days30") d.setDate(d.getDate() - 30);
   else if (range === "month") return workPeriod(todayISO()).start;
-  else if (range === "year") d.setMonth(0, 1);
+  else if (range === "year") return workYear(todayISO()).start;
   else return "";
   const p = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;

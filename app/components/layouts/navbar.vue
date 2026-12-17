@@ -33,8 +33,8 @@ const baseName = useRouteBaseName();
 
 const items = [
   { name: "overtime", icon: "lucide:clock", label: "nav.overtime" },
-  { name: "transactions", icon: "lucide:arrow-left-right", label: "nav.transactions" },
   { name: "leave-balances", icon: "lucide:calendar-check", label: "nav.leaveBalances" },
+  { name: "transactions", icon: "lucide:arrow-left-right", label: "nav.transactions" },
 ] as const;
 
 const isActive = (name: string) => String(baseName(route) ?? '').split('-')[0] === name;

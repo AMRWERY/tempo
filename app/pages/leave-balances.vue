@@ -8,12 +8,13 @@ const view = useTransactionView();
 usePageSeo({ title: () => t("nav.leaveBalances"), description: () => t("leave.subtitle"), index: false });
 
 const ledger = useLedgerStore();
-// vacation days used this calendar year (days-unit leave only), net of corrections
-const year = String(new Date().getFullYear());
+// vacation days used in the current work year (13 Jul – 12 Jul, days-unit leave only), net of corrections
+const yearPeriod = workYear(todayISO());
+const year = fmt.yearRange(todayISO());
 const usedThisYear = computed(() => {
   const byId = new Map(ledger.transactions.map((x) => [x.id, x]));
   const net = ledger.transactions
-    .filter((x) => x.unit === "days" && x.date.startsWith(year))
+    .filter((x) => x.unit === "days" && x.date >= yearPeriod.start && x.date <= yearPeriod.end)
     .filter((x) => x.type === "leave_used" || (x.type === "reversal" && byId.get(x.reversalOf ?? "")?.type === "leave_used"))
     .reduce((s, x) => s + x.amount, 0);
   return Math.max(0, -net);
