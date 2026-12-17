@@ -41,7 +41,6 @@ export interface TransactionFilters {
   search: string;
   range: string;
   category: string;
-  leaveType: string;
 }
 
 export interface ProfileFormValues {

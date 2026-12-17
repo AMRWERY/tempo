@@ -135,8 +135,6 @@
       "overtime": "Overtime",
       "leave": "Leave"
     },
-    "leaveType": "Leave type",
-    "allLeaveTypes": "All leave types",
     "reset": "Reset",
     "cols": {
       "date": "Date",

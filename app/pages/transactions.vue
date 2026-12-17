@@ -8,17 +8,15 @@ const view = useTransactionView();
 usePageSeo({ title: () => t("nav.transactions"), description: () => t("transactions.subtitle"), index: false });
 
 // Filters live in useState so a language switch does not reset them.
-const filters = useState<TransactionFilters>("tx-filters", () => ({ search: "", range: "all", category: "all", leaveType: "all" }));
+const filters = useState<TransactionFilters>("tx-filters", () => ({ search: "", range: "all", category: "all" }));
 const isFiltered = computed(() => Object.entries(filters.value).some(([k, v]) => v !== (k === "search" ? "" : "all")));
-const reset = () => (filters.value = { search: "", range: "all", category: "all", leaveType: "all" });
+const reset = () => (filters.value = { search: "", range: "all", category: "all" });
 
 const all = computed(() =>
   [...ledger.transactions].sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt)),
 );
 
 const countShown = useAnimatedNumber(() => all.value.length);
-
-const leaveTypes = computed(() => [...new Set(all.value.map((x) => view.leaveName(x)).filter(Boolean))] as string[]);
 
 const cutoff = (range: string) => {
   const d = new Date();
@@ -38,18 +36,19 @@ const rows = computed(() => {
     if (from && tx.date < from) return false;
     if (filters.value.category === "overtime" && tx.balanceKey !== "overtime") return false;
     if (filters.value.category === "leave" && tx.balanceKey === "overtime") return false;
-    if (filters.value.leaveType !== "all" && view.leaveName(tx) !== filters.value.leaveType) return false;
     if (q && !`${view.description(tx)} ${tx.note ?? ""} ${view.category(tx)}`.toLowerCase().includes(q)) return false;
     return true;
   });
 });
 
+const PER_PAGE = 10;
+const page = ref(1);
+const pagedRows = computed(() => rows.value.slice((page.value - 1) * PER_PAGE, page.value * PER_PAGE));
+// a new search or filter starts again from the first page
+watch(filters, () => (page.value = 1), { deep: true });
+
 const rangeOptions = ["all", "days7", "days30", "month", "year"].map((v) => ({ value: v, label: t(`transactions.dates.${v}`) }));
 const categoryOptions = ["all", "overtime", "leave"].map((v) => ({ value: v, label: t(`transactions.categories.${v}`) }));
-const leaveTypeOptions = computed(() => [
-  { value: "all", label: t("transactions.allLeaveTypes") },
-  ...leaveTypes.value.map((n) => ({ value: n, label: n })),
-]);
 
 const selected = ref<Transaction | null>(null);
 const detailsOpen = ref(false); // `selected` stays set while the drawer animates out
@@ -73,7 +72,7 @@ const openDetails = (tx: Transaction) => {
 
     <!-- compact filters -->
     <section class="rounded-card border border-border bg-surface p-4" :aria-label="$t('transactions.filters')">
-      <div class="grid grid-cols-2 gap-3 md:grid-cols-[1.6fr_1fr_1fr_1fr_auto] md:items-end">
+      <div class="grid grid-cols-2 gap-3 md:grid-cols-[1.6fr_1fr_1fr_auto] md:items-end">
         <div class="col-span-2 flex flex-col gap-1.5 md:col-span-1">
           <label for="tx-search" class="text-[13px] font-medium text-info">{{ $t("transactions.search") }}</label>
           <div class="relative">
@@ -89,13 +88,6 @@ const openDetails = (tx: Transaction) => {
         </div>
         <VSelect v-model="filters.range" :label="$t('transactions.dateRange')" :options="rangeOptions" />
         <VSelect v-model="filters.category" :label="$t('transactions.category')" :options="categoryOptions" />
-        <VSelect
-          v-model="filters.leaveType"
-          :label="$t('transactions.leaveType')"
-          :options="leaveTypeOptions"
-          :disabled="filters.category === 'overtime' || !leaveTypes.length"
-          class="max-md:col-span-2"
-        />
         <VButton variant="ghost" class="max-md:col-span-2" :disabled="!isFiltered" @click="reset">{{ $t("transactions.reset") }}</VButton>
       </div>
     </section>
@@ -130,7 +122,7 @@ const openDetails = (tx: Transaction) => {
           </thead>
           <tbody class="divide-y divide-border">
             <tr
-              v-for="tx in rows"
+              v-for="tx in pagedRows"
               :key="tx.id"
               class="cursor-pointer transition-colors duration-(--motion-fast) hover:bg-surface-muted/50 focus-within:bg-surface-muted/50"
               @click="openDetails(tx)"
@@ -154,7 +146,7 @@ const openDetails = (tx: Transaction) => {
 
       <!-- mobile cards -->
       <ul class="flex flex-col gap-3 md:hidden">
-        <li v-for="tx in rows" :key="tx.id">
+        <li v-for="tx in pagedRows" :key="tx.id">
           <button type="button" class="card-hover w-full rounded-card border border-border bg-surface p-4 text-start" @click="openDetails(tx)">
             <div class="flex items-center justify-between gap-3">
               <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold" :class="view.styles[tx.type].badge">
@@ -170,6 +162,8 @@ const openDetails = (tx: Transaction) => {
           </button>
         </li>
       </ul>
+
+      <VPagination v-model="page" :total="rows.length" :per-page="PER_PAGE" />
     </template>
 
     <!-- details -->
