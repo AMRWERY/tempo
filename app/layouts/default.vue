@@ -14,7 +14,10 @@
           <user-avatar :src="profile.profile.avatarUrl" :name="profile.displayName" size="size-7 text-xs" />
           <span class="min-w-0 md:sr-only lg:not-sr-only">
             <span class="block truncate">{{ profile.displayName }}</span>
-            <span class="block truncate text-xs font-normal text-text-subtle" dir="ltr">{{ profile.email }}</span>
+            <span class="numeric block truncate text-xs font-normal text-text-subtle">
+              <template v-if="mounted">{{ fmt.time(now) }} · {{ fmt.dayShort(now) }}</template>
+              <template v-else>&nbsp;</template>
+            </span>
           </span>
         </NuxtLink>
         <button
@@ -54,6 +57,9 @@
 
 <script lang="ts" setup>
 const profile = useProfileStore();
+const fmt = useFormat();
+const mounted = useMounted();
+const now = useNow({ scheduler: (cb) => useIntervalFn(cb, 15_000) }); // current time and date, refreshed while the page is open
 const route = useRoute();
 const baseName = useRouteBaseName();
 const onSettings = computed(() => baseName(route) === "settings");
