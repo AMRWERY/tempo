@@ -13,7 +13,7 @@ const styles = {
 
 <template>
   <div
-    class="pointer-events-none fixed inset-x-4 bottom-20 z-[60] flex flex-col items-center gap-2 md:inset-x-6 md:bottom-6 md:items-end"
+    class="pointer-events-none fixed inset-x-4 bottom-[calc(9rem+env(safe-area-inset-bottom))] z-[60] flex flex-col items-center gap-2 lg:inset-x-6 lg:bottom-6 lg:items-end"
     aria-live="polite"
   >
     <TransitionGroup name="v-toast">

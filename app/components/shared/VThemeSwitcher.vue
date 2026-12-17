@@ -10,7 +10,7 @@
       type="button"
       :aria-pressed="mode === o.value"
       :title="t(o.label)"
-      class="flex items-center gap-1.5 rounded-[9px] px-3 py-2.5 text-xs md:px-2.5 md:py-1.5 font-semibold transition-colors duration-(--motion-fast)"
+      class="flex items-center gap-1.5 rounded-[9px] px-3 py-2.5 text-xs lg:px-2.5 lg:py-1.5 font-semibold transition-colors duration-(--motion-fast)"
       :class="
         mode === o.value
           ? 'bg-surface-muted text-text'

@@ -9,7 +9,7 @@
           class="flex items-center rounded-control text-sm font-medium transition-colors duration-(--motion-normal)"
           :class="[
             variant === 'side'
-              ? 'gap-3 px-3 py-2.5 md:justify-center lg:justify-start'
+              ? 'gap-3 px-3 py-2.5'
               : 'flex-col gap-1 py-2 text-[11px]',
             isActive(i.name)
               ? 'bg-primary-soft text-primary'
@@ -17,7 +17,7 @@
           ]"
         >
           <Icon :name="i.icon" class="size-[18px] shrink-0" aria-hidden="true" />
-          <span :class="variant === 'side' ? 'md:sr-only lg:not-sr-only' : ''">{{ t(i.label) }}</span>
+          <span>{{ t(i.label) }}</span>
         </nuxt-link-locale>
       </li>
     </ul>

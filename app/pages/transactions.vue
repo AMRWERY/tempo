@@ -84,7 +84,7 @@ const openDetails = (tx: Transaction) => {
   <div class="flex flex-col gap-6">
     <div class="flex items-start justify-between gap-4">
       <div>
-        <h1 class="text-[28px] font-bold leading-tight">{{ t("nav.transactions") }}</h1>
+        <h1 class="text-2xl font-bold leading-tight sm:text-[28px]">{{ t("nav.transactions") }}</h1>
         <p class="mt-1 text-sm text-text-muted">{{ t("transactions.subtitle") }}</p>
       </div>
     </div>
@@ -110,8 +110,8 @@ const openDetails = (tx: Transaction) => {
 
     <!-- compact filters -->
     <section class="rounded-card border border-border bg-surface p-4" :aria-label="t('transactions.filters')">
-      <div class="grid grid-cols-2 gap-3 md:grid-cols-[1.6fr_1fr_auto] md:items-end">
-        <div class="col-span-2 flex flex-col gap-1.5 md:col-span-1">
+      <div class="grid grid-cols-2 gap-3 lg:grid-cols-[1.6fr_1fr_auto] lg:items-end">
+        <div class="col-span-2 flex flex-col gap-1.5 lg:col-span-1">
           <label for="tx-search" class="text-[13px] font-medium text-info">{{ t("transactions.search") }}</label>
           <div class="relative">
             <Icon name="lucide:search" class="pointer-events-none absolute inset-y-0 start-3 my-auto size-4 text-text-subtle" aria-hidden="true" />
@@ -120,12 +120,12 @@ const openDetails = (tx: Transaction) => {
               v-model="filters.search"
               type="search"
               :placeholder="t('transactions.searchPlaceholder')"
-              class="h-12 w-full rounded-control border border-border bg-surface-muted ps-9 pe-3 text-base md:h-11 md:text-sm placeholder:text-text-subtle focus-visible:border-focus"
+              class="h-12 w-full rounded-control border border-border bg-surface-muted ps-9 pe-3 text-base lg:h-11 lg:text-sm placeholder:text-text-subtle focus-visible:border-focus"
             />
           </div>
         </div>
-        <VSelect v-model="filters.range" :label="t('transactions.dateRange')" :options="rangeOptions" />
-        <VButton variant="ghost" class="max-md:col-span-2" :disabled="!isFiltered" @click="reset">{{ t("transactions.reset") }}</VButton>
+        <VSelect v-model="filters.range" :label="t('transactions.dateRange')" :options="rangeOptions" class="max-lg:col-span-2" />
+        <VButton variant="ghost" class="max-lg:col-span-2" :disabled="!isFiltered" @click="reset">{{ t("transactions.reset") }}</VButton>
       </div>
     </section>
 
@@ -159,7 +159,7 @@ const openDetails = (tx: Transaction) => {
       </section>
 
       <!-- desktop table -->
-      <div id="tx-panel" role="tabpanel" :aria-labelledby="`tx-tab-${tab}`" class="hidden overflow-hidden rounded-card border border-border bg-surface md:block">
+      <div id="tx-panel" role="tabpanel" :aria-labelledby="`tx-tab-${tab}`" class="hidden overflow-x-auto rounded-card border border-border bg-surface lg:block">
         <table class="w-full text-sm">
           <thead>
             <tr class="bg-surface-muted/60 text-[13px] text-text-muted">
@@ -196,7 +196,7 @@ const openDetails = (tx: Transaction) => {
       </div>
 
       <!-- mobile cards -->
-      <ul class="flex flex-col gap-3 md:hidden">
+      <ul class="flex flex-col gap-3 lg:hidden">
         <li v-for="tx in pagedRows" :key="tx.id">
           <button type="button" class="card-hover w-full rounded-card border border-border bg-surface p-4 text-start" @click="openDetails(tx)">
             <div class="flex items-center justify-between gap-3">

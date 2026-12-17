@@ -12,9 +12,9 @@
           {{ t("work.rule", { daily: fmt.duration(WORK.dailyMinutes) }) }}
         </p>
       </div>
-      <div class="flex flex-col gap-1 text-xs font-medium">
+      <div class="flex flex-col gap-1 text-xs font-medium max-sm:w-full">
         {{ t("work.target") }}
-        <p class="numeric flex h-11 w-36 items-center rounded-control border border-border bg-surface-muted/60 px-3 text-sm font-semibold">
+        <p class="numeric flex h-11 w-full items-center sm:w-36 rounded-control border border-border bg-surface-muted/60 px-3 text-sm font-semibold">
           {{ fmt.duration(WORK.monthlyMinutes) }}
         </p>
       </div>

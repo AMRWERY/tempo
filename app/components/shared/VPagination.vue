@@ -13,7 +13,7 @@
         })
       }}
     </p>
-    <ul class="flex items-center gap-1">
+    <ul class="flex flex-wrap items-center justify-center gap-1">
       <li>
         <button
           type="button"

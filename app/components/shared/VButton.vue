@@ -5,7 +5,7 @@
     :type="to ? undefined : type"
     :disabled="to ? undefined : disabled || loading"
     :aria-busy="loading || undefined"
-    class="inline-flex min-h-12 items-center md:min-h-11 justify-center gap-2 rounded-control px-4 text-sm font-semibold transition-[background-color,transform,filter] duration-(--motion-normal) ease-(--ease-standard) active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+    class="inline-flex min-h-12 items-center lg:min-h-11 justify-center gap-2 rounded-control px-4 text-sm font-semibold transition-[background-color,transform,filter] duration-(--motion-normal) ease-(--ease-standard) active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
     :class="styles[props.variant]"
   >
     <Icon

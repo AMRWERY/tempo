@@ -55,7 +55,7 @@
       {{ t("transactions.correct.confirmBody", { ref: tx.ref }) }}
     </p>
     <dl
-      class="grid grid-cols-3 gap-2 rounded-card border border-border bg-surface-muted p-4"
+      class="grid grid-cols-3 gap-2 rounded-card border border-border bg-surface-muted p-3 sm:p-4 [&>div]:min-w-0 [&_dd]:break-words"
     >
       <div>
         <dt class="text-xs text-text-muted">{{ t("leave.form.before") }}</dt>

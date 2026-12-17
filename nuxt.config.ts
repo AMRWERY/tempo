@@ -48,6 +48,9 @@ export default defineNuxtConfig({
   },
   veeValidate: {
     autoImports: true,
+    // Forms use plain validation functions. zod is installed only for the server routes, so skip the
+    // module's "you have zod but not @vee-validate/zod" check.
+    typedSchemaPackage: "none",
   },
   supabase: {
     // enable (and configure `redirectOptions`) once login pages exist

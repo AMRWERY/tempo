@@ -23,7 +23,7 @@ function choose(code: "en" | "ar") {
       :aria-label="l.name"
       :title="l.name"
       :lang="l.code"
-      class="min-w-10 rounded-[9px] px-2.5 py-2.5 text-sm md:min-w-9 md:py-1.5 md:text-xs font-semibold transition-colors duration-(--motion-fast)"
+      class="min-w-10 rounded-[9px] px-2.5 py-2.5 text-sm lg:min-w-9 lg:py-1.5 lg:text-xs font-semibold transition-colors duration-(--motion-fast)"
       :class="locale === l.code ? 'bg-surface-muted text-text' : 'text-text-subtle hover:text-text'"
       @click="choose(l.code)"
     >

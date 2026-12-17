@@ -5,7 +5,7 @@
   >
     <app-logo />
     <span
-      class="text-base font-bold tracking-tight max-[360px]:sr-only md:sr-only lg:not-sr-only"
+      class="text-base font-bold tracking-tight max-[360px]:sr-only"
       >Tempo</span
     >
   </nuxt-link-locale>

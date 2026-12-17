@@ -8,7 +8,7 @@
         :id="id"
         v-model="model"
         :disabled="disabled"
-        class="h-12 w-full appearance-none rounded-control border border-border bg-surface-muted ps-3 pe-9 text-base md:h-11 md:text-sm text-text transition-colors duration-(--motion-normal) focus-visible:border-focus disabled:cursor-not-allowed disabled:opacity-50"
+        class="h-12 w-full appearance-none rounded-control border border-border bg-surface-muted ps-3 pe-9 text-base lg:h-11 lg:text-sm text-text transition-colors duration-(--motion-normal) focus-visible:border-focus disabled:cursor-not-allowed disabled:opacity-50"
       >
         <option v-for="o in options" :key="o.value" :value="o.value">
           {{ o.label }}

@@ -46,7 +46,7 @@ const timeRange = (e: (typeof store.entries)[number]) => {
         <h1 class="text-2xl font-bold leading-tight sm:text-[28px]">{{ t("overtime.title") }}</h1>
         <p class="mt-1 text-sm text-text-muted">{{ t("overtime.subtitle") }}</p>
       </div>
-      <VButton variant="primary" class="max-md:hidden" :to="localePath('overtime-new')">
+      <VButton variant="primary" class="max-lg:hidden" :to="localePath('overtime-new')">
         <Icon name="lucide:plus" aria-hidden="true" />
         {{ t("overtime.add") }}
       </VButton>
@@ -72,7 +72,7 @@ const timeRange = (e: (typeof store.entries)[number]) => {
 
       <template v-else>
         <!-- desktop table -->
-        <div class="hidden overflow-hidden rounded-card border border-border bg-surface md:block">
+        <div class="hidden overflow-x-auto rounded-card border border-border bg-surface lg:block">
           <table class="w-full text-sm">
             <thead>
               <tr class="bg-surface-muted/60 text-start text-[13px] text-text-muted">
@@ -105,7 +105,7 @@ const timeRange = (e: (typeof store.entries)[number]) => {
         </div>
 
         <!-- mobile cards -->
-        <ul class="flex flex-col gap-3 md:hidden">
+        <ul class="flex flex-col gap-3 lg:hidden">
           <li
             v-for="e in pagedEntries"
             :key="e.id"

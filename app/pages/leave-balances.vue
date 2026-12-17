@@ -55,14 +55,14 @@ const cardStats = (type: LeaveType) => {
         <h1 class="text-2xl font-bold leading-tight sm:text-[28px]">{{ t("nav.leaveBalances") }}</h1>
         <p class="mt-1 text-sm text-text-muted">{{ t("leave.subtitle") }}</p>
       </div>
-      <VButton variant="primary" class="max-md:hidden" @click="openType()">
+      <VButton variant="primary" class="max-lg:hidden" @click="openType()">
         <Icon name="lucide:plus" aria-hidden="true" />{{ t("leave.addType") }}
       </VButton>
     </div>
     <!-- mobile: floating add button -->
     <VFab :label="t('leave.addType')" @click="openType()" />
 
-    <div v-if="!store.loaded" class="grid gap-4 md:grid-cols-2" aria-busy="true">
+    <div v-if="!store.loaded" class="grid gap-4 lg:grid-cols-2" aria-busy="true">
       <div v-for="n in 4" :key="n" class="h-40 animate-pulse rounded-card bg-surface-muted" />
     </div>
 
@@ -82,7 +82,7 @@ const cardStats = (type: LeaveType) => {
         </div>
       </section>
 
-      <ul class="grid gap-4 md:grid-cols-2">
+      <ul class="grid gap-4 lg:grid-cols-2">
         <li
           v-for="type in pagedTypes"
           :key="type.id"
@@ -94,7 +94,7 @@ const cardStats = (type: LeaveType) => {
               <h2 class="flex items-center gap-2 text-lg font-semibold">
                 <span v-if="type.color !== 'none'" class="size-2.5 shrink-0 rounded-full" :class="`bg-${type.color}`" aria-hidden="true" />
                 <span class="truncate">{{ type.name }}</span>
-                <VIconButton icon="lucide:pencil" :label="t('leave.editType')" class="-my-1 !size-9 md:!size-7" @click="openType(type)" />
+                <VIconButton icon="lucide:pencil" :label="t('leave.editType')" class="-my-1 !size-9 lg:!size-7" @click="openType(type)" />
               </h2>
             </div>
           </div>

@@ -15,7 +15,7 @@
           />
           {{ t("overtime.form.backTo") }}
         </nuxt-link-locale>
-        <h1 class="mt-2 text-[28px] font-bold leading-tight">{{ title }}</h1>
+        <h1 class="mt-2 text-2xl font-bold leading-tight sm:text-[28px]">{{ title }}</h1>
         <p class="mt-1 text-sm text-text-muted">{{ subtitle }}</p>
       </div>
       <div

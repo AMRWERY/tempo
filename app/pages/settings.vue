@@ -6,7 +6,7 @@ usePageSeo({ title: () => t("settings.title"), description: () => t("settings.su
 <template>
   <div class="mx-auto flex w-full max-w-[720px] flex-col gap-6">
     <div>
-      <h1 class="text-[28px] font-bold leading-tight">{{ t("settings.title") }}</h1>
+      <h1 class="text-2xl font-bold leading-tight sm:text-[28px]">{{ t("settings.title") }}</h1>
       <p class="mt-1 text-sm text-text-muted">{{ t("settings.subtitle") }}</p>
     </div>
 

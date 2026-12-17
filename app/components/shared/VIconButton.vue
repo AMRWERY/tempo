@@ -5,7 +5,7 @@
     :type="to ? undefined : 'button'"
     :aria-label="label"
     :title="label"
-    class="grid size-11 place-items-center md:size-9 rounded-lg text-text-muted transition-colors duration-(--motion-fast) hover:bg-surface-muted"
+    class="grid size-11 place-items-center lg:size-9 rounded-lg text-text-muted transition-colors duration-(--motion-fast) hover:bg-surface-muted"
     :class="danger ? 'hover:text-danger' : 'hover:text-text'"
   >
     <Icon :name="icon" class="size-4" aria-hidden="true" />
