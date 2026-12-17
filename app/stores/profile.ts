@@ -1,4 +1,4 @@
-import type { UserProfile } from "#shared/types";
+import type { UserProfile } from "~/types";
 import { toSquareAvatar } from "~/utils/image";
 
 /** Name, picture and password live in Supabase Auth (user metadata) and Storage. */

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { LeaveAction, LeaveType } from "#shared/types";
+import type { LeaveAction, LeaveType } from "~/types";
 
 const { t } = useI18n();
 const fmt = useFormat();

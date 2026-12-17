@@ -1,10 +1,3 @@
-<script setup lang="ts">
-defineOptions({ inheritAttrs: false });
-const model = defineModel<string>({ required: true });
-defineProps<{ id: string; autocomplete: string; invalid?: boolean }>();
-const show = ref(false);
-</script>
-
 <template>
   <div class="relative">
     <input
@@ -24,7 +17,21 @@ const show = ref(false);
       :aria-pressed="show"
       @click="show = !show"
     >
-      <Icon :name="show ? 'lucide:eye-off' : 'lucide:eye'" class="size-4" aria-hidden="true" />
+      <Icon
+        :name="show ? 'lucide:eye-off' : 'lucide:eye'"
+        class="size-4"
+        aria-hidden="true"
+      />
     </button>
   </div>
 </template>
+
+<script lang="ts" setup>
+defineOptions({ inheritAttrs: false });
+
+const model = defineModel<string>({ required: true });
+
+defineProps<{ id: string; autocomplete: string; invalid?: boolean }>();
+
+const show = ref(false);
+</script>

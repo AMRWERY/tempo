@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 const { locale, setLocale } = useI18n();
 
 // Short, recognisable labels: Latin "En" and Arabic "ع"

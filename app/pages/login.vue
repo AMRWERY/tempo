@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { LoginFormValues } from "#shared/types";
+import type { LoginFormValues } from "~/types";
 
 definePageMeta({ layout: "auth" });
 

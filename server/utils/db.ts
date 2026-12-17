@@ -1,7 +1,7 @@
 import { serverSupabaseClient, serverSupabaseUser } from "#supabase/server";
 import type { H3Event } from "h3";
-import type { ApiErrorCode } from "#shared/types";
-import type { Database } from "#shared/types/database.types";
+import type { ApiErrorCode } from "~~/app/types";
+import type { Database } from "~~/app/types/database.types";
 
 /** Signed-in user's Supabase client. Row Level Security applies, so queries only ever see the caller's rows. */
 export async function requireDb(event: H3Event) {

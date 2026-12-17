@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { Transaction, TransactionFilters } from "#shared/types";
+import type { Transaction, TransactionFilters } from "~/types";
 
 const { t } = useI18n();
 const fmt = useFormat();

@@ -1,27 +1,3 @@
-<script setup lang="ts">
-/**
- * Round picture that is itself the button (camera badge in the corner), a small × to remove it,
- * and a text button + hint beside it. Emits the chosen File; validation and upload belong to the caller.
- */
-defineProps<{
-  src?: string | null;
-  name: string;
-  label: string;
-  removeLabel: string;
-  hint?: string;
-  busy?: boolean;
-  removable?: boolean;
-}>();
-const emit = defineEmits<{ pick: [file: File]; remove: [] }>();
-
-const input = ref<HTMLInputElement>();
-function onChange() {
-  const file = input.value?.files?.[0];
-  if (file) emit("pick", file);
-  if (input.value) input.value.value = ""; // choosing the same file again must still fire
-}
-</script>
-
 <template>
   <div class="flex items-center gap-4">
     <div class="relative size-24 shrink-0">
@@ -32,12 +8,20 @@ function onChange() {
         :aria-label="label"
         @click="input?.click()"
       >
-        <user-avatar :src="src" :name="name" size="size-24 text-3xl ring-2 ring-primary ring-offset-[3px] ring-offset-bg" />
+        <user-avatar
+          :src="src"
+          :name="name"
+          size="size-24 text-3xl ring-2 ring-primary ring-offset-[3px] ring-offset-bg"
+        />
         <span
           class="absolute bottom-0 end-0 grid size-8 place-items-center rounded-full border-[3px] border-bg bg-primary text-on-primary transition-colors duration-(--motion-normal) group-hover:bg-primary-hover"
           aria-hidden="true"
         >
-          <Icon :name="busy ? 'lucide:loader-circle' : 'lucide:camera'" class="size-[15px]" :class="{ 'animate-spin': busy }" />
+          <Icon
+            :name="busy ? 'lucide:loader-circle' : 'lucide:camera'"
+            class="size-[15px]"
+            :class="{ 'animate-spin': busy }"
+          />
         </span>
       </button>
 
@@ -69,6 +53,38 @@ function onChange() {
       <slot />
     </div>
 
-    <input ref="input" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" tabindex="-1" aria-hidden="true" @change="onChange" />
+    <input
+      ref="input"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      class="sr-only"
+      tabindex="-1"
+      aria-hidden="true"
+      @change="onChange"
+    />
   </div>
 </template>
+
+<script lang="ts" setup>
+/**
+ * Round picture that is itself the button (camera badge in the corner), a small × to remove it,
+ * and a text button + hint beside it. Emits the chosen File; validation and upload belong to the caller.
+ */
+defineProps<{
+  src?: string | null;
+  name: string;
+  label: string;
+  removeLabel: string;
+  hint?: string;
+  busy?: boolean;
+  removable?: boolean;
+}>();
+const emit = defineEmits<{ pick: [file: File]; remove: [] }>();
+
+const input = ref<HTMLInputElement>();
+function onChange() {
+  const file = input.value?.files?.[0];
+  if (file) emit("pick", file);
+  if (input.value) input.value.value = ""; // choosing the same file again must still fire
+}
+</script>

@@ -208,7 +208,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { OvertimeEntry, OvertimeFormValues, OvertimeInput } from "#shared/types";
+import type { OvertimeEntry, OvertimeFormValues, OvertimeInput } from "~/types";
 
 const props = defineProps<{ entry?: OvertimeEntry | null }>();
 const emit = defineEmits<{ saved: []; cancel: [] }>();
@@ -218,12 +218,12 @@ const { duration: fmtDuration } = useFormat();
 const store = useOvertimeStore();
 const toast = useToast();
 
-
 /** Keeps unsaved input alive across a language switch (which remounts the page). */
-const draft = useState<{ editId: string | null; values: OvertimeFormValues } | null>(
-  "overtime-draft",
-  () => null,
-);
+const draft = useState<{
+  editId: string | null;
+  values: OvertimeFormValues;
+} | null>("overtime-draft", () => null);
+
 const editId = props.entry?.id ?? null;
 
 const fromEntry = (e: OvertimeEntry): OvertimeFormValues => ({
@@ -338,7 +338,9 @@ watch(values, (v) => (draft.value = { editId, values: { ...v } }), {
 watch([start, overnight, breakMin], () => {
   if (end.value || submitCount.value) validateField("end");
 });
+
 watch([hours], () => submitCount.value && validateField("minutes"));
+
 watch(method, () => {
   if (submitCount.value) validate();
 });
@@ -361,6 +363,7 @@ const preview = computed<number | null>(() => {
 
 const saving = ref(false);
 const saveFailed = ref(false);
+
 const submit = handleSubmit(async (v) => {
   if (preview.value == null) return;
   saving.value = true;

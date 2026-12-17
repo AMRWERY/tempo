@@ -1,4 +1,4 @@
-import type { Toast } from "#shared/types";
+import type { Toast } from "~/types";
 
 export function useToast() {
   const toasts = useState<Toast[]>("toasts", () => []);

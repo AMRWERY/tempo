@@ -1,4 +1,4 @@
-import type { ApiErrorCode } from "#shared/types";
+import type { ApiErrorCode } from "~/types";
 
 /** Reason code from a failed `$fetch` call to our server routes. */
 export const apiErrorCode = (e: unknown): ApiErrorCode =>

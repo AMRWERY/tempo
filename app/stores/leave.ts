@@ -6,7 +6,7 @@ import type {
   LeaveTypeCreateInput,
   LeaveTypeInput,
   LeaveUnit,
-} from "#shared/types";
+} from "~/types";
 
 const round = (n: number) => Math.round(n * 1000) / 1000;
 

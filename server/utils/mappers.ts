@@ -1,5 +1,5 @@
-import type { LeaveColor, LeaveType, OvertimeEntry, Transaction, TransactionSource, TransactionType } from "#shared/types";
-import type { LeaveTypeRow, OvertimeEntryRow, TransactionRow } from "#shared/types/database.types";
+import type { LeaveColor, LeaveType, OvertimeEntry, Transaction, TransactionSource, TransactionType } from "~~/app/types";
+import type { LeaveTypeRow, OvertimeEntryRow, TransactionRow } from "~~/app/types/database.types";
 
 const hhmm = (t: string | null) => (t ? t.slice(0, 5) : undefined);
 

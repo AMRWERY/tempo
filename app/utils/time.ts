@@ -1,4 +1,4 @@
-import type { RangeInput } from "#shared/types";
+import type { RangeInput } from "~/types";
 
 /** Overtime maths. All durations are stored as integer minutes. */
 

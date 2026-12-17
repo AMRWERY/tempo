@@ -1,4 +1,4 @@
-import type { Transaction } from "#shared/types";
+import type { Transaction } from "~/types";
 
 /**
  * Read model of the append-only ledger. Balances are computed by the database and

@@ -3,7 +3,7 @@
  * Browsers without them, and people who asked for reduced motion, just get the instant change.
  * The CSS for each `kind` lives in tailwind.css under html[data-vt="..."].
  */
-import type { ViewTransitionKind } from "#shared/types";
+import type { ViewTransitionKind } from "~/types";
 import type { DocumentWithViewTransition } from "~/types/dom";
 
 // Where the last click/tap happened: the theme change grows out of that point.

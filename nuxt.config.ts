@@ -52,7 +52,7 @@ export default defineNuxtConfig({
   supabase: {
     // enable (and configure `redirectOptions`) once login pages exist
     redirect: false,
-    // types live in shared/types/database.types.ts and are passed to the clients explicitly
+    // types live in app/types/database.types.ts and are passed to the clients explicitly
     types: false,
   },
   pinia: {

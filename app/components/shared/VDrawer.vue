@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 const open = defineModel<boolean>({ required: true });
 defineProps<{ label: string }>();
 

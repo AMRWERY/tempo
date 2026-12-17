@@ -1,4 +1,4 @@
-import type { OvertimeEntry, OvertimeInput, OvertimeMovementInput } from "#shared/types";
+import type { OvertimeEntry, OvertimeInput, OvertimeMovementInput } from "~/types";
 
 export const useOvertimeStore = defineStore("overtime", () => {
   const fetcher = useRequestFetch();

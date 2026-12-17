@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 /** App-wide toast stack. Push messages with useToast(); mounted once per layout. */
 const { toasts, dismiss } = useToast();
 

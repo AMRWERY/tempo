@@ -1,5 +1,5 @@
-import type { OvertimeInput } from "#shared/types";
-import type { OvertimeRpcArgs } from "#shared/types/database.types";
+import type { OvertimeInput } from "~~/app/types";
+import type { OvertimeRpcArgs } from "~~/app/types/database.types";
 
 export const toRpcArgs = (i: OvertimeInput): OvertimeRpcArgs => ({
   p_date: i.date,
