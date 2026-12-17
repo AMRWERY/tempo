@@ -1,7 +1,7 @@
 # Tempo database
 
 1. Create a Supabase project and copy its URL and anon/publishable key into `.env` (see `.env.example`).
-2. Apply `migrations/20260101000000_tempo_init.sql` (SQL editor, or `supabase db push` with the CLI).
+2. Apply `migrations/20260101000000_tempo_init.sql`: in the SQL editor paste and run the whole file (it is safe to re-run), or use `supabase db push` with the CLI.
 3. Create your user under Authentication → Users.
 
 Row Level Security makes every table private to its owner. The ledger (`transactions`) is append-only: it has no

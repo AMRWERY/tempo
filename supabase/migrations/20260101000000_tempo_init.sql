@@ -1,8 +1,9 @@
 -- Tempo: personal overtime & leave tracker.
+-- Safe to run more than once: paste and run the WHOLE file (not a single statement).
 -- Every table is private to its owner (Row Level Security). The ledger is append-only:
 -- there is no update/delete policy on `transactions`, and balances are computed here, not by the client.
 
-create table public.leave_types (
+create table if not exists public.leave_types (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
   name text not null check (char_length(btrim(name)) between 1 and 40),
@@ -12,9 +13,9 @@ create table public.leave_types (
   created_at timestamptz not null default now()
 );
 
-create unique index leave_types_user_name_key on public.leave_types (user_id, lower(btrim(name)));
+create unique index if not exists leave_types_user_name_key on public.leave_types (user_id, lower(btrim(name)));
 
-create table public.overtime_entries (
+create table if not exists public.overtime_entries (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
   date date not null,
@@ -29,9 +30,9 @@ create table public.overtime_entries (
   deleted_at timestamptz
 );
 
-create index overtime_entries_user_date_idx on public.overtime_entries (user_id, date desc);
+create index if not exists overtime_entries_user_date_idx on public.overtime_entries (user_id, date desc);
 
-create table public.transactions (
+create table if not exists public.transactions (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
   ref text not null,
@@ -54,15 +55,15 @@ create table public.transactions (
   unique (user_id, ref)
 );
 
-create index transactions_user_created_idx on public.transactions (user_id, created_at);
+create index if not exists transactions_user_created_idx on public.transactions (user_id, created_at);
 
-create index transactions_user_key_idx on public.transactions (user_id, balance_key);
+create index if not exists transactions_user_key_idx on public.transactions (user_id, balance_key);
 
 -- a transaction can be corrected only once
-create unique index transactions_one_reversal_key on public.transactions (reversal_of) where reversal_of is not null;
+create unique index if not exists transactions_one_reversal_key on public.transactions (reversal_of) where reversal_of is not null;
 
 -- Balances and references are assigned here so they can never be forged or raced.
-create function public.ledger_before_insert() returns trigger
+create or replace function public.ledger_before_insert() returns trigger
 language plpgsql set search_path = public as $$
 declare
   bal numeric(12, 3);
@@ -81,6 +82,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists transactions_before_insert on public.transactions;
 create trigger transactions_before_insert
   before insert on public.transactions
   for each row execute function public.ledger_before_insert();
@@ -90,22 +92,30 @@ alter table public.leave_types enable row level security;
 alter table public.overtime_entries enable row level security;
 alter table public.transactions enable row level security;
 
+drop policy if exists "leave_types: own select" on public.leave_types;
 create policy "leave_types: own select" on public.leave_types for select to authenticated using ((select auth.uid()) = user_id);
+drop policy if exists "leave_types: own insert" on public.leave_types;
 create policy "leave_types: own insert" on public.leave_types for insert to authenticated with check ((select auth.uid()) = user_id);
+drop policy if exists "leave_types: own update" on public.leave_types;
 create policy "leave_types: own update" on public.leave_types for update to authenticated
   using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 
+drop policy if exists "overtime_entries: own select" on public.overtime_entries;
 create policy "overtime_entries: own select" on public.overtime_entries for select to authenticated using ((select auth.uid()) = user_id);
+drop policy if exists "overtime_entries: own insert" on public.overtime_entries;
 create policy "overtime_entries: own insert" on public.overtime_entries for insert to authenticated with check ((select auth.uid()) = user_id);
+drop policy if exists "overtime_entries: own update" on public.overtime_entries;
 create policy "overtime_entries: own update" on public.overtime_entries for update to authenticated
   using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 
 -- append-only: select + insert, nothing else
+drop policy if exists "transactions: own select" on public.transactions;
 create policy "transactions: own select" on public.transactions for select to authenticated using ((select auth.uid()) = user_id);
+drop policy if exists "transactions: own insert" on public.transactions;
 create policy "transactions: own insert" on public.transactions for insert to authenticated with check ((select auth.uid()) = user_id);
 
 -- ---------- Multi-row operations (atomic; run as the caller, so RLS still applies) ----------
-create function public.overtime_add(
+create or replace function public.overtime_add(
   p_date date, p_method text, p_start time, p_end time, p_overnight boolean,
   p_break integer, p_duration integer, p_notes text
 ) returns public.overtime_entries
@@ -121,7 +131,7 @@ begin
 end $$;
 
 -- Editing never rewrites history: reverse the old amount, then earn the new one.
-create function public.overtime_update(
+create or replace function public.overtime_update(
   p_id uuid, p_date date, p_method text, p_start time, p_end time, p_overnight boolean,
   p_break integer, p_duration integer, p_notes text
 ) returns public.overtime_entries
@@ -141,7 +151,7 @@ begin
   return e;
 end $$;
 
-create function public.overtime_remove(p_id uuid) returns void
+create or replace function public.overtime_remove(p_id uuid) returns void
 language plpgsql set search_path = public as $$
 declare old public.overtime_entries;
 begin
@@ -152,7 +162,7 @@ begin
   update public.overtime_entries set deleted_at = now() where id = p_id;
 end $$;
 
-create function public.leave_type_create(
+create or replace function public.leave_type_create(
   p_name text, p_unit text, p_description text, p_color text, p_opening numeric
 ) returns public.leave_types
 language plpgsql set search_path = public as $$
@@ -168,7 +178,7 @@ begin
 end $$;
 
 -- Correct a transaction by appending a linked reversal (never by editing history).
-create function public.correct_transaction(p_id uuid) returns public.transactions
+create or replace function public.correct_transaction(p_id uuid) returns public.transactions
 language plpgsql set search_path = public as $$
 declare tx public.transactions; en public.overtime_entries; r public.transactions;
 begin
@@ -196,3 +206,8 @@ grant execute on function
   public.leave_type_create(text, text, text, text, numeric),
   public.correct_transaction(uuid)
   to authenticated;
+
+-- Check: this should list all five functions and three tables.
+-- select proname from pg_proc where pronamespace = 'public'::regnamespace
+--   and proname in ('overtime_add','overtime_update','overtime_remove','leave_type_create','correct_transaction');
+-- select tablename from pg_tables where schemaname = 'public' and tablename in ('leave_types','overtime_entries','transactions');
