@@ -6,7 +6,7 @@
       :error="errors.current"
       required
     >
-      <password-input
+      <VPasswordInput
         :id="`${id}-current`"
         v-model="current"
         v-bind="currentAttrs"
@@ -21,7 +21,7 @@
       :hint="$t('settings.password.hint')"
       required
     >
-      <password-input
+      <VPasswordInput
         :id="`${id}-next`"
         v-model="next"
         v-bind="nextAttrs"
@@ -35,7 +35,7 @@
       :error="errors.confirm"
       required
     >
-      <password-input
+      <VPasswordInput
         :id="`${id}-confirm`"
         v-model="confirm"
         v-bind="confirmAttrs"

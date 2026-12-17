@@ -67,7 +67,7 @@ const submit = handleSubmit(async (v) => {
       </VField>
 
       <VField :label="$t('auth.password')" :for="`${id}-password`" :error="errors.password" required>
-        <password-input :id="`${id}-password`" v-model="password" v-bind="passwordAttrs" autocomplete="current-password" :invalid="!!errors.password" />
+        <VPasswordInput :id="`${id}-password`" v-model="password" v-bind="passwordAttrs" autocomplete="current-password" :invalid="!!errors.password" />
       </VField>
 
       <VButton type="submit" variant="primary" :loading="loading" class="w-full">
