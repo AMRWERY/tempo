@@ -2,7 +2,6 @@
 const { t } = useI18n();
 const fmt = useFormat();
 const store = useOvertimeStore();
-const ledger = useLedgerStore();
 const localePath = useLocalePath();
 const toast = useToast();
 
@@ -39,16 +38,6 @@ const moveMeta = {
 const editPath = (id: string) => localePath({ name: 'overtime-id', params: { id } });
 
 
-const today = todayISO();
-const monthTotal = computed(() =>
-  store.entries.filter((e) => inWorkPeriod(e.date, today)).reduce((s, e) => s + e.duration, 0),
-);
-
-// Brief count-up when balances or counts change.
-const balanceShown = useAnimatedNumber(() => ledger.overtimeBalance);
-const monthShown = useAnimatedNumber(monthTotal);
-const countShown = useAnimatedNumber(() => store.entries.length);
-
 const PER_PAGE = 10;
 const page = ref(1);
 const pagedEntries = computed(() => store.entries.slice((page.value - 1) * PER_PAGE, page.value * PER_PAGE));
@@ -81,31 +70,6 @@ const timeRange = (e: (typeof store.entries)[number]) => {
     </div>
 
     <work-hours-card v-if="store.loaded" />
-
-    <section class="grid gap-4 md:grid-cols-2" :aria-label="$t('overtime.summary')">
-      <div class="enter-up rounded-card border border-border bg-surface p-5">
-        <div class="flex items-center justify-between gap-3">
-          <h2 class="text-[13px] font-medium text-text-muted">{{ $t("overtime.available") }}</h2>
-          <span class="inline-flex items-center gap-1 rounded-full bg-positive-soft px-2.5 py-1 text-xs font-semibold text-positive">
-            <Icon name="lucide:plus" class="size-3" aria-hidden="true" />{{ $t("overtime.earned") }}
-          </span>
-        </div>
-        <div class="mt-3 flex items-end justify-between gap-3">
-          <p class="numeric text-3xl font-bold text-positive">{{ fmt.duration(Math.round(balanceShown)) }}</p>
-          <p class="pb-1 text-xs text-text-subtle">{{ $t("overtime.currentBalance") }}</p>
-        </div>
-      </div>
-      <div class="enter-up rounded-card border border-border bg-surface p-5" style="animation-delay: 40ms">
-        <div class="flex items-center justify-between gap-3">
-          <h2 class="text-[13px] font-medium text-text-muted">{{ $t("overtime.recordedIn", { month: fmt.period(today) }) }}</h2>
-          <span class="numeric grid size-6 place-items-center rounded-full bg-surface-muted text-xs font-semibold">{{ fmt.number(Math.round(countShown)) }}</span>
-        </div>
-        <div class="mt-3 flex items-end justify-between gap-3">
-          <p class="numeric text-3xl font-bold">{{ fmt.duration(Math.round(monthShown)) }}</p>
-          <p class="pb-1 text-xs text-text-subtle">{{ $t("overtime.savedEntries", store.entries.length, { named: { n: fmt.number(Math.round(countShown)) } }) }}</p>
-        </div>
-      </div>
-    </section>
 
     <section aria-labelledby="entries-heading" class="flex flex-col gap-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
