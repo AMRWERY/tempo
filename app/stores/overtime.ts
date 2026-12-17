@@ -1,4 +1,4 @@
-import type { OvertimeEntry, OvertimeInput, OvertimeMovementInput } from "~/types";
+import type { OvertimeEntry, OvertimeInput } from "~/types";
 
 export const useOvertimeStore = defineStore("overtime", () => {
   const fetcher = useRequestFetch();
@@ -48,17 +48,11 @@ export const useOvertimeStore = defineStore("overtime", () => {
     await refresh();
   }
 
-  /** Using banked overtime or a manual correction (signed minutes). */
-  async function recordMovement(input: OvertimeMovementInput) {
-    await fetcher("/api/overtime/movements", { method: "POST", body: input });
-    await ledger.load();
-  }
-
   function reset() {
     all.value = [];
     loaded.value = false;
   }
 
   // `all` must be returned: Pinia only serializes/hydrates returned refs, otherwise SSR data never reaches the client.
-  return { all, entries, loaded, lastChangedId, load, add, update, remove, recordMovement, reset };
+  return { all, entries, loaded, lastChangedId, load, add, update, remove, reset };
 });

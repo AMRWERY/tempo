@@ -82,27 +82,6 @@
       "updated": "Entry updated. A correction was logged in Transactions.",
       "deleted": "Entry deleted. A reversal was logged in Transactions.",
       "failed": "Couldn't save the entry. Your input is kept, please try again."
-    },
-    "move": {
-      "open": "Use / adjust",
-      "titleUse": "Record Overtime Used",
-      "subUse": "Deduct hours from your banked overtime balance.",
-      "titleAdjust": "Adjust Overtime",
-      "subAdjust": "Manually correct your overtime balance, with a reason.",
-      "available": "Available overtime balance",
-      "tabUse": "Record Used",
-      "tabAdjust": "Manual Adjustment",
-      "direction": "Direction",
-      "add": "Add time",
-      "deduct": "Deduct time",
-      "preview": "Resulting balance preview",
-      "placeholder": {
-        "use": "e.g., Compensatory afternoon off",
-        "adjust": "e.g., Correction after manager review"
-      },
-      "exceeds": "This is more than your available overtime ({available}).",
-      "negative": "This would make your overtime balance negative (available: {available}).",
-      "toast": "Saved. Overtime balance is now {balance}."
     }
   },
   "validation": {
@@ -248,14 +227,9 @@
       "opening": "Opening balance",
       "description": "Short description",
       "saveType": "Save leave type",
-      "reason": "Note / Reason",
-      "saveTransaction": "Save Transaction",
       "dialogSubtitle": "Configure a personal leave category, unit, and opening balance.",
       "unitNote": "Changing a unit after transactions exist is disabled or requires a balance-safe migration to keep the ledger accurate.",
       "descriptionPlaceholder": "e.g., Paid time off for exams, courses, or study days",
-      "action": "Action",
-      "date": "Transaction date",
-      "creates": "Creates: {type}",
       "before": "Before",
       "change": "Change",
       "after": "After",
@@ -267,7 +241,6 @@
       "nameRequired": "Enter a name for the leave type.",
       "nameTaken": "A leave type with this name already exists.",
       "openingInvalid": "Enter 0 or more, with up to two decimals.",
-      "reasonRequired": "A reason is required for adjustments.",
       "startRequired": "Choose a start date.",
       "endRequired": "Choose an end date.",
       "endBeforeStart": "End date can’t be before the start date.",

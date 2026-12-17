@@ -7,14 +7,6 @@ export interface OvertimeFormValues {
   notes: string;
 }
 
-export interface OvertimeMovementFormValues {
-  date: string;
-  direction: "add" | "deduct";
-  hours: number | string;
-  minutes: number | string;
-  note: string;
-}
-
 export interface LeaveTypeFormValues {
   name: string;
   unit: LeaveUnit;

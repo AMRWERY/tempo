@@ -17,13 +17,6 @@ export const overtimeInputSchema = z
   })
   .refine((v) => v.method === "manual" || (v.start && v.end), "range needs start and end");
 
-export const overtimeMovementSchema = z.object({
-  kind: z.enum(["use", "adjust"]),
-  date: isoDate,
-  minutes: z.number().int().refine((n) => n !== 0, "non-zero"),
-  note: z.string().trim().max(300),
-});
-
 export const leaveTypeCreateSchema = z.object({
   name: z.string().trim().min(1).max(40),
   unit: z.enum(["days", "hours"]),

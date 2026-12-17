@@ -16,14 +16,3 @@ export interface OvertimeEntry {
 }
 
 export type OvertimeInput = Omit<OvertimeEntry, "id" | "createdAt">;
-
-/** Using banked overtime, or a manual correction (signed minutes) */
-export type OvertimeMovementKind = "use" | "adjust";
-
-export interface OvertimeMovementInput {
-  kind: OvertimeMovementKind;
-  date: string;
-  /** signed minutes: negative deducts */
-  minutes: number;
-  note: string;
-}

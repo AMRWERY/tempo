@@ -23,18 +23,6 @@ const doDelete = async () => {
   }
 };
 
-const move = ref<"use" | "adjust" | null>(null);
-const moveKind = ref<"use" | "adjust">("use");
-const moveOpen = computed({ get: () => move.value !== null, set: (v) => !v && (move.value = null) });
-const openMove = (k: "use" | "adjust") => {
-  moveKind.value = k;
-  move.value = k;
-};
-const moveMeta = {
-  use: { icon: "lucide:circle-minus", tone: "danger", title: "overtime.move.titleUse", sub: "overtime.move.subUse" },
-  adjust: { icon: "lucide:sliders-horizontal", tone: "warning", title: "overtime.move.titleAdjust", sub: "overtime.move.subAdjust" },
-} as const;
-
 const editPath = (id: string) => localePath({ name: 'overtime-id', params: { id } });
 
 
@@ -59,9 +47,6 @@ const timeRange = (e: (typeof store.entries)[number]) => {
         <p class="mt-1 text-sm text-text-muted">{{ t("overtime.subtitle") }}</p>
       </div>
       <div class="flex flex-col gap-3 sm:flex-row">
-        <VButton class="w-full sm:w-auto" @click="openMove('use')">
-          <Icon name="lucide:circle-minus" aria-hidden="true" />{{ t("overtime.move.open") }}
-        </VButton>
         <VButton variant="primary" class="w-full sm:w-auto" :to="localePath('overtime-new')">
         <Icon name="lucide:plus" aria-hidden="true" />
         {{ t("overtime.add") }}
@@ -145,16 +130,6 @@ const timeRange = (e: (typeof store.entries)[number]) => {
         <VPagination v-model="page" :total="store.entries.length" :per-page="PER_PAGE" />
       </template>
     </section>
-
-    <VDialog
-      v-model="moveOpen"
-      :title="t(moveMeta[moveKind].title)"
-      :description="t(moveMeta[moveKind].sub)"
-      :icon="moveMeta[moveKind].icon"
-      :tone="moveMeta[moveKind].tone"
-    >
-      <overtime-movement-form v-model:kind="moveKind" @saved="move = null" @cancel="move = null" />
-    </VDialog>
 
     <confirm-dialog
       v-model="confirmOpen"
