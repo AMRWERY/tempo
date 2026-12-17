@@ -3,6 +3,8 @@
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
+  compatibilityDate: "2025-07-15",
+  devtools: { enabled: true },
   modules: [
     "@pinia/nuxt",
     "@vueuse/nuxt",
@@ -11,13 +13,28 @@ export default defineNuxtConfig({
     "@vee-validate/nuxt",
     "@nuxtjs/supabase",
   ],
+  vite: {
+    plugins: [tailwindcss()],
+  },
   i18n: {
     // locale is shown in the browser URL: /en/..., /ar/...
     strategy: "prefix",
     defaultLocale: "en",
     locales: [
-      { code: "en", language: "en-US", name: "English", dir: "ltr", file: "en.json" },
-      { code: "ar", language: "ar-EG", name: "العربية", dir: "rtl", file: "ar.json" },
+      {
+        code: "en",
+        language: "en-US",
+        name: "English",
+        dir: "ltr",
+        file: "en.json",
+      },
+      {
+        code: "ar",
+        language: "ar-EG",
+        name: "العربية",
+        dir: "rtl",
+        file: "ar.json",
+      },
     ],
     detectBrowserLanguage: {
       useCookie: true,
@@ -37,11 +54,6 @@ export default defineNuxtConfig({
     redirect: false,
     // types live in shared/types/database.types.ts and are passed to the clients explicitly
     types: false,
-  },
-  compatibilityDate: "2025-07-15",
-  devtools: { enabled: true },
-  vite: {
-    plugins: [tailwindcss()],
   },
   pinia: {
     storesDirs: ["./stores/**", "./custom-folder/stores/**"],
@@ -68,7 +80,11 @@ export default defineNuxtConfig({
         { rel: "icon", type: "image/svg+xml", href: "/svg/tempo-icon.svg" },
         { rel: "icon", href: "/favicon.ico", sizes: "any" },
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
+        {
+          rel: "preconnect",
+          href: "https://fonts.gstatic.com",
+          crossorigin: "",
+        },
         {
           rel: "stylesheet",
           href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Readex+Pro:wght@400;500;600;700&display=swap",
