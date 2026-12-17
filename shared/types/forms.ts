@@ -45,3 +45,13 @@ export interface TransactionFilters {
   category: string;
   leaveType: string;
 }
+
+export interface ProfileFormValues {
+  name: string;
+}
+
+export interface PasswordFormValues {
+  current: string;
+  next: string;
+  confirm: string;
+}

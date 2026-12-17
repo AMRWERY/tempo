@@ -24,7 +24,6 @@ const { errors, defineField, handleSubmit } = useForm<LoginFormValues>({
 const [email, emailAttrs] = defineField("email");
 const [password, passwordAttrs] = defineField("password");
 
-const showPassword = ref(false);
 const loading = ref(false);
 const failure = ref<"invalid" | "generic" | null>(null);
 
@@ -50,9 +49,11 @@ const submit = handleSubmit(async (v) => {
 
 <template>
   <div class="enter-up w-full max-w-md rounded-card border border-border bg-surface p-6 sm:p-8">
-    <app-logo size="size-12" />
-    <h1 class="mt-5 text-[28px] font-bold leading-tight">{{ $t("auth.title") }}</h1>
-    <p class="mt-1 text-sm text-text-muted">{{ $t("auth.subtitle") }}</p>
+    <header class="flex flex-col items-center text-center">
+      <app-logo size="size-14" />
+      <h1 class="mt-5 text-[28px] font-bold leading-tight">{{ $t("auth.title") }}</h1>
+      <p class="mt-1 max-w-xs text-sm text-text-muted">{{ $t("auth.subtitle") }}</p>
+    </header>
 
     <form class="mt-6 flex flex-col gap-5" novalidate @submit.prevent="submit">
       <p v-if="failure" role="alert" class="enter-up flex items-start gap-2 rounded-control border border-danger/40 bg-danger-soft px-3.5 py-3 text-sm text-danger">
@@ -65,18 +66,7 @@ const submit = handleSubmit(async (v) => {
       </VField>
 
       <VField :label="$t('auth.password')" :for="`${id}-password`" :error="errors.password" required>
-        <div class="relative">
-          <input :id="`${id}-password`" v-model="password" v-bind="passwordAttrs" :type="showPassword ? 'text' : 'password'" autocomplete="current-password" dir="ltr" :class="[inputClass, 'pe-12 text-start']" :aria-invalid="!!errors.password" />
-          <button
-            type="button"
-            class="absolute inset-y-0 end-1 my-auto grid size-10 place-items-center rounded-lg text-text-subtle transition-colors duration-(--motion-fast) hover:text-text"
-            :aria-label="$t(showPassword ? 'auth.hide' : 'auth.show')"
-            :aria-pressed="showPassword"
-            @click="showPassword = !showPassword"
-          >
-            <Icon :name="showPassword ? 'lucide:eye-off' : 'lucide:eye'" class="size-4" aria-hidden="true" />
-          </button>
-        </div>
+        <password-input :id="`${id}-password`" v-model="password" v-bind="passwordAttrs" autocomplete="current-password" :invalid="!!errors.password" />
       </VField>
 
       <VButton type="submit" variant="primary" :loading="loading" class="w-full">

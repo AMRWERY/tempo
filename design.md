@@ -136,14 +136,14 @@ Never communicate transaction direction or status through color alone. Add a lab
 
 ## 4. Typography
 
-Use **Inter** as the primary Latin font. For Arabic, use **IBM Plex Sans Arabic**. Both should render cleanly at small sizes and support clear numerals.
+Use **Plus Jakarta Sans** as the primary Latin font. For Arabic, use **Readex Pro**. Both should render cleanly at small sizes and support clear numerals.
 
 ### Font stack
 
 ```css
 :root {
-  --font-sans: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-arabic: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Readex Pro", system-ui, sans-serif;
+  --font-arabic: "Readex Pro", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 ```

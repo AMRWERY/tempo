@@ -3,8 +3,20 @@
     <aside class="sticky top-0 hidden h-dvh w-20 shrink-0 flex-col gap-6 border-e border-border bg-surface p-4 backdrop-blur-xl md:flex lg:w-60">
       <div class="flex h-9 items-center md:justify-center lg:justify-start"><brand-mark /></div>
       <navbar />
-      <div class="mt-auto flex flex-col gap-2 border-t border-border pt-4">
-        <p v-if="user?.email" class="truncate px-3 text-xs text-text-subtle max-lg:sr-only" dir="ltr" :title="user.email">{{ user.email }}</p>
+      <div class="mt-auto flex flex-col gap-1 border-t border-border pt-4">
+        <NuxtLink
+          :to="localePath('settings')"
+          :aria-current="onSettings ? 'page' : undefined"
+          :title="$t('nav.settings')"
+          class="flex items-center gap-3 rounded-control px-3 py-2 text-sm font-medium transition-colors duration-(--motion-normal) md:justify-center lg:justify-start"
+          :class="onSettings ? 'bg-primary-soft text-primary' : 'text-text-muted hover:bg-surface-muted hover:text-text'"
+        >
+          <user-avatar :src="profile.profile.avatarUrl" :name="profile.displayName" size="size-7 text-xs" />
+          <span class="min-w-0 md:sr-only lg:not-sr-only">
+            <span class="block truncate">{{ profile.displayName }}</span>
+            <span class="block truncate text-xs font-normal text-text-subtle" dir="ltr">{{ profile.email }}</span>
+          </span>
+        </NuxtLink>
         <button
           type="button"
           :title="$t('nav.logout')"
@@ -18,13 +30,13 @@
     </aside>
 
     <div class="flex min-w-0 flex-1 flex-col">
-      <header class="sticky top-0 z-30 flex h-14 md:h-16 items-center justify-between gap-3 border-b border-border bg-bg/60 px-4 backdrop-blur-xl md:px-6 lg:px-8">
-        <div class="md:hidden"><brand-mark /></div>
-        <div class="ms-auto flex items-center gap-2">
-          <VLangSwitcher />
-          
-          <VThemeSwitcher />
-          <VIconButton icon="lucide:log-out" :label="$t('nav.logout')" class="md:hidden rtl:[&_svg]:rotate-180" @click="logout" />
+      <header class="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border bg-bg/60 px-4 backdrop-blur-xl md:hidden">
+        <brand-mark />
+        <div class="flex items-center gap-1">
+          <NuxtLink :to="localePath('settings')" :aria-label="$t('nav.settings')" :aria-current="onSettings ? 'page' : undefined" class="grid size-11 place-items-center rounded-lg" :class="onSettings ? 'text-primary' : 'text-text-muted'">
+            <user-avatar :src="profile.profile.avatarUrl" :name="profile.displayName" size="size-8 text-xs" />
+          </NuxtLink>
+          <VIconButton icon="lucide:log-out" :label="$t('nav.logout')" class="rtl:[&_svg]:rotate-180" @click="logout" />
         </div>
       </header>
 
@@ -41,7 +53,10 @@
 </template>
 
 <script lang="ts" setup>
-const user = useSupabaseUser();
+const profile = useProfileStore();
+const route = useRoute();
+const baseName = useRouteBaseName();
+const onSettings = computed(() => baseName(route) === "settings");
 const client = useSupabaseClient();
 const localePath = useLocalePath();
 
@@ -53,6 +68,7 @@ else void ensure();
 
 async function logout() {
   await client.auth.signOut();
+  profile.reset();
   reset(); // never leave one user's data in memory for the next sign-in
   await navigateTo(localePath("login"));
 }

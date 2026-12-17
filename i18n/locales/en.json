@@ -12,7 +12,8 @@
     "overtime": "Overtime",
     "transactions": "Transactions",
     "leaveBalances": "Leave Balances",
-    "logout": "Log out"
+    "logout": "Log out",
+    "settings": "Settings"
   },
   "header": {
     "language": "Language",
@@ -355,6 +356,49 @@
       "emailRequired": "Enter your email.",
       "emailInvalid": "Enter a valid email address.",
       "passwordRequired": "Enter your password."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Your profile, appearance and password.",
+    "profile": "Profile",
+    "appearance": "Appearance",
+    "name": "Name",
+    "emailHint": "Your sign-in email can’t be changed here.",
+    "saveProfile": "Save profile",
+    "avatar": {
+      "change": "Change photo",
+      "remove": "Remove",
+      "hint": "JPG, PNG or WebP. It’s cropped to a square.",
+      "problem": {
+        "type": "Choose a JPG, PNG or WebP image.",
+        "size": "That image is too large. Choose one under 5 MB.",
+        "read": "Couldn’t upload that image. Try another one."
+      }
+    },
+    "password": {
+      "title": "Password",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "hint": "At least 8 characters.",
+      "save": "Change password"
+    },
+    "validation": {
+      "nameRequired": "Enter your name.",
+      "nameLong": "Use 50 characters or fewer.",
+      "currentRequired": "Enter your current password.",
+      "currentWrong": "That isn’t your current password.",
+      "newRequired": "Enter a new password.",
+      "newShort": "Use at least 8 characters.",
+      "newSame": "Choose a password different from the current one.",
+      "confirmMismatch": "The passwords don’t match."
+    },
+    "toast": {
+      "nameSaved": "Profile saved.",
+      "avatarSaved": "Photo updated.",
+      "avatarRemoved": "Photo removed.",
+      "passwordSaved": "Password changed."
     }
   }
 }
