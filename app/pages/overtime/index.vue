@@ -6,7 +6,7 @@ const ledger = useLedgerStore();
 const localePath = useLocalePath();
 const toast = useToast();
 
-useSeoMeta({ title: () => `${t("nav.overtime")} · Tempo` });
+usePageSeo({ title: () => t("nav.overtime"), description: () => t("overtime.subtitle"), index: false });
 
 
 const toDelete = ref<string | null>(null);

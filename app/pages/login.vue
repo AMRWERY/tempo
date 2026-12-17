@@ -3,12 +3,13 @@ import type { LoginFormValues } from "#shared/types";
 
 definePageMeta({ layout: "auth" });
 
+
 const { t } = useI18n();
 const localePath = useLocalePath();
 const client = useSupabaseClient();
 const user = useSupabaseUser();
 const id = useId();
-useSeoMeta({ title: () => `${t("auth.title")} · Tempo` });
+usePageSeo({ title: () => t("auth.title"), description: () => t("auth.subtitle") });
 
 const { errors, defineField, handleSubmit } = useForm<LoginFormValues>({
   initialValues: { email: "", password: "" },

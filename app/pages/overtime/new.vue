@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 const { t } = useI18n();
 const localePath = useLocalePath();
-useSeoMeta({ title: () => `${t("overtime.form.pageTitle")} · Tempo` });
+usePageSeo({ title: () => t("overtime.form.pageTitle"), index: false });
 
 const draft = useState("overtime-draft");
 const back = () => {

@@ -5,7 +5,7 @@ const { t } = useI18n();
 const fmt = useFormat();
 const ledger = useLedgerStore();
 const view = useTransactionView();
-useSeoMeta({ title: () => `${t("nav.transactions")} · Tempo` });
+usePageSeo({ title: () => t("nav.transactions"), description: () => t("transactions.subtitle"), index: false });
 
 // Filters live in useState so a language switch does not reset them.
 const filters = useState<TransactionFilters>("tx-filters", () => ({ search: "", range: "all", category: "all", leaveType: "all" }));

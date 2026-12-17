@@ -5,7 +5,7 @@ const { t } = useI18n();
 const fmt = useFormat();
 const store = useLeaveStore();
 const view = useTransactionView();
-useSeoMeta({ title: () => `${t("nav.leaveBalances")} · Tempo` });
+usePageSeo({ title: () => t("nav.leaveBalances"), description: () => t("leave.subtitle"), index: false });
 
 const typeOpen = ref(false);
 const editingType = ref<LeaveType | null>(null);

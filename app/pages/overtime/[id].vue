@@ -3,7 +3,7 @@ const { t } = useI18n();
 const route = useRoute();
 const localePath = useLocalePath();
 const store = useOvertimeStore();
-useSeoMeta({ title: () => `${t("overtime.form.editTitle")} · Tempo` });
+usePageSeo({ title: () => t("overtime.form.editTitle"), index: false });
 
 const entry = computed(() => store.entries.find((e) => e.id === route.params.id) ?? null);
 const draft = useState("overtime-draft");
