@@ -2,11 +2,6 @@ import type { LeaveColor, LeaveUnit } from "./leave";
 
 export interface OvertimeFormValues {
   date: string;
-  method: "range" | "manual";
-  start: string;
-  end: string;
-  overnight: boolean;
-  breakMin: number | string;
   hours: number | string;
   minutes: number | string;
   notes: string;

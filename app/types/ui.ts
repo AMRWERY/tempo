@@ -12,10 +12,3 @@ export interface TransactionStyle {
   badge: string;
   amount: string;
 }
-
-export interface RangeInput {
-  start: string;
-  end: string;
-  overnight: boolean;
-  breakMin: number;
-}

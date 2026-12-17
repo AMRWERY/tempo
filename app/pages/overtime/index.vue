@@ -133,7 +133,6 @@ const timeRange = (e: (typeof store.entries)[number]) => {
             <thead>
               <tr class="bg-surface-muted/60 text-start text-[13px] text-text-muted">
                 <th scope="col" class="px-5 py-3 text-start font-medium">{{ $t("overtime.list.date") }}</th>
-                <th scope="col" class="px-3 py-3 text-start font-medium">{{ $t("overtime.list.timeRange") }}</th>
                 <th scope="col" class="px-3 py-3 text-start font-medium">{{ $t("overtime.list.notes") }}</th>
                 <th scope="col" class="px-3 py-3 text-end font-medium">{{ $t("overtime.list.duration") }}</th>
                 <th scope="col" class="px-5 py-3 text-end font-medium">{{ $t("overtime.list.actions") }}</th>
@@ -147,7 +146,6 @@ const timeRange = (e: (typeof store.entries)[number]) => {
                 :class="{ 'row-flash': store.lastChangedId === e.id }"
               >
                 <td class="numeric whitespace-nowrap px-5 py-3.5 font-semibold">{{ fmt.date(e.date) }}</td>
-                <td class="numeric px-3 py-3.5 text-text-muted"><bdi>{{ timeRange(e) }}</bdi></td>
                 <td class="max-w-64 truncate px-3 py-3.5 text-text-muted" :title="e.notes">{{ e.notes || "—" }}</td>
                 <td class="numeric whitespace-nowrap px-3 py-3.5 text-end font-semibold text-positive">{{ fmt.signedDuration(e.duration) }}</td>
                 <td class="px-5 py-2">
@@ -173,7 +171,6 @@ const timeRange = (e: (typeof store.entries)[number]) => {
             <div class="flex items-start justify-between gap-3">
               <div>
                 <p class="numeric font-semibold">{{ fmt.date(e.date) }}</p>
-                <p class="numeric mt-0.5 text-xs text-text-muted"><bdi>{{ timeRange(e) }}</bdi></p>
               </div>
               <p class="numeric font-semibold text-positive">{{ fmt.signedDuration(e.duration) }}</p>
             </div>

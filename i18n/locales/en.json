@@ -51,24 +51,13 @@
     },
     "list": {
       "date": "Date",
-      "timeRange": "Time range",
       "notes": "Notes",
       "duration": "Duration",
-      "actions": "Actions",
-      "manual": "Manual duration",
-      "nextDay": "(next day)",
-      "break": "{m}m break"
+      "actions": "Actions"
     },
     "form": {
       "editTitle": "Edit overtime",
       "date": "Date",
-      "method": "Entry method",
-      "methodRange": "Calculate from time",
-      "methodManual": "Enter duration manually",
-      "start": "Start time",
-      "end": "End time",
-      "overnight": "End time is on the next day",
-      "break": "Break (minutes)",
       "hours": "Hours",
       "minutes": "Minutes",
       "calculated": "Calculated overtime duration",
@@ -79,8 +68,6 @@
       "pageSubtitle": "Log extra working time as an overtime-earned transaction.",
       "backTo": "Back to Overtime",
       "notFound": "This entry no longer exists.",
-      "methodRangeShort": "From time",
-      "methodManualShort": "Manual",
       "willRecord": "Will be recorded as an overtime-earned transaction",
       "hoursWord": "hours",
       "minutesWord": "minutes",
@@ -120,11 +107,6 @@
   },
   "validation": {
     "dateRequired": "Choose a date.",
-    "startRequired": "Enter a start time.",
-    "endRequired": "Enter an end time.",
-    "endAfterStart": "End time must be after the start time. If the session ends the next day, check “Ends the next day”.",
-    "breakTooLong": "The break is as long as, or longer than, the session.",
-    "breakInvalid": "Enter the break as a whole number of minutes (0 or more).",
     "hoursInvalid": "Hours must be a whole number from 0 to 24.",
     "minutesInvalid": "Minutes must be a whole number from 0 to 59.",
     "durationPositive": "Enter a duration greater than zero."
