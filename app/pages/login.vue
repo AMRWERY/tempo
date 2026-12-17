@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import type { LoginFormValues } from "#shared/types";
+
 definePageMeta({ layout: "auth" });
 
 const { t } = useI18n();
@@ -8,8 +10,7 @@ const user = useSupabaseUser();
 const id = useId();
 useSeoMeta({ title: () => `${t("auth.title")} · Tempo` });
 
-interface V { email: string; password: string }
-const { errors, defineField, handleSubmit } = useForm<V>({
+const { errors, defineField, handleSubmit } = useForm<LoginFormValues>({
   initialValues: { email: "", password: "" },
   validationSchema: {
     email: (v: string) => {

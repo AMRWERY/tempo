@@ -4,7 +4,8 @@
     "close": "Close",
     "edit": "Edit",
     "delete": "Delete",
-    "optional": "Optional"
+    "optional": "Optional",
+    "error": "Something went wrong. Please try again."
   },
   "nav": {
     "label": "Main navigation",

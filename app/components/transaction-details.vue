@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Transaction } from "~/stores/ledger";
+import type { Transaction } from "#shared/types";
 
 const props = defineProps<{ tx: Transaction }>();
 const emit = defineEmits<{ close: [] }>();
@@ -7,7 +7,6 @@ const { t } = useI18n();
 const fmt = useFormat();
 const view = useTransactionView();
 const ledger = useLedgerStore();
-const overtime = useOvertimeStore();
 const toast = useToast();
 
 const step = ref<"details" | "confirm" | "done">("details");
@@ -26,30 +25,22 @@ const recorded = computed(() => {
   return `${d.slice(0, 10)} ${d.slice(11, 16)} UTC`;
 });
 
-function confirm() {
-  const tx = props.tx;
-  const entry = tx.entryId ? overtime.entries.find((e) => e.id === tx.entryId) : null;
-  const before = ledger.transactions.length;
-  if (entry && tx.type === "overtime_earned" && entry.duration === tx.amount) {
-    // keep the entry list in step with the ledger: removing the entry appends the linked reversal
-    overtime.remove(entry.id, { reversalOf: tx.id, note: `correct:${tx.ref}`, source: "correction" });
-  } else {
-    ledger.append({
-      source: "correction",
-      date: todayISO(),
-      type: "reversal",
-      balanceKey: tx.balanceKey,
-      amount: -tx.amount,
-      unit: tx.unit,
-      leaveTypeId: tx.leaveTypeId,
-      leaveTypeName: tx.leaveTypeName,
-      reversalOf: tx.id,
-      note: `correct:${tx.ref}`,
-    });
+const saving = ref(false);
+const failed = ref(false);
+
+/** The server appends the linked reversal (and, for an overtime entry, keeps the list in step). */
+async function confirm() {
+  saving.value = true;
+  failed.value = false;
+  try {
+    created.value = await ledger.correct(props.tx.id);
+    toast.success(t("transactions.correct.toast"));
+    step.value = "done";
+  } catch {
+    failed.value = true;
+  } finally {
+    saving.value = false;
   }
-  created.value = ledger.transactions.length > before ? ledger.transactions[ledger.transactions.length - 1]! : null;
-  toast.success(t("transactions.correct.toast"));
-  step.value = "done";
 }
 </script>
 
@@ -83,8 +74,11 @@ function confirm() {
     <p v-if="wouldGoNegative" role="alert" class="flex items-start gap-2 text-xs text-danger">
       <Icon name="lucide:circle-alert" class="mt-px size-3.5 shrink-0" aria-hidden="true" />{{ $t("transactions.correct.negative") }}
     </p>
+    <p v-if="failed" role="alert" class="enter-up flex items-start gap-2 text-xs text-danger">
+      <Icon name="lucide:circle-alert" class="mt-px size-3.5 shrink-0" aria-hidden="true" />{{ $t("common.error") }}
+    </p>
     <div class="mt-auto flex flex-col gap-3 sm:flex-row-reverse">
-      <VButton variant="primary" :disabled="wouldGoNegative" @click="confirm">{{ $t("transactions.correct.confirm") }}</VButton>
+      <VButton variant="primary" :disabled="wouldGoNegative" :loading="saving" @click="confirm">{{ $t("transactions.correct.confirm") }}</VButton>
       <VButton @click="step = 'details'">{{ $t("transactions.correct.back") }}</VButton>
     </div>
   </div>

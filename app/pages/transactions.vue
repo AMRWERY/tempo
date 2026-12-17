@@ -1,15 +1,14 @@
 <script lang="ts" setup>
-import type { Transaction } from "~/stores/ledger";
+import type { Transaction, TransactionFilters } from "#shared/types";
 
 const { t } = useI18n();
 const fmt = useFormat();
 const ledger = useLedgerStore();
 const view = useTransactionView();
-const mounted = useMounted();
 useSeoMeta({ title: () => `${t("nav.transactions")} · Tempo` });
 
 // Filters live in useState so a language switch does not reset them.
-const filters = useState("tx-filters", () => ({ search: "", range: "all", category: "all", leaveType: "all" }));
+const filters = useState<TransactionFilters>("tx-filters", () => ({ search: "", range: "all", category: "all", leaveType: "all" }));
 const isFiltered = computed(() => Object.entries(filters.value).some(([k, v]) => v !== (k === "search" ? "" : "all")));
 const reset = () => (filters.value = { search: "", range: "all", category: "all", leaveType: "all" });
 
@@ -65,7 +64,7 @@ const openDetails = (tx: Transaction) => {
         <h1 class="text-[28px] font-bold leading-tight">{{ $t("nav.transactions") }}</h1>
         <p class="mt-1 text-sm text-text-muted">{{ $t("transactions.subtitle") }}</p>
       </div>
-      <p v-if="mounted" class="numeric shrink-0 pt-2 text-xs font-medium text-info">
+      <p v-if="ledger.loaded" class="numeric shrink-0 pt-2 text-xs font-medium text-info">
         {{ $t("transactions.movements", all.length, { named: { n: fmt.number(all.length) } }) }}
       </p>
     </div>
@@ -100,7 +99,7 @@ const openDetails = (tx: Transaction) => {
     </section>
 
     <!-- loading -->
-    <div v-if="!mounted" class="flex flex-col gap-2" aria-busy="true">
+    <div v-if="!ledger.loaded" class="flex flex-col gap-2" aria-busy="true">
       <div v-for="n in 5" :key="n" class="h-14 animate-pulse rounded-control bg-surface-muted" />
     </div>
 

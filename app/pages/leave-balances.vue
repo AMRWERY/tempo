@@ -1,11 +1,10 @@
 <script lang="ts" setup>
-import type { LeaveAction, LeaveType } from "~/stores/leave";
+import type { LeaveAction, LeaveType } from "#shared/types";
 
 const { t } = useI18n();
 const fmt = useFormat();
 const store = useLeaveStore();
 const view = useTransactionView();
-const mounted = useMounted();
 useSeoMeta({ title: () => `${t("nav.leaveBalances")} · Tempo` });
 
 const typeOpen = ref(false);
@@ -58,7 +57,7 @@ const actions = [
       </VButton>
     </div>
 
-    <div v-if="!mounted" class="grid gap-4 md:grid-cols-2" aria-busy="true">
+    <div v-if="!store.loaded" class="grid gap-4 md:grid-cols-2" aria-busy="true">
       <div v-for="n in 4" :key="n" class="h-40 animate-pulse rounded-card bg-surface-muted" />
     </div>
 

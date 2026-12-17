@@ -5,7 +5,6 @@ const store = useOvertimeStore();
 const ledger = useLedgerStore();
 const localePath = useLocalePath();
 const toast = useToast();
-const mounted = useMounted();
 
 useSeoMeta({ title: () => `${t("nav.overtime")} · Tempo` });
 
@@ -15,10 +14,14 @@ const confirmOpen = computed({
   get: () => !!toDelete.value,
   set: (v) => !v && (toDelete.value = null),
 });
-const doDelete = () => {
+const doDelete = async () => {
   if (!toDelete.value) return;
-  store.remove(toDelete.value);
-  toast.success(t("overtime.toast.deleted"));
+  try {
+    await store.remove(toDelete.value);
+    toast.success(t("overtime.toast.deleted"));
+  } catch {
+    toast.error(t("common.error"));
+  }
 };
 
 const move = ref<"use" | "adjust" | null>(null);
@@ -108,7 +111,7 @@ const timeRange = (e: (typeof store.entries)[number]) => {
       </div>
 
       <!-- loading skeleton (matches final shape) -->
-      <div v-if="!mounted" class="flex flex-col gap-2" aria-busy="true">
+      <div v-if="!store.loaded" class="flex flex-col gap-2" aria-busy="true">
         <div v-for="n in 4" :key="n" class="h-14 animate-pulse rounded-control bg-surface-muted" />
       </div>
 

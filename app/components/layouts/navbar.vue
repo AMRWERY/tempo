@@ -11,7 +11,7 @@ const items = [
   { name: "leave-balances", icon: "lucide:calendar-check", label: "nav.leaveBalances" },
 ] as const;
 
-const isActive = (name: string) => (baseName(route) ?? '').split('-')[0] === name;
+const isActive = (name: string) => String(baseName(route) ?? '').split('-')[0] === name;
 </script>
 
 <template>

@@ -212,7 +212,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { OvertimeEntry, OvertimeInput } from "~/stores/overtime";
+import type { OvertimeEntry, OvertimeFormValues, OvertimeInput } from "#shared/types";
 
 const props = defineProps<{ entry?: OvertimeEntry | null }>();
 const emit = defineEmits<{ saved: []; cancel: [] }>();
@@ -222,26 +222,15 @@ const { duration: fmtDuration } = useFormat();
 const store = useOvertimeStore();
 const toast = useToast();
 
-interface FormValues {
-  date: string;
-  method: "range" | "manual";
-  start: string;
-  end: string;
-  overnight: boolean;
-  breakMin: number | string;
-  hours: number | string;
-  minutes: number | string;
-  notes: string;
-}
 
 /** Keeps unsaved input alive across a language switch (which remounts the page). */
-const draft = useState<{ editId: string | null; values: FormValues } | null>(
+const draft = useState<{ editId: string | null; values: OvertimeFormValues } | null>(
   "overtime-draft",
   () => null,
 );
 const editId = props.entry?.id ?? null;
 
-const fromEntry = (e: OvertimeEntry): FormValues => ({
+const fromEntry = (e: OvertimeEntry): OvertimeFormValues => ({
   date: e.date,
   method: e.method,
   start: e.start ?? "",
@@ -252,7 +241,7 @@ const fromEntry = (e: OvertimeEntry): FormValues => ({
   minutes: e.duration % 60,
   notes: e.notes,
 });
-const blank = (): FormValues => ({
+const blank = (): OvertimeFormValues => ({
   date: todayISO(),
   method: "range",
   start: "",
@@ -280,14 +269,14 @@ const {
   validateField,
   validate,
   submitCount,
-} = useForm<FormValues>({
+} = useForm<OvertimeFormValues>({
   initialValues: initial,
   validationSchema: {
     date: (v: string) => !!v || t("validation.dateRequired"),
     start: (v: string, ctx: any) =>
       ctx.form.method !== "range" || !!v || t("validation.startRequired"),
     end: (v: string, ctx: any) => {
-      const f = ctx.form as FormValues;
+      const f = ctx.form as OvertimeFormValues;
       if (f.method !== "range") return true;
       if (!v) return t("validation.endRequired");
       if (!f.start) return true;
@@ -320,7 +309,7 @@ const {
       );
     },
     minutes: (v: unknown, ctx: any) => {
-      const f = ctx.form as FormValues;
+      const f = ctx.form as OvertimeFormValues;
       if (f.method !== "manual") return true;
       if (v !== "" && v != null) {
         const n = Number(v);
@@ -374,7 +363,7 @@ const preview = computed<number | null>(() => {
 
 const saving = ref(false);
 const saveFailed = ref(false);
-const submit = handleSubmit((v) => {
+const submit = handleSubmit(async (v) => {
   if (preview.value == null) return;
   saving.value = true;
   saveFailed.value = false;
@@ -389,8 +378,8 @@ const submit = handleSubmit((v) => {
         ? { start: v.start, end: v.end, overnight: v.overnight }
         : {}),
     };
-    if (props.entry) store.update(props.entry.id, input);
-    else store.add(input);
+    if (props.entry) await store.update(props.entry.id, input);
+    else await store.add(input);
     toast.success(
       t(props.entry ? "overtime.toast.updated" : "overtime.toast.saved", {
         duration: fmtDuration(input.duration),

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { LeaveAction, LeaveType } from "~/stores/leave";
+import type { LeaveAction, LeaveActionFormValues, LeaveType } from "#shared/types";
 
 const props = defineProps<{ type: LeaveType }>();
 const kind = defineModel<LeaveAction>("kind", { required: true });
@@ -19,8 +19,7 @@ const signed = (raw: unknown) => {
   return kind.value === "use" ? -Math.abs(n) : n;
 };
 
-interface V { date: string; amount: number | string; note: string }
-const { errors, defineField, handleSubmit, validate, submitCount, setFieldError } = useForm<V>({
+const { errors, defineField, handleSubmit, validate, submitCount, setFieldError } = useForm<LeaveActionFormValues>({
   initialValues: { date: todayISO(), amount: "", note: "" },
   validationSchema: {
     date: (v: string) => !!v || t("validation.dateRequired"),
@@ -54,11 +53,24 @@ const resulting = computed(() =>
 );
 const invalidResult = computed(() => resulting.value != null && resulting.value < 0);
 
-const submit = handleSubmit((v) => {
-  const delta = signed(v.amount);
-  store.record(props.type, kind.value, { date: v.date, amount: delta, note: v.note.trim() });
-  toast.success(t("leave.toast.balanceUpdated", { name: props.type.name, balance: money(available.value) }));
-  emit("saved");
+const saving = ref(false);
+const submit = handleSubmit(async (v) => {
+  saving.value = true;
+  try {
+    await store.record(props.type, { kind: kind.value, date: v.date, amount: signed(v.amount), note: v.note.trim() });
+    toast.success(t("leave.toast.balanceUpdated", { name: props.type.name, balance: money(available.value) }));
+    emit("saved");
+  } catch (e) {
+    // the database is the final guard: it refuses a negative balance
+    if (apiErrorCode(e) === "insufficient_balance") {
+      await store.load();
+      setFieldError("amount", t(kind.value === "use" ? "leave.validation.exceeds" : "leave.validation.negative", { available: money(available.value) }));
+    } else {
+      toast.error(t("common.error"));
+    }
+  } finally {
+    saving.value = false;
+  }
 });
 
 const tabs = [
@@ -138,7 +150,7 @@ const change = computed(() => (amount.value === "" || !Number.isFinite(Number(am
     </div>
 
     <div class="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row-reverse sm:justify-start">
-      <VButton type="submit" variant="primary">{{ $t("leave.form.saveTransaction") }}</VButton>
+      <VButton type="submit" variant="primary" :loading="saving">{{ $t("leave.form.saveTransaction") }}</VButton>
       <VButton @click="emit('cancel')">{{ $t("common.cancel") }}</VButton>
     </div>
   </form>

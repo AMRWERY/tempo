@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { OvertimeMovementFormValues } from "#shared/types";
+
 const kind = defineModel<"use" | "adjust">("kind", { required: true });
 const emit = defineEmits<{ saved: []; cancel: [] }>();
 const { t } = useI18n();
@@ -10,14 +12,13 @@ const id = useId();
 
 const available = computed(() => ledger.overtimeBalance);
 
-interface V { date: string; direction: "add" | "deduct"; hours: number | string; minutes: number | string; note: string }
 const num = (v: unknown) => (v === "" || v == null ? 0 : Number(v));
 const totalOf = (f: { hours: unknown; minutes: unknown }) => num(f.hours) * 60 + num(f.minutes);
 /** use: always a deduction; adjust: the chosen direction */
 const signedOf = (f: { direction: string; hours: unknown; minutes: unknown }) =>
   kind.value === "use" || f.direction === "deduct" ? -totalOf(f) : totalOf(f);
 
-const { errors, values, defineField, handleSubmit, validate, submitCount, setFieldError } = useForm<V>({
+const { errors, values, defineField, handleSubmit, validate, submitCount, setFieldError } = useForm<OvertimeMovementFormValues>({
   initialValues: { date: todayISO(), direction: "add", hours: "", minutes: "", note: "" },
   validationSchema: {
     date: (v: string) => !!v || t("validation.dateRequired"),
@@ -27,7 +28,7 @@ const { errors, values, defineField, handleSubmit, validate, submitCount, setFie
       return (Number.isInteger(n) && n >= 0 && n <= 999) || t("validation.hoursInvalid");
     },
     minutes: (v: unknown, ctx: any) => {
-      const f = ctx.form as V;
+      const f = ctx.form as OvertimeMovementFormValues;
       if (v !== "" && v != null) {
         const n = Number(v);
         if (!(Number.isInteger(n) && n >= 0 && n <= 59)) return t("validation.minutesInvalid");
@@ -59,10 +60,23 @@ const change = computed(() => (totalOf(values) > 0 ? signedOf(values) : null));
 const resulting = computed(() => (change.value == null ? null : available.value + change.value));
 const invalidResult = computed(() => resulting.value != null && resulting.value < 0);
 
-const submit = handleSubmit((v) => {
-  store.recordMovement(kind.value, { date: v.date, minutes: signedOf(v), note: v.note.trim() });
-  toast.success(t("overtime.move.toast", { balance: fmt.duration(ledger.overtimeBalance) }));
-  emit("saved");
+const saving = ref(false);
+const submit = handleSubmit(async (v) => {
+  saving.value = true;
+  try {
+    await store.recordMovement({ kind: kind.value, date: v.date, minutes: signedOf(v), note: v.note.trim() });
+    toast.success(t("overtime.move.toast", { balance: fmt.duration(ledger.overtimeBalance) }));
+    emit("saved");
+  } catch (e) {
+    if (apiErrorCode(e) === "insufficient_balance") {
+      await ledger.load();
+      setFieldError("minutes", t(kind.value === "use" ? "overtime.move.exceeds" : "overtime.move.negative", { available: fmt.duration(available.value) }));
+    } else {
+      toast.error(t("common.error"));
+    }
+  } finally {
+    saving.value = false;
+  }
 });
 
 const tabs = [
@@ -155,7 +169,7 @@ const txType = { use: "overtime_used", adjust: "overtime_adjustment" } as const;
     </div>
 
     <div class="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row-reverse sm:justify-start">
-      <VButton type="submit" variant="primary">{{ $t("leave.form.saveTransaction") }}</VButton>
+      <VButton type="submit" variant="primary" :loading="saving">{{ $t("leave.form.saveTransaction") }}</VButton>
       <VButton @click="emit('cancel')">{{ $t("common.cancel") }}</VButton>
     </div>
   </form>

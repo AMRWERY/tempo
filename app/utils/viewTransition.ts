@@ -3,10 +3,8 @@
  * Browsers without them, and people who asked for reduced motion, just get the instant change.
  * The CSS for each `kind` lives in tailwind.css under html[data-vt="..."].
  */
-export type ViewTransitionKind = "theme" | "locale";
-
-type VT = { ready: Promise<void>; finished: Promise<void> };
-type DocWithVT = Document & { startViewTransition?: (update: () => Promise<void> | void) => VT };
+import type { ViewTransitionKind } from "#shared/types";
+import type { DocumentWithViewTransition } from "~/types/dom";
 
 // Where the last click/tap happened: the theme change grows out of that point.
 let point: { x: number; y: number } | null = null;
@@ -23,8 +21,8 @@ export const trackPointer = () => {
 };
 
 /** Run `update` (which changes the page) inside an animated transition. Resolves once the animation is done. */
-export const withViewTransition = async (update: () => Promise<void> | void, kind: ViewTransitionKind) => {
-  const doc = document as DocWithVT;
+export const withViewTransition = async (update: () => unknown, kind: ViewTransitionKind) => {
+  const doc = document as DocumentWithViewTransition;
   if (!doc.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     await update();
     return;

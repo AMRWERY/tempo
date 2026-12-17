@@ -1,16 +1,11 @@
+import type { RangeInput } from "#shared/types";
+
 /** Overtime maths. All durations are stored as integer minutes. */
 
 export const toMinutes = (hhmm: string): number => {
   const [h, m] = hhmm.split(":").map(Number);
   return (h ?? 0) * 60 + (m ?? 0);
 };
-
-export interface RangeInput {
-  start: string;
-  end: string;
-  overnight: boolean;
-  breakMin: number;
-}
 
 /** Worked minutes for a start/end range minus the break. Can be <= 0 when invalid. */
 export const rangeMinutes = ({ start, end, overnight, breakMin }: RangeInput): number => {

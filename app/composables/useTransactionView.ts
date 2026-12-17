@@ -1,4 +1,4 @@
-import type { Transaction, TransactionType } from "~/stores/ledger";
+import type { Transaction, TransactionStyle, TransactionType } from "#shared/types";
 
 /** Presentation rules for ledger rows, shared by the table, mobile cards and detail dialog. */
 export function useTransactionView() {

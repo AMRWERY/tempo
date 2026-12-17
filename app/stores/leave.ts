@@ -1,40 +1,38 @@
 import { defineStore } from "pinia";
-
-export type LeaveUnit = "days" | "hours";
-export type LeaveAction = "add" | "use" | "adjust";
-
-export type LeaveColor = "none" | "primary" | "positive" | "warning" | "danger" | "info";
-
-export interface LeaveType {
-  id: string;
-  name: string;
-  unit: LeaveUnit;
-  description: string;
-  color: LeaveColor;
-  createdAt: string;
-}
-
-export interface LeaveStats {
-  opening: number;
-  additions: number;
-  used: number; // negative or zero
-  adjustments: number;
-  available: number;
-}
+import type {
+  LeaveMovementInput,
+  LeaveStats,
+  LeaveTotal,
+  LeaveType,
+  LeaveTypeCreateInput,
+  LeaveTypeInput,
+  LeaveUnit,
+} from "#shared/types";
 
 const round = (n: number) => Math.round(n * 1000) / 1000;
 
 export const useLeaveStore = defineStore("leave", () => {
+  const fetcher = useRequestFetch();
   const ledger = useLedgerStore();
-  const types = useLocalStorage<LeaveType[]>("tempo:leave-types", [], { initOnMounted: true });
+
+  const types = ref<LeaveType[]>([]);
+  const loaded = ref(false);
   const lastChangedId = ref<string | null>(null);
 
   const key = (id: string) => `leave:${id}`;
 
+  async function load() {
+    try {
+      types.value = await fetcher<LeaveType[]>("/api/leave-types");
+    } finally {
+      loaded.value = true;
+    }
+  }
+
   /** Every figure is derived from the ledger, so each number can be explained by its transactions. */
   const statsOf = (id: string): LeaveStats => {
     const rows = ledger.transactions.filter((t) => t.balanceKey === key(id));
-    const sum = (types: string[]) => round(rows.filter((t) => types.includes(t.type)).reduce((s, t) => s + t.amount, 0));
+    const sum = (kinds: string[]) => round(rows.filter((t) => kinds.includes(t.type)).reduce((s, t) => s + t.amount, 0));
     return {
       opening: sum(["opening_balance"]),
       additions: sum(["leave_added"]),
@@ -44,7 +42,8 @@ export const useLeaveStore = defineStore("leave", () => {
     };
   };
 
-  const totals = computed(() =>
+  /** One total per unit: days and hours are never added together. */
+  const totals = computed<LeaveTotal[]>(() =>
     (["days", "hours"] as LeaveUnit[])
       .map((unit) => {
         const ofUnit = types.value.filter((x) => x.unit === unit);
@@ -58,58 +57,35 @@ export const useLeaveStore = defineStore("leave", () => {
     setTimeout(() => lastChangedId.value === id && (lastChangedId.value = null), 1800);
   };
 
-  function addType(input: { name: string; unit: LeaveUnit; opening: number; description: string; color: LeaveColor }) {
-    const type: LeaveType = {
-      id: crypto.randomUUID(),
-      name: input.name,
-      unit: input.unit,
-      description: input.description,
-      color: input.color,
-      createdAt: new Date().toISOString(),
-    };
-    types.value = [...types.value, type];
-    if (input.opening > 0) {
-      ledger.append({
-        source: "leave_balances",
-        date: todayISO(),
-        type: "opening_balance",
-        balanceKey: key(type.id),
-        amount: input.opening,
-        unit: type.unit,
-        leaveTypeId: type.id,
-        leaveTypeName: type.name,
-      });
-    }
+  const hasTransactions = (id: string) => ledger.transactions.some((t) => t.balanceKey === key(id));
+
+  async function addType(input: LeaveTypeCreateInput): Promise<LeaveType> {
+    const type = await fetcher<LeaveType>("/api/leave-types", { method: "POST", body: input });
+    await Promise.all([load(), ledger.load()]);
     flash(type.id);
     return type;
   }
 
-  const hasTransactions = (id: string) => ledger.transactions.some((t) => t.balanceKey === key(id));
-
-  /** Name, description and colour are always editable; the unit only while the ledger has no rows for this type. */
-  function updateType(id: string, patch: Partial<Pick<LeaveType, "name" | "description" | "color" | "unit">>) {
-    const { unit, ...safe } = patch;
-    types.value = types.value.map((x) =>
-      x.id === id ? { ...x, ...safe, ...(unit && !hasTransactions(id) ? { unit } : {}) } : x,
-    );
+  /** Name, description and colour are always editable; the server keeps the unit once the type has transactions. */
+  async function updateType(id: string, patch: Partial<LeaveTypeInput>) {
+    await fetcher(`/api/leave-types/${id}`, { method: "PATCH", body: patch });
+    await load();
     flash(id);
   }
 
-  /** `amount` is signed: positive adds to the balance, negative deducts. */
-  function record(type: LeaveType, kind: LeaveAction, p: { date: string; amount: number; note: string }) {
-    ledger.append({
-      source: "leave_balances",
-      date: p.date,
-      type: { add: "leave_added", use: "leave_used", adjust: "leave_adjustment" }[kind] as "leave_added",
-      balanceKey: key(type.id),
-      amount: p.amount,
-      unit: type.unit,
-      leaveTypeId: type.id,
-      leaveTypeName: type.name,
-      note: p.note || undefined,
-    });
+  async function record(type: LeaveType, input: LeaveMovementInput) {
+    await fetcher(`/api/leave-types/${type.id}/movements`, { method: "POST", body: input });
+    await ledger.load();
     flash(type.id);
   }
 
-  return { types, totals, lastChangedId, statsOf, hasTransactions, addType, updateType, record, nameOf: (tx: { leaveTypeId?: string; leaveTypeName?: string }) => types.value.find((x) => x.id === tx.leaveTypeId)?.name ?? tx.leaveTypeName };
+  const nameOf = (tx: { leaveTypeId?: string; leaveTypeName?: string }) =>
+    types.value.find((x) => x.id === tx.leaveTypeId)?.name ?? tx.leaveTypeName;
+
+  function reset() {
+    types.value = [];
+    loaded.value = false;
+  }
+
+  return { types, totals, loaded, lastChangedId, load, statsOf, hasTransactions, addType, updateType, record, nameOf, reset };
 });

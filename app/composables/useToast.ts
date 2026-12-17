@@ -1,8 +1,4 @@
-export interface Toast {
-  id: number;
-  message: string;
-  kind: "success" | "error";
-}
+import type { Toast } from "#shared/types";
 
 export function useToast() {
   const toasts = useState<Toast[]>("toasts", () => []);

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { LeaveColor, LeaveType } from "~/stores/leave";
+import type { LeaveColor, LeaveType, LeaveTypeFormValues } from "#shared/types";
 
 const props = defineProps<{ type?: LeaveType | null }>();
 const emit = defineEmits<{ saved: []; cancel: [] }>();
@@ -14,8 +14,7 @@ const editing = !!props.type;
 const unitLocked = computed(() => editing && store.hasTransactions(props.type!.id));
 const currentOpening = computed(() => (props.type ? store.statsOf(props.type.id).opening : 0));
 
-interface V { name: string; unit: "days" | "hours"; opening: number | string; description: string; color: LeaveColor }
-const { errors, defineField, handleSubmit } = useForm<V>({
+const { errors, defineField, handleSubmit, setFieldError } = useForm<LeaveTypeFormValues>({
   initialValues: {
     name: props.type?.name ?? "",
     unit: props.type?.unit ?? "days",
@@ -45,16 +44,25 @@ const [opening, openingAttrs] = defineField("opening");
 const [description] = defineField("description");
 const [color] = defineField("color");
 
-const submit = handleSubmit((v) => {
+const saving = ref(false);
+const submit = handleSubmit(async (v) => {
   const base = { name: v.name.trim(), description: v.description.trim(), color: v.color };
-  if (props.type) {
-    store.updateType(props.type.id, { ...base, unit: v.unit });
-    toast.success(t("leave.toast.typeUpdated", { name: base.name }));
-  } else {
-    store.addType({ ...base, unit: v.unit, opening: Number(v.opening) || 0 });
-    toast.success(t("leave.toast.typeAdded", { name: base.name }));
+  saving.value = true;
+  try {
+    if (props.type) {
+      await store.updateType(props.type.id, { ...base, unit: v.unit });
+      toast.success(t("leave.toast.typeUpdated", { name: base.name }));
+    } else {
+      await store.addType({ ...base, unit: v.unit, opening: Number(v.opening) || 0 });
+      toast.success(t("leave.toast.typeAdded", { name: base.name }));
+    }
+    emit("saved");
+  } catch (e) {
+    if (apiErrorCode(e) === "duplicate") setFieldError("name", t("leave.validation.nameTaken"));
+    else toast.error(t("common.error"));
+  } finally {
+    saving.value = false;
   }
-  emit("saved");
 });
 
 const units = [
@@ -124,7 +132,7 @@ const colors: LeaveColor[] = ["primary", "positive", "warning", "danger", "info"
     </fieldset>
 
     <div class="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row-reverse sm:justify-start">
-      <VButton type="submit" variant="primary">{{ $t("leave.form.saveType") }}</VButton>
+      <VButton type="submit" variant="primary" :loading="saving">{{ $t("leave.form.saveType") }}</VButton>
       <VButton @click="emit('cancel')">{{ $t("common.cancel") }}</VButton>
     </div>
   </form>

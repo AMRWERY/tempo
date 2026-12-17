@@ -45,8 +45,15 @@ const user = useSupabaseUser();
 const client = useSupabaseClient();
 const localePath = useLocalePath();
 
+const { ensure, reset } = useBootstrap();
+
+// Load the signed-in user's data once (during SSR when possible); screens show skeletons until it is there.
+if (import.meta.server) await ensure();
+else void ensure();
+
 async function logout() {
   await client.auth.signOut();
+  reset(); // never leave one user's data in memory for the next sign-in
   await navigateTo(localePath("login"));
 }
 </script>
