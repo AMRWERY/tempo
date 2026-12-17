@@ -1,24 +1,8 @@
-<script lang="ts" setup>
-withDefaults(defineProps<{ variant?: "side" | "bottom" }>(), { variant: "side" });
-
-const localePath = useLocalePath();
-const route = useRoute();
-const baseName = useRouteBaseName();
-
-const items = [
-  { name: "overtime", icon: "lucide:clock", label: "nav.overtime" },
-  { name: "transactions", icon: "lucide:arrow-left-right", label: "nav.transactions" },
-  { name: "leave-balances", icon: "lucide:calendar-check", label: "nav.leaveBalances" },
-] as const;
-
-const isActive = (name: string) => String(baseName(route) ?? '').split('-')[0] === name;
-</script>
-
 <template>
   <nav :aria-label="$t('nav.label')">
     <ul :class="variant === 'side' ? 'flex flex-col gap-1' : 'grid grid-cols-3'">
       <li v-for="i in items" :key="i.name">
-        <NuxtLink
+        <nuxt-link-locale
           :to="localePath(i.name)"
           :aria-current="isActive(i.name) ? 'page' : undefined"
           :title="$t(i.label)"
@@ -34,8 +18,24 @@ const isActive = (name: string) => String(baseName(route) ?? '').split('-')[0] =
         >
           <Icon :name="i.icon" class="size-[18px] shrink-0" aria-hidden="true" />
           <span :class="variant === 'side' ? 'md:sr-only lg:not-sr-only' : ''">{{ $t(i.label) }}</span>
-        </NuxtLink>
+        </nuxt-link-locale>
       </li>
     </ul>
   </nav>
 </template>
+
+<script lang="ts" setup>
+withDefaults(defineProps<{ variant?: "side" | "bottom" }>(), { variant: "side" });
+
+const localePath = useLocalePath();
+const route = useRoute();
+const baseName = useRouteBaseName();
+
+const items = [
+  { name: "overtime", icon: "lucide:clock", label: "nav.overtime" },
+  { name: "transactions", icon: "lucide:arrow-left-right", label: "nav.transactions" },
+  { name: "leave-balances", icon: "lucide:calendar-check", label: "nav.leaveBalances" },
+] as const;
+
+const isActive = (name: string) => String(baseName(route) ?? '').split('-')[0] === name;
+</script>

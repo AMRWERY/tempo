@@ -4,7 +4,7 @@
       class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between"
     >
       <div>
-        <NuxtLink
+        <nuxt-link-locale
           :to="localePath('overtime')"
           class="inline-flex items-center gap-1.5 text-xs text-info hover:underline"
         >
@@ -14,7 +14,7 @@
             aria-hidden="true"
           />
           {{ $t("overtime.form.backTo") }}
-        </NuxtLink>
+        </nuxt-link-locale>
         <h1 class="mt-2 text-[28px] font-bold leading-tight">{{ title }}</h1>
         <p class="mt-1 text-sm text-text-muted">{{ subtitle }}</p>
       </div>

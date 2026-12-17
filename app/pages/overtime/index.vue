@@ -50,6 +50,10 @@ const balanceShown = useAnimatedNumber(() => ledger.overtimeBalance);
 const monthShown = useAnimatedNumber(monthTotal);
 const countShown = useAnimatedNumber(() => store.entries.length);
 
+const PER_PAGE = 10;
+const page = ref(1);
+const pagedEntries = computed(() => store.entries.slice((page.value - 1) * PER_PAGE, page.value * PER_PAGE));
+
 const timeRange = (e: (typeof store.entries)[number]) => {
   if (e.method === "manual") return t("overtime.list.manual");
   const base = `${e.start} – ${e.end}`;
@@ -107,7 +111,7 @@ const timeRange = (e: (typeof store.entries)[number]) => {
     <section aria-labelledby="entries-heading" class="flex flex-col gap-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 id="entries-heading" class="text-base font-semibold">{{ $t("overtime.entries") }}</h2>
-        <NuxtLink :to="localePath('transactions')" class="text-xs text-info hover:underline">{{ $t("overtime.reversalNote") }}</NuxtLink>
+        <nuxt-link-locale :to="localePath('transactions')" class="text-xs text-info hover:underline">{{ $t("overtime.reversalNote") }}</nuxt-link-locale>
       </div>
 
       <!-- loading skeleton (matches final shape) -->
@@ -137,7 +141,7 @@ const timeRange = (e: (typeof store.entries)[number]) => {
             </thead>
             <tbody class="divide-y divide-border">
               <tr
-                v-for="e in store.entries"
+                v-for="e in pagedEntries"
                 :key="e.id"
                 class="transition-colors duration-(--motion-fast) hover:bg-surface-muted/50"
                 :class="{ 'row-flash': store.lastChangedId === e.id }"
@@ -161,7 +165,7 @@ const timeRange = (e: (typeof store.entries)[number]) => {
         <!-- mobile cards -->
         <ul class="flex flex-col gap-3 md:hidden">
           <li
-            v-for="e in store.entries"
+            v-for="e in pagedEntries"
             :key="e.id"
             class="card-hover rounded-card border border-border bg-surface p-4"
             :class="{ 'row-flash': store.lastChangedId === e.id }"
@@ -181,6 +185,8 @@ const timeRange = (e: (typeof store.entries)[number]) => {
             </div>
           </li>
         </ul>
+
+        <VPagination v-model="page" :total="store.entries.length" :per-page="PER_PAGE" />
       </template>
     </section>
 

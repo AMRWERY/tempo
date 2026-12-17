@@ -4,7 +4,7 @@
       <div class="flex h-9 items-center md:justify-center lg:justify-start"><brand-mark /></div>
       <navbar />
       <div class="mt-auto flex flex-col gap-1 border-t border-border pt-4">
-        <NuxtLink
+        <nuxt-link-locale
           :to="localePath('settings')"
           :aria-current="onSettings ? 'page' : undefined"
           :title="$t('nav.settings')"
@@ -19,7 +19,7 @@
               <template v-else>&nbsp;</template>
             </span>
           </span>
-        </NuxtLink>
+        </nuxt-link-locale>
         <button
           type="button"
           :title="$t('nav.logout')"
@@ -36,9 +36,9 @@
       <header class="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border bg-bg/60 px-4 backdrop-blur-xl md:hidden">
         <brand-mark />
         <div class="flex items-center gap-1">
-          <NuxtLink :to="localePath('settings')" :aria-label="$t('nav.settings')" :aria-current="onSettings ? 'page' : undefined" class="grid size-11 place-items-center rounded-lg" :class="onSettings ? 'text-primary' : 'text-text-muted'">
+          <nuxt-link-locale :to="localePath('settings')" :aria-label="$t('nav.settings')" :aria-current="onSettings ? 'page' : undefined" class="grid size-11 place-items-center rounded-lg" :class="onSettings ? 'text-primary' : 'text-text-muted'">
             <user-avatar :src="profile.profile.avatarUrl" :name="profile.displayName" size="size-8 text-xs" />
-          </NuxtLink>
+          </nuxt-link-locale>
           <VIconButton icon="lucide:log-out" :label="$t('nav.logout')" class="rtl:[&_svg]:rotate-180" @click="logout" />
         </div>
       </header>

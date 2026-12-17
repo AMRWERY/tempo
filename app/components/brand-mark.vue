@@ -1,5 +1,5 @@
 <template>
-  <NuxtLink
+  <nuxt-link-locale
     :to="useLocalePath()('overtime')"
     class="flex items-center gap-3 rounded-control"
   >
@@ -7,7 +7,7 @@
     <span class="text-base font-bold tracking-tight max-[360px]:sr-only md:sr-only lg:not-sr-only"
       >Tempo</span
     >
-  </NuxtLink>
+  </nuxt-link-locale>
 </template>
 
 <script lang="ts" setup>
