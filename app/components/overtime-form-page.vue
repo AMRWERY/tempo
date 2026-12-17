@@ -24,7 +24,7 @@
         <p class="text-xs text-text-muted">{{ $t("overtime.available") }}</p>
         <div class="mt-1 flex items-center justify-between gap-4">
           <p class="numeric text-2xl font-bold text-positive">
-            {{ fmt.duration(ledger.overtimeBalance) }}
+            {{ fmt.duration(Math.round(balanceShown)) }}
           </p>
           <span
             class="inline-flex items-center gap-1 rounded-full bg-positive-soft px-2.5 py-1 text-xs font-semibold text-positive"
@@ -50,4 +50,5 @@ const localePath = useLocalePath();
 const ledger = useLedgerStore();
 
 const fmt = useFormat();
+const balanceShown = useAnimatedNumber(() => ledger.overtimeBalance);
 </script>

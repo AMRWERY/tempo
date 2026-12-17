@@ -45,12 +45,10 @@ const monthTotal = computed(() =>
   store.entries.filter((e) => e.date.startsWith(monthPrefix)).reduce((s, e) => s + e.duration, 0),
 );
 
-// Brief count-up when balances change; skipped for reduced-motion users.
-const reduced = usePreferredReducedMotion();
-const animated = (source: Ref<number>) =>
-  useTransition(source, { duration: 450, disabled: computed(() => reduced.value === "reduce") });
-const balanceShown = animated(computed(() => ledger.overtimeBalance));
-const monthShown = animated(monthTotal);
+// Brief count-up when balances or counts change.
+const balanceShown = useAnimatedNumber(() => ledger.overtimeBalance);
+const monthShown = useAnimatedNumber(monthTotal);
+const countShown = useAnimatedNumber(() => store.entries.length);
 
 const timeRange = (e: (typeof store.entries)[number]) => {
   if (e.method === "manual") return t("overtime.list.manual");
@@ -95,11 +93,11 @@ const timeRange = (e: (typeof store.entries)[number]) => {
       <div class="enter-up rounded-card border border-border bg-surface p-5" style="animation-delay: 40ms">
         <div class="flex items-center justify-between gap-3">
           <h2 class="text-[13px] font-medium text-text-muted">{{ $t("overtime.recordedIn", { month: fmt.month(today) }) }}</h2>
-          <span class="numeric grid size-6 place-items-center rounded-full bg-surface-muted text-xs font-semibold">{{ fmt.number(store.entries.length) }}</span>
+          <span class="numeric grid size-6 place-items-center rounded-full bg-surface-muted text-xs font-semibold">{{ fmt.number(Math.round(countShown)) }}</span>
         </div>
         <div class="mt-3 flex items-end justify-between gap-3">
           <p class="numeric text-3xl font-bold">{{ fmt.duration(Math.round(monthShown)) }}</p>
-          <p class="pb-1 text-xs text-text-subtle">{{ $t("overtime.savedEntries", store.entries.length, { named: { n: fmt.number(store.entries.length) } }) }}</p>
+          <p class="pb-1 text-xs text-text-subtle">{{ $t("overtime.savedEntries", store.entries.length, { named: { n: fmt.number(Math.round(countShown)) } }) }}</p>
         </div>
       </div>
     </section>

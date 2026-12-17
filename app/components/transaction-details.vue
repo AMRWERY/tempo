@@ -69,7 +69,7 @@ async function confirm() {
     <dl class="grid grid-cols-3 gap-2 rounded-card border border-border bg-surface-muted p-4">
       <div><dt class="text-xs text-text-muted">{{ $t("leave.form.before") }}</dt><dd class="numeric mt-1 font-bold">{{ view.balance(current, tx) }}</dd></div>
       <div class="text-center"><dt class="text-xs text-text-muted">{{ $t("leave.form.change") }}</dt><dd class="numeric mt-1 font-bold" :class="tx.amount > 0 ? 'text-danger' : 'text-positive'">{{ view.amount({ ...tx, amount: -tx.amount }) }}</dd></div>
-      <div class="text-end"><dt class="text-xs text-text-muted">{{ $t("leave.form.after") }}</dt><dd class="numeric mt-1 text-lg font-bold" :class="{ 'text-danger': wouldGoNegative }">{{ view.balance(afterCorrection, tx) }}</dd></div>
+      <div class="text-end"><dt class="text-xs text-text-muted">{{ $t("leave.form.after") }}</dt><dd class="numeric mt-1 text-lg font-bold" :class="{ 'text-danger': wouldGoNegative }"><animated-value :value="afterCorrection" :format="(n: number) => view.balance(n, tx)" /></dd></div>
     </dl>
     <p v-if="wouldGoNegative" role="alert" class="flex items-start gap-2 text-xs text-danger">
       <Icon name="lucide:circle-alert" class="mt-px size-3.5 shrink-0" aria-hidden="true" />{{ $t("transactions.correct.negative") }}

@@ -51,7 +51,7 @@
     <div class="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface px-2 backdrop-blur-xl pb-[env(safe-area-inset-bottom)] md:hidden">
       <navbar variant="bottom" />
     </div>
-    <toast-host />
+    <VToast />
   </div>
 </template>
 

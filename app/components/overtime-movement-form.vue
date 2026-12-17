@@ -58,6 +58,9 @@ watch([kind, direction], () => {
 
 const change = computed(() => (totalOf(values) > 0 ? signedOf(values) : null));
 const resulting = computed(() => (change.value == null ? null : available.value + change.value));
+const availableShown = useAnimatedNumber(available);
+const changeShown = useAnimatedNumber(() => change.value ?? 0);
+const resultingShown = useAnimatedNumber(() => resulting.value ?? 0);
 const invalidResult = computed(() => resulting.value != null && resulting.value < 0);
 
 const saving = ref(false);
@@ -90,7 +93,7 @@ const txType = { use: "overtime_used", adjust: "overtime_adjustment" } as const;
   <form class="flex flex-col gap-5" novalidate @submit.prevent="submit">
     <div class="flex items-center justify-between gap-3 rounded-control border border-border bg-surface-muted px-3.5 py-2.5 text-sm">
       <span class="text-text-muted">{{ $t("overtime.move.available") }}</span>
-      <span class="numeric font-bold text-positive">{{ fmt.duration(available) }}</span>
+      <span class="numeric font-bold text-positive">{{ fmt.duration(Math.round(availableShown)) }}</span>
     </div>
 
     <fieldset>
@@ -151,18 +154,18 @@ const txType = { use: "overtime_used", adjust: "overtime_adjustment" } as const;
       <dl class="mt-3 grid grid-cols-3 items-end gap-2">
         <div>
           <dt class="text-xs text-text-muted">{{ $t("leave.form.before") }}</dt>
-          <dd class="numeric mt-1 font-bold">{{ fmt.duration(available) }}</dd>
+          <dd class="numeric mt-1 font-bold">{{ fmt.duration(Math.round(availableShown)) }}</dd>
         </div>
         <div class="text-center">
           <dt class="text-xs text-text-muted">{{ $t("leave.form.change") }}</dt>
           <dd class="numeric mt-1 font-bold" :class="change == null ? 'text-text-subtle' : change < 0 ? 'text-danger' : 'text-positive'">
-            {{ change == null ? "—" : fmt.signedDuration(change) }}
+            {{ change == null ? "—" : fmt.signedDuration(Math.round(changeShown)) }}
           </dd>
         </div>
         <div class="text-end">
           <dt class="text-xs text-text-muted">{{ $t("leave.form.after") }}</dt>
           <dd class="numeric mt-1 text-lg font-bold" :class="invalidResult ? 'text-danger' : resulting == null ? 'text-text-subtle' : ''">
-            {{ resulting == null ? "—" : fmt.duration(resulting) }}
+            {{ resulting == null ? "—" : fmt.duration(Math.round(resultingShown)) }}
           </dd>
         </div>
       </dl>

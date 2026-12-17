@@ -16,6 +16,8 @@ const all = computed(() =>
   [...ledger.transactions].sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt)),
 );
 
+const countShown = useAnimatedNumber(() => all.value.length);
+
 const leaveTypes = computed(() => [...new Set(all.value.map((x) => view.leaveName(x)).filter(Boolean))] as string[]);
 
 const cutoff = (range: string) => {
@@ -65,7 +67,7 @@ const openDetails = (tx: Transaction) => {
         <p class="mt-1 text-sm text-text-muted">{{ $t("transactions.subtitle") }}</p>
       </div>
       <p v-if="ledger.loaded" class="numeric shrink-0 pt-2 text-xs font-medium text-info">
-        {{ $t("transactions.movements", all.length, { named: { n: fmt.number(all.length) } }) }}
+        {{ $t("transactions.movements", all.length, { named: { n: fmt.number(Math.round(countShown)) } }) }}
       </p>
     </div>
 
