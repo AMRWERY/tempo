@@ -24,7 +24,7 @@ const cutoff = (range: string) => {
   const d = new Date();
   if (range === "days7") d.setDate(d.getDate() - 7);
   else if (range === "days30") d.setDate(d.getDate() - 30);
-  else if (range === "month") d.setDate(1);
+  else if (range === "month") return workPeriod(todayISO()).start;
   else if (range === "year") d.setMonth(0, 1);
   else return "";
   const p = (n: number) => String(n).padStart(2, "0");

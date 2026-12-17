@@ -40,9 +40,8 @@ const editPath = (id: string) => localePath({ name: 'overtime-id', params: { id 
 
 
 const today = todayISO();
-const monthPrefix = today.slice(0, 7);
 const monthTotal = computed(() =>
-  store.entries.filter((e) => e.date.startsWith(monthPrefix)).reduce((s, e) => s + e.duration, 0),
+  store.entries.filter((e) => inWorkPeriod(e.date, today)).reduce((s, e) => s + e.duration, 0),
 );
 
 // Brief count-up when balances or counts change.
@@ -98,7 +97,7 @@ const timeRange = (e: (typeof store.entries)[number]) => {
       </div>
       <div class="enter-up rounded-card border border-border bg-surface p-5" style="animation-delay: 40ms">
         <div class="flex items-center justify-between gap-3">
-          <h2 class="text-[13px] font-medium text-text-muted">{{ $t("overtime.recordedIn", { month: fmt.month(today) }) }}</h2>
+          <h2 class="text-[13px] font-medium text-text-muted">{{ $t("overtime.recordedIn", { month: fmt.period(today) }) }}</h2>
           <span class="numeric grid size-6 place-items-center rounded-full bg-surface-muted text-xs font-semibold">{{ fmt.number(Math.round(countShown)) }}</span>
         </div>
         <div class="mt-3 flex items-end justify-between gap-3">

@@ -6,7 +6,7 @@
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
         <h2 class="text-[13px] font-medium text-text-muted">
-          {{ $t("work.title", { month: fmt.month(todayISO()) }) }}
+          {{ $t("work.title", { month: fmt.period(todayISO()) }) }}
         </h2>
         <p class="mt-1 text-xs text-text-subtle">
           {{
@@ -116,8 +116,10 @@ const fmt = useFormat();
 const localePath = useLocalePath();
 const id = useId();
 
-const month = todayISO().slice(0, 7);
-// kept per month on this device; the ledger itself only ever receives registered overtime
+const today = todayISO();
+// the work month starts on the 22nd, so key the saved hours by its start date
+const month = workPeriod(today).start;
+// kept per work month on this device; the ledger itself only ever receives registered overtime
 const workedMin = useLocalStorage<number>(`tempo-worked-${month}`, 0);
 const hours = computed({
   get: () =>
@@ -132,7 +134,7 @@ const hours = computed({
 });
 
 const inMonth = computed(() =>
-  store.entries.filter((e) => e.date.startsWith(month)),
+  store.entries.filter((e) => inWorkPeriod(e.date, today)),
 );
 const dayOffMin = computed(() =>
   inMonth.value

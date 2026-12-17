@@ -127,11 +127,7 @@
     </p>
 
     <VField
-      :label="
-        $t(
-          kind === 'adjust' ? 'leave.form.reason' : 'leave.form.reasonOptional',
-        )
-      "
+      :label="$t('leave.form.reason')"
       :for="`${id}-note`"
       :error="errors.note"
       :optional="kind !== 'adjust'"

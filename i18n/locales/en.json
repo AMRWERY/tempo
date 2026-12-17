@@ -41,7 +41,7 @@
     "available": "Available overtime",
     "earned": "Earned",
     "currentBalance": "Current balance",
-    "recordedIn": "Recorded in {month}",
+    "recordedIn": "Recorded {month}",
     "savedEntries": "{n} saved entries | {n} saved entry | {n} saved entries",
     "entries": "Saved entries",
     "reversalNote": "Edits & removals log a reversal in Transactions",
@@ -126,7 +126,7 @@
       "all": "All dates",
       "days7": "Last 7 days",
       "days30": "Last 30 days",
-      "month": "This month",
+      "month": "This work month",
       "year": "This year"
     },
     "category": "Category",

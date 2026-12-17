@@ -6,6 +6,8 @@ export const WORK = {
   monthlyMinutes: 154 * 60,
   /** JS weekdays that are days off (5 = Friday, 6 = Saturday): all work on them is overtime */
   daysOff: [5, 6],
+  /** a work "month" runs from the 22nd to the 21st of the next month (e.g. 22 Nov – 21 Dec) */
+  periodStartDay: 22,
   /** vacation entitlement per year, in days */
   annualLeaveDays: 21,
 } as const;
@@ -20,3 +22,23 @@ export const isDayOff = (iso: string): boolean => !!iso && (WORK.daysOff as read
 
 /** Overtime for a month: every minute worked above the target. Days off are added separately. */
 export const overtimeAboveTarget = (workedMinutes: number): number => Math.max(0, Math.round(workedMinutes) - WORK.monthlyMinutes);
+
+const toISO = (d: Date) => {
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+};
+
+/** The work month that contains `iso`: from the 22nd to the 21st of the next month (inclusive, YYYY-MM-DD). */
+export const workPeriod = (iso: string): { start: string; end: string } => {
+  const d = parseISO(iso);
+  const startMonth = d.getDate() >= WORK.periodStartDay ? d.getMonth() : d.getMonth() - 1;
+  const start = new Date(d.getFullYear(), startMonth, WORK.periodStartDay);
+  const end = new Date(d.getFullYear(), startMonth + 1, WORK.periodStartDay - 1);
+  return { start: toISO(start), end: toISO(end) };
+};
+
+/** True when `iso` falls inside the work month that contains `reference`. */
+export const inWorkPeriod = (iso: string, reference: string): boolean => {
+  const { start, end } = workPeriod(reference);
+  return iso >= start && iso <= end;
+};

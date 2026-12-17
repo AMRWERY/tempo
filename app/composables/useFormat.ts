@@ -34,10 +34,16 @@ export function useFormat() {
       month: "long",
       year: "numeric",
     }).format(parse(iso));
+  /** "22 Nov – 21 Dec" for the work month containing `iso` */
+  const period = (iso: string) => {
+    const { start, end } = workPeriod(iso);
+    const f = new Intl.DateTimeFormat(tag.value, { day: "numeric", month: "short" });
+    return `${f.format(parse(start))} – ${f.format(parse(end))}`;
+  };
   const time = (d: Date) => new Intl.DateTimeFormat(tag.value, { hour: "numeric", minute: "2-digit" }).format(d);
   const dayShort = (d: Date) =>
     new Intl.DateTimeFormat(tag.value, { weekday: "short", month: "short", day: "numeric" }).format(d);
   const number = (n: number) => new Intl.NumberFormat(tag.value).format(n);
 
-  return { tag, time, dayShort, dateLong, duration, signedDuration, date, month, number };
+  return { tag, time, dayShort, dateLong, duration, signedDuration, date, month, period, number };
 }
