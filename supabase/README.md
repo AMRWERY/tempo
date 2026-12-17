@@ -5,4 +5,4 @@
 3. Create your user under Authentication → Users.
 
 Row Level Security makes every table private to its owner. The ledger (`transactions`) is append-only: it has no
-update or delete policy, balances and references are assigned by a trigger, and a balance can never go below zero.
+update or delete policy, balances and references are assigned by a trigger, and a balance can never go below zero (the one exception is `leave_taken_create`, which records a vacation you already took as a single "leave used" row).

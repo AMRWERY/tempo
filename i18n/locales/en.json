@@ -129,12 +129,6 @@
       "month": "This work month",
       "year": "This work year"
     },
-    "category": "Category",
-    "categories": {
-      "all": "All categories",
-      "overtime": "Overtime",
-      "leave": "Leave"
-    },
     "reset": "Reset",
     "cols": {
       "date": "Date",
@@ -209,6 +203,19 @@
       "title": "Couldn’t load transactions",
       "body": "Your saved history couldn’t be read. Try again; if it keeps failing, check that your browser allows site storage.",
       "retry": "Retry"
+    },
+    "tabs": {
+      "overtime": "Overtime",
+      "leave": "Vacations"
+    },
+    "tabsLabel": "Transaction type",
+    "ended": {
+      "title": "Ended work months",
+      "count": "{n} transactions | {n} transaction | {n} transactions"
+    },
+    "categories": {
+      "overtime": "Overtime",
+      "leave": "Leave"
     }
   },
   "leave": {

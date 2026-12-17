@@ -1,5 +1,6 @@
 import type {
   LeaveMovementInput,
+  LeaveTakenInput,
   LeaveStats,
   LeaveType,
   LeaveTypeCreateInput,
@@ -53,6 +54,14 @@ export const useLeaveStore = defineStore("leave", () => {
     return type;
   }
 
+  /** A vacation you took: one leave type plus one "leave used" row, created together on the server. */
+  async function addTaken(input: LeaveTakenInput): Promise<LeaveType> {
+    const type = await fetcher<LeaveType>("/api/leave-types/taken", { method: "POST", body: input });
+    await Promise.all([load(), ledger.load()]);
+    flash(type.id);
+    return type;
+  }
+
   /** Name, description and colour are always editable; the server keeps the unit once the type has transactions. */
   async function updateType(id: string, patch: Partial<LeaveTypeInput>) {
     await fetcher(`/api/leave-types/${id}`, { method: "PATCH", body: patch });
@@ -74,5 +83,5 @@ export const useLeaveStore = defineStore("leave", () => {
     loaded.value = false;
   }
 
-  return { types, loaded, lastChangedId, load, statsOf, hasTransactions, addType, updateType, record, nameOf, reset };
+  return { types, loaded, lastChangedId, load, statsOf, hasTransactions, addType, addTaken, updateType, record, nameOf, reset };
 });

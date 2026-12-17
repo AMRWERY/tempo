@@ -22,6 +22,18 @@ export interface LeaveTypeCreateInput extends LeaveTypeInput {
   opening: number;
 }
 
+/** A vacation you took: creates a leave type and records its working days as used. */
+export interface LeaveTakenInput {
+  name: string;
+  description: string;
+  color: LeaveColor;
+  /** YYYY-MM-DD */
+  start: string;
+  end: string;
+  /** working days between start and end */
+  days: number;
+}
+
 export interface LeaveMovementInput {
   kind: LeaveAction;
   date: string;

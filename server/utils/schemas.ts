@@ -32,6 +32,19 @@ export const leaveTypeCreateSchema = z.object({
   opening: amount2dp.refine((n) => n >= 0, "non-negative"),
 });
 
+/** A vacation you took: the days are counted by the app (working days) and checked against the date span here. */
+export const leaveTakenSchema = z
+  .object({
+    name: z.string().trim().min(1).max(40),
+    description: z.string().trim().max(80),
+    color: z.enum(["none", "primary", "positive", "warning", "danger", "info"]),
+    start: isoDate,
+    end: isoDate,
+    days: amount2dp.refine((n) => n > 0, "positive"),
+  })
+  .refine((v) => v.end >= v.start, "end before start")
+  .refine((v) => v.days <= (Date.parse(v.end) - Date.parse(v.start)) / 86_400_000 + 1, "days exceed the period");
+
 export const leaveTypePatchSchema = leaveTypeCreateSchema.omit({ opening: true }).partial();
 
 export const leaveMovementSchema = z.object({

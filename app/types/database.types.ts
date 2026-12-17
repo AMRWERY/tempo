@@ -80,6 +80,10 @@ export type Database = {
         Args: { p_name: string; p_unit: string; p_description: string; p_color: string; p_opening: number };
         Returns: LeaveTypeRow;
       };
+      leave_taken_create: {
+        Args: { p_name: string; p_description: string; p_color: string; p_start: string; p_end: string; p_days: number };
+        Returns: LeaveTypeRow;
+      };
       correct_transaction: { Args: { p_id: string }; Returns: TransactionRow };
     };
     Enums: Record<string, never>;

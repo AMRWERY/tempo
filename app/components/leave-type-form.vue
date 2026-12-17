@@ -237,20 +237,9 @@ const submit = handleSubmit(async (v) => {
       await store.updateType(props.type.id, { ...base, unit: v.unit });
       toast.success(t("leave.toast.typeUpdated", { name: base.name }));
     } else {
-      // The days are funded by the opening balance, then recorded as used: this type ends at 0
-      // and the annual (21-day) figure drops by the working days of the period.
+      // One server call: creates the leave type and records its working days as used (the annual figure drops by them).
       const n = workingDays(v.start, v.end);
-      const created = await store.addType({
-        ...base,
-        unit: "days",
-        opening: n,
-      });
-      await store.record(created, {
-        kind: "use",
-        date: v.start,
-        amount: n,
-        note: `${v.start} → ${v.end}`,
-      });
+      await store.addTaken({ ...base, start: v.start, end: v.end, days: n });
       toast.success(t("leave.toast.typeAddedDeducted", { name: base.name, n: fmt.number(n) }));
     }
     emit("saved");

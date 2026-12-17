@@ -40,7 +40,6 @@ export interface LoginFormValues {
 export interface TransactionFilters {
   search: string;
   range: string;
-  category: string;
 }
 
 export interface ProfileFormValues {
