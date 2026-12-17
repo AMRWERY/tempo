@@ -62,3 +62,12 @@ export const workYear = (iso: string): { start: string; end: string } => {
     end: toISO(new Date(startYear + 1, month - 1, day - 1)),
   };
 };
+
+/** Days off (Fri/Sat) from `start` to `end`, both included. */
+export const daysOffBetween = (start: string, end: string): number => {
+  let n = 0;
+  for (let d = parseISO(start); toISO(d) <= end; d.setDate(d.getDate() + 1)) {
+    if ((WORK.daysOff as readonly number[]).includes(d.getDay())) n++;
+  }
+  return n;
+};

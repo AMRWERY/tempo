@@ -378,7 +378,7 @@
     "title": "Work hours · {month}",
     "rule": "{daily} a day, Sun–Thu. Every overtime entry counts above the target.",
     "above": "Above target",
-    "dayOff": "Registered on days off",
+    "dayOff": "Total days off this month",
     "dayOffHint": "This is a day off (Fri/Sat): every hour counts as overtime.",
     "annualFill": "Annual entitlement · {n} days",
     "annualTitle": "Annual vacation · {year}",

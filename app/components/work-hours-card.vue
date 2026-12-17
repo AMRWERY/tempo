@@ -37,7 +37,7 @@
       <div class="rounded-control border border-border bg-surface-muted/60 px-3 py-2.5">
         <dt class="text-[11px] text-text-muted">{{ $t("work.dayOff") }}</dt>
         <dd class="numeric mt-1 text-lg font-bold">
-          {{ fmt.duration(dayOffMin) }}
+          {{ $t("units.days", daysOff, { named: { n: fmt.number(daysOff) } }) }}
         </dd>
       </div>
     </dl>
@@ -56,9 +56,11 @@ const today = todayISO();
 
 const inPeriod = computed(() => store.entries.filter((e) => inWorkPeriod(e.date, today)));
 const above = computed(() => inPeriod.value.reduce((s, e) => s + e.duration, 0));
-const dayOffMin = computed(() =>
-  inPeriod.value.filter((e) => isDayOff(e.date)).reduce((s, e) => s + e.duration, 0),
-);
+/** Fridays and Saturdays in the current work month. */
+const daysOff = computed(() => {
+  const { start, end } = workPeriod(today);
+  return daysOffBetween(start, end);
+});
 const shownAbove = useAnimatedNumber(above);
 const shownCount = useAnimatedNumber(() => inPeriod.value.length);
 </script>
