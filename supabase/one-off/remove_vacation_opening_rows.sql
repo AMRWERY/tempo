@@ -5,6 +5,9 @@
 -- "used -N" row that leave_taken_create() writes today. Types with any other row (added balance,
 -- adjustments, reversals) are left alone.
 --
+-- NOTE: deleting ledger rows made the old reference counter reuse existing references (edits failed with
+-- "duplicate"). Apply migrations/20260104000000_ledger_ref_from_max.sql first or afterwards: it fixes that.
+--
 -- Run it in the Supabase SQL editor (it bypasses RLS, so it sees every user's rows; add
 -- "and user_id = '<your user id>'" to both statements if more than one person uses this project).
 -- Step 1 is a preview. Run it first, check the rows, then run step 2.
