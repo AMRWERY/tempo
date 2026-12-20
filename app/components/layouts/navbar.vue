@@ -1,6 +1,6 @@
 <template>
   <nav :aria-label="t('nav.label')">
-    <ul :class="variant === 'side' ? 'flex flex-col gap-1' : 'grid grid-cols-3'">
+    <ul :class="variant === 'side' ? 'flex flex-col gap-1' : 'grid grid-cols-4'">
       <li v-for="i in items" :key="i.name">
         <nuxt-link-locale
           :to="localePath(i.name)"
@@ -37,6 +37,7 @@ const items = [
   { name: "overtime", icon: "lucide:clock", label: "nav.overtime" },
   { name: "leave-balances", icon: "lucide:calendar-check", label: "nav.leaveBalances" },
   { name: "transactions", icon: "lucide:arrow-left-right", label: "nav.transactions" },
+  { name: "statistics", icon: "lucide:chart-column", label: "nav.statistics" },
 ] as const;
 
 // the page itself, or one of its sub-pages (e.g. "overtime" is active on "overtime-new" and "overtime-id")

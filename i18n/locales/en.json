@@ -20,7 +20,8 @@
     "transactions": "Transactions",
     "leaveBalances": "Leave Balances",
     "logout": "Log out",
-    "settings": "Settings"
+    "settings": "Settings",
+    "statistics": "Statistics"
   },
   "header": {
     "language": "Language",
@@ -333,5 +334,29 @@
     "annualLeft": "{n} days left",
     "annualUsed": "{used} used of {total} days",
     "target": "Monthly target (minimum)"
+  },
+  "statistics": {
+    "title": "Statistics",
+    "subtitle": "Compare your work months (22nd to 21st): overtime and vacation days.",
+    "range": "Months to compare",
+    "months": "{n} months",
+    "thisMonth": "This work month",
+    "vsPrevious": "vs previous month",
+    "overtime": "Overtime",
+    "vacation": "Vacation days",
+    "entries": "Entries",
+    "average": "Average per entry",
+    "chartTitle": "Overtime per work month",
+    "chartLabel": "Overtime per month bar chart",
+    "tableTitle": "Month by month",
+    "month": "Work month",
+    "noPrevious": "No previous month to compare",
+    "same": "No change",
+    "up": "{p}% more than last month",
+    "down": "{p}% less than last month",
+    "newData": "First recorded",
+    "empty": "Nothing to compare yet",
+    "emptyBody": "Add overtime entries or take a vacation and your months will show up here.",
+    "days": "{n} days | {n} day | {n} days"
   }
 }

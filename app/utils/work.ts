@@ -71,3 +71,10 @@ export const daysOffBetween = (start: string, end: string): number => {
   }
   return n;
 };
+
+/** The work month right before the one that starts on `start`. */
+export const previousWorkPeriod = (start: string): { start: string; end: string } => {
+  const d = parseISO(start);
+  d.setDate(d.getDate() - 1);
+  return workPeriod(toISO(d));
+};

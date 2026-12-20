@@ -45,10 +45,13 @@ export function useFormat() {
     const { start, end } = workYear(iso);
     return `${date(start)} – ${date(end)}`;
   };
+  /** "Dec 26": the month a work month ends in, for compact chart labels */
+  const monthShort = (iso: string) =>
+    new Intl.DateTimeFormat(tag.value, { month: "short", year: "2-digit" }).format(parse(iso));
   const time = (d: Date) => new Intl.DateTimeFormat(tag.value, { hour: "numeric", minute: "2-digit" }).format(d);
   const dayShort = (d: Date) =>
     new Intl.DateTimeFormat(tag.value, { weekday: "short", month: "short", day: "numeric" }).format(d);
   const number = (n: number) => new Intl.NumberFormat(tag.value).format(n);
 
-  return { tag, time, dayShort, dateLong, duration, signedDuration, date, month, period, yearRange, number };
+  return { tag, time, dayShort, dateLong, duration, signedDuration, date, month, monthShort, period, yearRange, number };
 }
