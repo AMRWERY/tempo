@@ -2,6 +2,7 @@ import type { LeaveColor, LeaveUnit } from "./leave";
 
 export interface OvertimeFormValues {
   date: string;
+  /** time worked that day; only the part above the regular day is recorded as overtime */
   hours: number | string;
   minutes: number | string;
   notes: string;

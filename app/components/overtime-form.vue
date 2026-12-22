@@ -58,6 +58,9 @@
         />
       </VField>
     </div>
+    <p class="-mt-3 text-xs text-text-subtle">
+      {{ t("overtime.form.workedHint", { daily: fmtDuration(WORK.dailyMinutes) }) }}
+    </p>
 
     <div
       class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-card border border-border bg-surface-muted px-4 py-4"
@@ -68,7 +71,7 @@
           {{ t("overtime.form.calculated") }}
         </p>
         <p class="mt-1 text-xs text-text-subtle">
-          {{ t("overtime.form.willRecord") }}
+          {{ breakdown ?? t("overtime.form.willRecord") }}
         </p>
       </div>
       <p
@@ -133,8 +136,8 @@ const editId = props.entry?.id ?? null;
 
 const fromEntry = (e: OvertimeEntry): OvertimeFormValues => ({
   date: e.date,
-  hours: Math.floor(e.duration / 60),
-  minutes: e.duration % 60,
+  hours: Math.floor(workedFromOvertime(e.duration, e.date) / 60),
+  minutes: workedFromOvertime(e.duration, e.date) % 60,
   notes: e.notes,
 });
 const blank = (): OvertimeFormValues => ({
@@ -143,14 +146,14 @@ const blank = (): OvertimeFormValues => ({
   minutes: "",
   notes: "",
 });
+const num = (v: unknown) => (v === "" || v == null ? NaN : Number(v));
+
 const initial =
   draft.value && draft.value.editId === editId
     ? draft.value.values
     : props.entry
       ? fromEntry(props.entry)
       : blank();
-
-const num = (v: unknown) => (v === "" || v == null ? NaN : Number(v));
 
 const {
   values,
@@ -178,8 +181,12 @@ const {
         if (!(Number.isInteger(n) && n >= 0 && n <= 59))
           return t("validation.minutesInvalid");
       }
-      const total = (num(f.hours) || 0) * 60 + (num(v) || 0);
-      return total > 0 || t("validation.durationPositive");
+      const worked = (num(f.hours) || 0) * 60 + (num(v) || 0);
+      if (worked <= 0) return t("validation.durationPositive");
+      if (overtimeFromWorked(worked, f.date) > 0) return true;
+      return isDayOff(f.date)
+        ? t("validation.workedPositive")
+        : t("validation.workedUnder", { daily: fmtDuration(WORK.dailyMinutes) });
     },
   },
 });
@@ -193,13 +200,28 @@ watch(values, (v) => (draft.value = { editId, values: { ...v } }), {
   deep: true,
 });
 
-// Re-check the cross-field rule as the dependent input changes.
-watch([hours], () => submitCount.value && validateField("minutes"));
+// The overtime depends on the date too (a day off counts in full), so re-check when it changes.
+watch([date, hours], () => submitCount.value && validateField("minutes"));
+watch(date, () => (hours.value !== "" || minutes.value !== "") && validateField("minutes"));
 
-const preview = computed<number | null>(() => {
+/** Time worked that day, in minutes (null while nothing is typed). */
+const workedMinutes = computed<number | null>(() => {
   if (hours.value === "" && minutes.value === "") return null;
-  const total = (num(hours.value) || 0) * 60 + (num(minutes.value) || 0);
-  return total > 0 ? total : null;
+  return (num(hours.value) || 0) * 60 + (num(minutes.value) || 0);
+});
+
+/** Overtime to record: the time worked above the regular day (all of it on a day off). */
+const preview = computed<number | null>(() => {
+  if (workedMinutes.value == null) return null;
+  const overtime = overtimeFromWorked(workedMinutes.value, date.value);
+  return overtime > 0 ? overtime : null;
+});
+
+const breakdown = computed<string | null>(() => {
+  if (preview.value == null || workedMinutes.value == null) return null;
+  return isDayOff(date.value)
+    ? t("overtime.form.breakdownDayOff", { worked: fmtDuration(workedMinutes.value) })
+    : t("overtime.form.breakdown", { worked: fmtDuration(workedMinutes.value), regular: fmtDuration(WORK.dailyMinutes) });
 });
 
 const saving = ref(false);

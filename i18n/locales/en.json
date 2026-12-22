@@ -59,8 +59,6 @@
     "form": {
       "editTitle": "Edit overtime",
       "date": "Date",
-      "hours": "Hours",
-      "minutes": "Minutes",
       "calculated": "Calculated overtime duration",
       "notes": "Note",
       "save": "Save Overtime",
@@ -72,7 +70,12 @@
       "willRecord": "Will be recorded as an overtime-earned transaction",
       "hoursWord": "hours",
       "minutesWord": "minutes",
-      "notesPlaceholder": "e.g., Release deployment verification"
+      "notesPlaceholder": "e.g., Release deployment verification",
+      "workedHint": "Enter the time you worked that day. Only time above your {daily} day is recorded as overtime (e.g., 7 h 45 min records 45m).",
+      "breakdown": "{worked} worked − {regular} regular day",
+      "breakdownDayOff": "{worked} worked on a day off: all of it counts",
+      "hours": "Hours",
+      "minutes": "Minutes"
     },
     "delete": {
       "title": "Delete this entry?",
@@ -87,6 +90,8 @@
   },
   "validation": {
     "dateRequired": "Choose a date.",
+    "workedUnder": "Enter more than {daily}: only time above your regular day is overtime.",
+    "workedPositive": "Enter a time greater than zero.",
     "hoursInvalid": "Hours must be a whole number from 0 to 24.",
     "minutesInvalid": "Minutes must be a whole number from 0 to 59.",
     "durationPositive": "Enter a duration greater than zero."

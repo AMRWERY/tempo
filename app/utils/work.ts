@@ -78,3 +78,14 @@ export const previousWorkPeriod = (start: string): { start: string; end: string 
   d.setDate(d.getDate() - 1);
   return workPeriod(toISO(d));
 };
+
+const pad2 = (n: number) => String(n).padStart(2, "0");
+
+
+/** Overtime is the time above the regular 7-hour day; on a day off (Fri/Sat) all of it counts. */
+export const overtimeFromWorked = (workedMinutes: number, iso: string): number =>
+  isDayOff(iso) ? workedMinutes : workedMinutes - WORK.dailyMinutes;
+
+/** The hours worked that produce `overtimeMinutes` of overtime on that date (inverse of overtimeFromWorked). */
+export const workedFromOvertime = (overtimeMinutes: number, iso: string): number =>
+  isDayOff(iso) ? overtimeMinutes : overtimeMinutes + WORK.dailyMinutes;
