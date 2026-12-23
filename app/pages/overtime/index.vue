@@ -26,17 +26,14 @@ const doDelete = async () => {
 const editPath = (id: string) => localePath({ name: 'overtime-id', params: { id } });
 
 
+// Only the current work month (22nd–21st) is listed here. When a month ends its entries move out of this
+// list on their own; they stay in Transactions, with a summary line per ended month.
+const today = todayISO();
+const monthEntries = computed(() => store.entries.filter((e) => inWorkPeriod(e.date, today)));
+
 const PER_PAGE = 10;
 const page = ref(1);
-const pagedEntries = computed(() => store.entries.slice((page.value - 1) * PER_PAGE, page.value * PER_PAGE));
-
-const timeRange = (e: (typeof store.entries)[number]) => {
-  if (e.method === "manual") return t("overtime.list.manual");
-  const base = `${e.start} – ${e.end}`;
-  const day = e.overnight ? ` ${t("overtime.list.nextDay")}` : "";
-  const brk = e.breakMin ? ` (${t("overtime.list.break", { m: e.breakMin })})` : "";
-  return base + day + brk;
-};
+const pagedEntries = computed(() => monthEntries.value.slice((page.value - 1) * PER_PAGE, page.value * PER_PAGE));
 </script>
 
 <template>
@@ -68,7 +65,12 @@ const timeRange = (e: (typeof store.entries)[number]) => {
       </div>
 
       <!-- empty -->
-      <VEmptyState v-else-if="!store.entries.length" icon="lucide:clock" :title="t('overtime.empty.title')" :body="t('overtime.empty.body')" />
+      <VEmptyState
+        v-else-if="!monthEntries.length"
+        icon="lucide:clock"
+        :title="store.entries.length ? t('overtime.empty.monthTitle') : t('overtime.empty.title')"
+        :body="store.entries.length ? t('overtime.empty.monthBody') : t('overtime.empty.body')"
+      />
 
       <template v-else>
         <!-- desktop table -->
@@ -127,7 +129,7 @@ const timeRange = (e: (typeof store.entries)[number]) => {
           </li>
         </ul>
 
-        <VPagination v-model="page" :total="store.entries.length" :per-page="PER_PAGE" />
+        <VPagination v-model="page" :total="monthEntries.length" :per-page="PER_PAGE" />
       </template>
     </section>
 

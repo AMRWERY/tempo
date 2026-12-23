@@ -48,7 +48,9 @@
     "reversalNote": "Edits & removals log a reversal in Transactions",
     "empty": {
       "title": "No overtime entries yet",
-      "body": "Add your first entry to start your overtime balance."
+      "body": "Add your first entry to start your overtime balance.",
+      "monthTitle": "No entries this work month yet",
+      "monthBody": "Entries from earlier months are in Transactions."
     },
     "list": {
       "date": "Date",
