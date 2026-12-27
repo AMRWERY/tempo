@@ -1,7 +1,7 @@
 import type { UserProfile } from "~/types";
 import { toSquareAvatar } from "~/utils/image";
 
-/** Name, picture and password live in Supabase Auth (user metadata) and Storage. */
+/** Name and picture live in Supabase Auth (user metadata) and Storage. */
 export const useProfileStore = defineStore("profile", () => {
   const client = useSupabaseClient();
   const user = useSupabaseUser();
@@ -49,19 +49,10 @@ export const useProfileStore = defineStore("profile", () => {
     avatarOverride.value = null;
   }
 
-  /** Re-checks the current password first, so a borrowed session can't change it. Returns false if it is wrong. */
-  async function changePassword(current: string, next: string): Promise<boolean> {
-    const check = await client.auth.signInWithPassword({ email: email.value, password: current });
-    if (check.error) return false;
-    const { error } = await client.auth.updateUser({ password: next });
-    if (error) throw error;
-    return true;
-  }
-
   function reset() {
     nameOverride.value = null;
     avatarOverride.value = undefined;
   }
 
-  return { profile, email, displayName, updateName, uploadAvatar, removeAvatar, changePassword, reset };
+  return { profile, email, displayName, updateName, uploadAvatar, removeAvatar, reset };
 });

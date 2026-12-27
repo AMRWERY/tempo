@@ -19,10 +19,6 @@ export interface LeaveTypeFormValues {
   color: LeaveColor;
 }
 
-export interface LoginFormValues {
-  email: string;
-  password: string;
-}
 
 export interface TransactionFilters {
   search: string;
@@ -31,10 +27,4 @@ export interface TransactionFilters {
 
 export interface ProfileFormValues {
   name: string;
-}
-
-export interface PasswordFormValues {
-  current: string;
-  next: string;
-  confirm: string;
 }

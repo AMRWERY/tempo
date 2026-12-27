@@ -61,6 +61,11 @@ export default defineNuxtConfig({
   pinia: {
     storesDirs: ["./stores/**", "./custom-folder/stores/**"],
   },
+  // the Google sign-in return page runs in the browser only (the session is created there)
+  routeRules: {
+    "/en/auth/callback": { ssr: false },
+    "/ar/auth/callback": { ssr: false },
+  },
   css: ["~/assets/css/tailwind.css"],
   components: [
     {

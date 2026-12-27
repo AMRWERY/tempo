@@ -28,10 +28,5 @@ usePageSeo({ title: () => t("settings.title"), description: () => t("settings.su
         </div>
       </dl>
     </section>
-
-    <section class="enter-up rounded-card border border-border bg-surface p-5 sm:p-6" style="animation-delay: 80ms" aria-labelledby="s-password">
-      <h2 id="s-password" class="text-base font-semibold">{{ t("settings.password.title") }}</h2>
-      <div class="mt-5"><settings-password-form /></div>
-    </section>
   </div>
 </template>
