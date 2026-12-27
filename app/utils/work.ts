@@ -2,12 +2,10 @@
 export const WORK = {
   /** Sun–Thu, 7 hours a day */
   dailyMinutes: 7 * 60,
-  /** 154 hours a month: every minute above it is overtime */
-  monthlyMinutes: 154 * 60,
   /** JS weekdays that are days off (5 = Friday, 6 = Saturday): all work on them is overtime */
   daysOff: [5, 6],
-  /** a work "month" runs from the 22nd to the 21st of the next month (e.g. 22 Nov – 21 Dec) */
-  periodStartDay: 22,
+  /** a work "month" runs from the 21st to the 20th of the next month (e.g. 21 Nov – 20 Dec) */
+  periodStartDay: 21,
   /** vacation entitlement per work year, in days */
   annualLeaveDays: 21,
   /** the work year starts on 13 July and the vacation balance resets then (month is 1-based) */
@@ -27,7 +25,7 @@ const toISO = (d: Date) => {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 };
 
-/** The work month that contains `iso`: from the 22nd to the 21st of the next month (inclusive, YYYY-MM-DD). */
+/** The work month that contains `iso`: from the 21st to the 20th of the next month (inclusive, YYYY-MM-DD). */
 export const workPeriod = (iso: string): { start: string; end: string } => {
   const d = parseISO(iso);
   const startMonth = d.getDate() >= WORK.periodStartDay ? d.getMonth() : d.getMonth() - 1;
@@ -79,13 +77,9 @@ export const previousWorkPeriod = (start: string): { start: string; end: string 
   return workPeriod(toISO(d));
 };
 
-const pad2 = (n: number) => String(n).padStart(2, "0");
-
-
-/** Overtime is the time above the regular 7-hour day; on a day off (Fri/Sat) all of it counts. */
-export const overtimeFromWorked = (workedMinutes: number, iso: string): number =>
-  isDayOff(iso) ? workedMinutes : workedMinutes - WORK.dailyMinutes;
-
-/** The hours worked that produce `overtimeMinutes` of overtime on that date (inverse of overtimeFromWorked). */
-export const workedFromOvertime = (overtimeMinutes: number, iso: string): number =>
-  isDayOff(iso) ? overtimeMinutes : overtimeMinutes + WORK.dailyMinutes;
+/** Minutes to work in the work month that contains `iso`: its working days (Sun–Thu) × the regular day. */
+export const monthlyTarget = (iso: string): { minutes: number; workingDays: number } => {
+  const { start, end } = workPeriod(iso);
+  const days = workingDays(start, end);
+  return { minutes: days * WORK.dailyMinutes, workingDays: days };
+};

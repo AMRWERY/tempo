@@ -26,7 +26,7 @@ const doDelete = async () => {
 const editPath = (id: string) => localePath({ name: 'overtime-id', params: { id } });
 
 
-// Only the current work month (22nd–21st) is listed here. When a month ends its entries move out of this
+// Only the current work month (21st–20th) is listed here. When a month ends its entries move out of this
 // list on their own; they stay in Transactions, with a summary line per ended month.
 const today = todayISO();
 const monthEntries = computed(() => store.entries.filter((e) => inWorkPeriod(e.date, today)));

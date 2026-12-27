@@ -34,7 +34,7 @@ export function useFormat() {
       month: "long",
       year: "numeric",
     }).format(parse(iso));
-  /** "22 Nov – 21 Dec" for the work month containing `iso` */
+  /** "21 Nov – 20 Dec" for the work month containing `iso` */
   const period = (iso: string) => {
     const { start, end } = workPeriod(iso);
     const f = new Intl.DateTimeFormat(tag.value, { day: "numeric", month: "short" });

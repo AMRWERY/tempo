@@ -73,11 +73,9 @@
       "hoursWord": "hours",
       "minutesWord": "minutes",
       "notesPlaceholder": "e.g., Release deployment verification",
-      "workedHint": "Enter the time you worked that day. Only time above your {daily} day is recorded as overtime (e.g., 7 h 45 min records 45m).",
-      "breakdown": "{worked} worked − {regular} regular day",
-      "breakdownDayOff": "{worked} worked on a day off: all of it counts",
       "hours": "Hours",
-      "minutes": "Minutes"
+      "minutes": "Minutes",
+      "extraHint": "Extra time on top of your regular days, for example work on a day off (Fri/Sat). The regular hours are entered on the work-hours card."
     },
     "delete": {
       "title": "Delete this entry?",
@@ -92,8 +90,6 @@
   },
   "validation": {
     "dateRequired": "Choose a date.",
-    "workedUnder": "Enter more than {daily}: only time above your regular day is overtime.",
-    "workedPositive": "Enter a time greater than zero.",
     "hoursInvalid": "Hours must be a whole number from 0 to 24.",
     "minutesInvalid": "Minutes must be a whole number from 0 to 59.",
     "durationPositive": "Enter a duration greater than zero."
@@ -333,18 +329,26 @@
   },
   "work": {
     "title": "Work hours · {month}",
-    "rule": "{daily} a day, Sun–Thu. Every overtime entry counts above the target.",
+    "rule": "{daily} a day, Sun–Thu. Target = working days × {daily}; time above it is overtime.",
     "above": "Above target",
     "dayOff": "Total days off this month",
     "dayOffHint": "This is a day off (Fri/Sat): every hour counts as overtime.",
     "annualTitle": "Annual vacation · {year}",
     "annualLeft": "{n} days left",
     "annualUsed": "{used} used of {total} days",
-    "target": "Monthly target (minimum)"
+    "target": "Monthly target",
+    "targetNote": "{n} working days × {daily}",
+    "worked": "Hours worked this month (Sun–Thu)",
+    "hoursUnit": "h",
+    "minutesUnit": "min",
+    "remaining": "{time} left to reach the target",
+    "reached": "Target reached",
+    "extra": "Extra entries",
+    "total": "Total overtime"
   },
   "statistics": {
     "title": "Statistics",
-    "subtitle": "Compare your work months (22nd to 21st): overtime and vacation days.",
+    "subtitle": "Compare your work months (21st to 20th): overtime and vacation days.",
     "range": "Months to compare",
     "months": "{n} months",
     "thisMonth": "This work month",

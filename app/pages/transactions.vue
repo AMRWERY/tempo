@@ -55,7 +55,7 @@ watch([filters, tab], () => (page.value = 1), { deep: true });
 
 const rangeOptions = ["all", "days7", "days30", "month", "year"].map((v) => ({ value: v, label: t(`transactions.dates.${v}`) }));
 
-// One summary per work month (22nd–21st) that has already ended, newest first. Nothing is deleted:
+// One summary per work month (21st–20th) that has already ended, newest first. Nothing is deleted:
 // the individual transactions stay in the list below.
 const endedMonths = computed(() => {
   const current = workPeriod(todayISO()).start;
