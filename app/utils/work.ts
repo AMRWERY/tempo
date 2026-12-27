@@ -10,6 +10,10 @@ export const WORK = {
   annualLeaveDays: 21,
   /** the work year starts on 13 July and the vacation balance resets then (month is 1-based) */
   yearStart: { month: 7, day: 13 },
+  /** Hubstaff days before this date are ignored everywhere (the list, the total and Statistics) */
+  hubstaffFrom: "2026-12-23",
+  /** individual Hubstaff days to leave out */
+  hubstaffSkip: ["2026-12-24"],
 } as const;
 
 /** Parse YYYY-MM-DD as a local date (no timezone shift). */

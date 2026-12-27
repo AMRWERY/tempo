@@ -15,6 +15,7 @@ export interface MonthStat {
 export function useMonthlyStats(count: MaybeRefOrGetter<number>) {
   const overtime = useOvertimeStore();
   const ledger = useLedgerStore();
+  const hubstaff = useHubstaff();
   const today = todayISO();
 
   return computed<MonthStat[]>(() => {
@@ -30,13 +31,17 @@ export function useMonthlyStats(count: MaybeRefOrGetter<number>) {
 
     return periods.map((p, i) => {
       const inPeriod = overtime.entries.filter((e) => e.date >= p.start && e.date <= p.end);
-      const total = inPeriod.reduce((s, e) => s + e.duration, 0);
+      // Hubstaff days with overtime count too, unless the same date was entered by hand
+      const manual = new Set(inPeriod.map((e) => e.date));
+      const tracked = (hubstaff.days.value ?? []).filter((d) => d.overtime > 0 && d.date >= p.start && d.date <= p.end && !manual.has(d.date));
+      const count = inPeriod.length + tracked.length;
+      const total = inPeriod.reduce((s, e) => s + e.duration, 0) + tracked.reduce((s, d) => s + d.overtime, 0);
       const days = leaveUsed.filter((x) => x.date >= p.start && x.date <= p.end).reduce((s, x) => s + x.amount, 0);
       return {
         ...p,
         overtime: total,
-        entries: inPeriod.length,
-        average: inPeriod.length ? Math.round(total / inPeriod.length) : 0,
+        entries: count,
+        average: count ? Math.round(total / count) : 0,
         vacationDays: Math.max(0, -days),
         current: i === periods.length - 1,
       };

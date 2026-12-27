@@ -8,7 +8,7 @@ usePageSeo({ title: () => t("hubstaff.title"), index: false });
 const hs = useHubstaff();
 const status = await useAsyncData("hubstaff-status", () => hs.loadStatus());
 const connected = hs.connected;
-const days = hs.days;
+const days = computed(() => hs.days.value?.filter((d) => inWorkPeriod(d.date, todayISO())) ?? null);
 const loading = hs.loading;
 const busy = ref(false);
 const load = () => hs.load();
@@ -22,7 +22,7 @@ async function connect() {
   try {
     await $fetch("/api/hubstaff/token", { method: "PUT", body: { token: token.value.trim() } });
     token.value = "";
-    days.value = null;
+    hs.days.value = null;
     await hs.loadStatus();
     toast.success(t("hubstaff.toast.connected"));
   } catch (e) {
@@ -36,7 +36,7 @@ async function disconnect() {
   busy.value = true;
   try {
     await $fetch("/api/hubstaff/token", { method: "DELETE" });
-    days.value = null;
+    hs.days.value = null;
     await hs.loadStatus();
   } catch (e) {
     toast.error(t(errorKey(e)));

@@ -11,6 +11,10 @@ const monthCount = useState<number>("stats-months", () => 6);
 const countOptions = [3, 6, 12];
 const stats = useMonthlyStats(monthCount);
 
+// Days tracked in Hubstaff count as overtime too: load as many months as are being compared.
+const hubstaff = useHubstaff();
+onMounted(() => watch(monthCount, (n) => hubstaff.ensure({ months: n }), { immediate: true }));
+
 const current = computed(() => stats.value[stats.value.length - 1]);
 const previous = computed(() => stats.value[stats.value.length - 2]);
 const hasData = computed(() => stats.value.some((m) => m.overtime > 0 || m.vacationDays > 0));

@@ -30,7 +30,22 @@ const editPath = (id: string) => localePath({ name: 'overtime-id', params: { id 
 // list on their own; they stay in Transactions, with a summary line per ended month.
 const today = todayISO();
 const hubstaff = useHubstaff();
-onMounted(() => hubstaff.ensure());
+// New days arrive by themselves: reload shortly after midnight, and again if the tab wakes up on a later day
+// (a laptop that slept overnight). The reload re-reads Hubstaff and moves the page to the new date and work month.
+onMounted(() => {
+  hubstaff.ensure();
+  const pageDay = todayISO();
+  const reloadIfNewDay = () => todayISO() !== pageDay && reloadNuxtApp();
+  const now = new Date();
+  const nextCheck = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 5).getTime() - now.getTime();
+  const timer = setTimeout(reloadIfNewDay, nextCheck);
+  const onVisible = () => document.visibilityState === "visible" && (reloadIfNewDay() || hubstaff.ensure());
+  document.addEventListener("visibilitychange", onVisible);
+  onBeforeUnmount(() => {
+    clearTimeout(timer);
+    document.removeEventListener("visibilitychange", onVisible);
+  });
+});
 
 interface Row {
   key: string;
@@ -60,6 +75,9 @@ const monthEntries = computed<Row[]>(() => {
   return [...manual, ...tracked].sort((a, b) => b.date.localeCompare(a.date));
 });
 
+// The Actions column only exists while there are hand-entered rows to edit; Hubstaff rows are read-only.
+const hasActions = computed(() => monthEntries.value.some((r) => r.entryId));
+
 const PER_PAGE = 10;
 const page = ref(1);
 const pagedEntries = computed(() => monthEntries.value.slice((page.value - 1) * PER_PAGE, page.value * PER_PAGE));
@@ -73,7 +91,12 @@ const pagedEntries = computed(() => monthEntries.value.slice((page.value - 1) * 
         <p class="mt-1 text-sm text-text-muted">{{ t("overtime.subtitle") }}</p>
       </div>
       <div class="flex items-center gap-2">
-        <VButton :to="localePath('overtime-hubstaff')">
+        <!-- connected: fetch again right here; not connected yet: go to the page where the token is pasted -->
+        <VButton
+          :to="hubstaff.connected.value ? undefined : localePath('overtime-hubstaff')"
+          :loading="hubstaff.loading.value"
+          @click="hubstaff.connected.value && hubstaff.load()"
+        >
           <Icon name="lucide:refresh-cw" aria-hidden="true" />
           <span class="max-sm:sr-only">{{ t("hubstaff.open") }}</span>
         </VButton>
@@ -88,6 +111,17 @@ const pagedEntries = computed(() => monthEntries.value.slice((page.value - 1) * 
 
     <work-hours-card v-if="store.loaded" />
 
+    <div
+      v-if="hubstaff.connected.value && hubstaff.error.value"
+      role="alert"
+      class="flex flex-wrap items-center justify-between gap-3 rounded-card border border-warning/40 bg-warning-soft px-4 py-3 text-sm"
+    >
+      <span>{{ t(hubstaff.error.value) }}</span>
+      <button type="button" class="font-medium text-info hover:underline" :disabled="hubstaff.loading.value" @click="hubstaff.load()">
+        {{ t("hubstaff.retry") }}
+      </button>
+    </div>
+
     <section aria-labelledby="entries-heading" class="flex flex-col gap-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 id="entries-heading" class="text-base font-semibold">{{ t("overtime.entries") }}</h2>
@@ -95,9 +129,29 @@ const pagedEntries = computed(() => monthEntries.value.slice((page.value - 1) * 
       </div>
 
       <!-- loading skeleton (matches final shape) -->
-      <div v-if="!store.loaded" class="flex flex-col gap-2" aria-busy="true">
-        <div v-for="n in 4" :key="n" class="h-14 animate-pulse rounded-control bg-surface-muted" />
-      </div>
+      <template v-if="!store.loaded || hubstaff.loading.value">
+        <div class="hidden overflow-hidden rounded-card border border-border bg-surface lg:block" aria-busy="true">
+          <div class="flex items-center gap-6 bg-surface-muted/60 px-5 py-3.5">
+            <div class="h-3 w-16 animate-pulse rounded bg-surface-muted" />
+            <div class="h-3 w-16 animate-pulse rounded bg-surface-muted" />
+            <div class="ms-auto h-3 w-16 animate-pulse rounded bg-surface-muted" />
+          </div>
+          <div v-for="n in 5" :key="n" class="flex items-center gap-6 border-t border-border px-5 py-4">
+            <div class="h-4 w-28 animate-pulse rounded bg-surface-muted" />
+            <div class="h-4 w-48 animate-pulse rounded bg-surface-muted" />
+            <div class="ms-auto h-4 w-16 animate-pulse rounded bg-surface-muted" />
+          </div>
+        </div>
+        <ul class="flex flex-col gap-3 lg:hidden" aria-busy="true">
+          <li v-for="n in 4" :key="n" class="rounded-card border border-border bg-surface p-4">
+            <div class="flex justify-between gap-3">
+              <div class="h-4 w-28 animate-pulse rounded bg-surface-muted" />
+              <div class="h-4 w-14 animate-pulse rounded bg-surface-muted" />
+            </div>
+            <div class="mt-3 h-3 w-40 animate-pulse rounded bg-surface-muted" />
+          </li>
+        </ul>
+      </template>
 
       <!-- empty -->
       <VEmptyState
@@ -116,7 +170,7 @@ const pagedEntries = computed(() => monthEntries.value.slice((page.value - 1) * 
                 <th scope="col" class="px-5 py-3 text-start font-medium">{{ t("overtime.list.date") }}</th>
                 <th scope="col" class="px-3 py-3 text-start font-medium">{{ t("overtime.list.notes") }}</th>
                 <th scope="col" class="px-3 py-3 text-end font-medium">{{ t("overtime.list.duration") }}</th>
-                <th scope="col" class="px-5 py-3 text-end font-medium">{{ t("overtime.list.actions") }}</th>
+                <th v-if="hasActions" scope="col" class="px-5 py-3 text-end font-medium">{{ t("overtime.list.actions") }}</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-border">
@@ -131,12 +185,11 @@ const pagedEntries = computed(() => monthEntries.value.slice((page.value - 1) * 
                 <td class="numeric whitespace-nowrap px-3 py-3.5 text-end font-semibold" :class="e.duration ? 'text-positive' : 'text-text-subtle'">
                   {{ e.duration ? fmt.signedDuration(e.duration) : t("hubstaff.sync.none") }}
                 </td>
-                <td class="px-5 py-2">
+                <td v-if="hasActions" class="px-5 py-2">
                   <div v-if="e.entryId" class="flex justify-end">
                     <VIconButton icon="lucide:pencil" :label="t('common.edit')" :to="editPath(e.entryId)" />
                     <VIconButton icon="lucide:trash-2" :label="t('common.delete')" danger @click="toDelete = e.entryId" />
                   </div>
-                  <p v-else class="text-end text-xs text-text-subtle">{{ t("hubstaff.row.source") }}</p>
                 </td>
               </tr>
             </tbody>

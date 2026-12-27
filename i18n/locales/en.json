@@ -393,8 +393,8 @@
       "unavailable": "Hubstaff is not reachable right now. Try again in a moment."
     },
     "row": {
-      "note": "Hubstaff · {time} tracked",
-      "source": "From Hubstaff"
-    }
+      "note": "Hubstaff · {time} tracked"
+    },
+    "retry": "Try again"
   }
 }

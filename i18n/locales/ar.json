@@ -393,8 +393,8 @@
       "unavailable": "تعذّر الوصول إلى Hubstaff حاليًا. حاول بعد قليل."
     },
     "row": {
-      "note": "Hubstaff · {time} مسجَّل",
-      "source": "من Hubstaff"
-    }
+      "note": "Hubstaff · {time} مسجَّل"
+    },
+    "retry": "حاول مرة أخرى"
   }
 }
