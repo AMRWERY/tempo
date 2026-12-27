@@ -392,9 +392,9 @@
       "auth": "Hubstaff rejected the token. Create a new one and connect again.",
       "unavailable": "Hubstaff is not reachable right now. Try again in a moment."
     },
-    "overview": {
-      "title": "Tracked in Hubstaff",
-      "refresh": "Refresh"
+    "row": {
+      "note": "Hubstaff · {time} tracked",
+      "source": "From Hubstaff"
     }
   }
 }

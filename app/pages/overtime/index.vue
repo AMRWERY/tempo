@@ -29,7 +29,36 @@ const editPath = (id: string) => localePath({ name: 'overtime-id', params: { id 
 // Only the current work month (21st–20th) is listed here. When a month ends its entries move out of this
 // list on their own; they stay in Transactions, with a summary line per ended month.
 const today = todayISO();
-const monthEntries = computed(() => store.entries.filter((e) => inWorkPeriod(e.date, today)));
+const hubstaff = useHubstaff();
+onMounted(() => hubstaff.ensure());
+
+interface Row {
+  key: string;
+  date: string;
+  notes: string;
+  /** overtime minutes; 0 = none that day */
+  duration: number;
+  /** saved by hand (can be edited/deleted) or read from Hubstaff (read-only) */
+  entryId: string | null;
+}
+
+// Saved entries plus the days tracked in Hubstaff. A date entered by hand wins over the Hubstaff row for that date.
+const monthEntries = computed<Row[]>(() => {
+  const manual = store.entries
+    .filter((e) => inWorkPeriod(e.date, today))
+    .map((e) => ({ key: e.id, date: e.date, notes: e.notes, duration: e.duration, entryId: e.id }));
+  const taken = new Set(manual.map((r) => r.date));
+  const tracked = (hubstaff.days.value ?? [])
+    .filter((d) => !taken.has(d.date) && inWorkPeriod(d.date, today))
+    .map((d) => ({
+      key: "hs-" + d.date,
+      date: d.date,
+      notes: t("hubstaff.row.note", { time: fmt.duration(d.worked) }),
+      duration: Math.max(0, d.overtime),
+      entryId: null,
+    }));
+  return [...manual, ...tracked].sort((a, b) => b.date.localeCompare(a.date));
+});
 
 const PER_PAGE = 10;
 const page = ref(1);
@@ -58,7 +87,6 @@ const pagedEntries = computed(() => monthEntries.value.slice((page.value - 1) * 
     <VFab :label="t('overtime.add')" :to="localePath('overtime-new')" />
 
     <work-hours-card v-if="store.loaded" />
-    <hubstaff-days v-if="store.loaded" />
 
     <section aria-labelledby="entries-heading" class="flex flex-col gap-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -75,8 +103,8 @@ const pagedEntries = computed(() => monthEntries.value.slice((page.value - 1) * 
       <VEmptyState
         v-else-if="!monthEntries.length"
         icon="lucide:clock"
-        :title="store.entries.length ? t('overtime.empty.monthTitle') : t('overtime.empty.title')"
-        :body="store.entries.length ? t('overtime.empty.monthBody') : t('overtime.empty.body')"
+        :title="store.entries.length || hubstaff.days.value?.length ? t('overtime.empty.monthTitle') : t('overtime.empty.title')"
+        :body="store.entries.length || hubstaff.days.value?.length ? t('overtime.empty.monthBody') : t('overtime.empty.body')"
       />
 
       <template v-else>
@@ -94,19 +122,21 @@ const pagedEntries = computed(() => monthEntries.value.slice((page.value - 1) * 
             <tbody class="divide-y divide-border">
               <tr
                 v-for="e in pagedEntries"
-                :key="e.id"
+                :key="e.key"
                 class="transition-colors duration-(--motion-fast) hover:bg-surface-muted/50"
-                :class="{ 'row-flash': store.lastChangedId === e.id }"
+                :class="{ 'row-flash': e.entryId && store.lastChangedId === e.entryId }"
               >
                 <td class="numeric whitespace-nowrap px-5 py-3.5 font-semibold">{{ fmt.date(e.date) }}</td>
                 <td class="max-w-64 truncate px-3 py-3.5 text-text-muted" :title="e.notes">{{ e.notes || "—" }}</td>
-                <td class="numeric whitespace-nowrap px-3 py-3.5 text-end font-semibold text-positive">{{ fmt.signedDuration(e.duration) }}</td>
+                <td class="numeric whitespace-nowrap px-3 py-3.5 text-end font-semibold" :class="e.duration ? 'text-positive' : 'text-text-subtle'">
+                  {{ e.duration ? fmt.signedDuration(e.duration) : t("hubstaff.sync.none") }}
+                </td>
                 <td class="px-5 py-2">
-                  <div class="flex justify-end">
-                    <VIconButton icon="lucide:pencil" :label="t('common.edit')" :to="editPath(e.id)" />
-                
-                    <VIconButton icon="lucide:trash-2" :label="t('common.delete')" danger @click="toDelete = e.id" />
+                  <div v-if="e.entryId" class="flex justify-end">
+                    <VIconButton icon="lucide:pencil" :label="t('common.edit')" :to="editPath(e.entryId)" />
+                    <VIconButton icon="lucide:trash-2" :label="t('common.delete')" danger @click="toDelete = e.entryId" />
                   </div>
+                  <p v-else class="text-end text-xs text-text-subtle">{{ t("hubstaff.row.source") }}</p>
                 </td>
               </tr>
             </tbody>
@@ -117,21 +147,22 @@ const pagedEntries = computed(() => monthEntries.value.slice((page.value - 1) * 
         <ul class="flex flex-col gap-3 lg:hidden">
           <li
             v-for="e in pagedEntries"
-            :key="e.id"
+            :key="e.key"
             class="card-hover rounded-card border border-border bg-surface p-4"
-            :class="{ 'row-flash': store.lastChangedId === e.id }"
+            :class="{ 'row-flash': e.entryId && store.lastChangedId === e.entryId }"
           >
             <div class="flex items-start justify-between gap-3">
               <div>
                 <p class="numeric font-semibold">{{ fmt.date(e.date) }}</p>
               </div>
-              <p class="numeric font-semibold text-positive">{{ fmt.signedDuration(e.duration) }}</p>
+              <p class="numeric font-semibold" :class="e.duration ? 'text-positive' : 'text-text-subtle'">
+                {{ e.duration ? fmt.signedDuration(e.duration) : t("hubstaff.sync.none") }}
+              </p>
             </div>
             <p v-if="e.notes" class="mt-2 text-sm text-text-muted">{{ e.notes }}</p>
-            <div class="mt-2 flex justify-end">
-              <VIconButton icon="lucide:pencil" :label="t('common.edit')" :to="editPath(e.id)" />
-          
-              <VIconButton icon="lucide:trash-2" :label="t('common.delete')" danger @click="toDelete = e.id" />
+            <div v-if="e.entryId" class="mt-2 flex justify-end">
+              <VIconButton icon="lucide:pencil" :label="t('common.edit')" :to="editPath(e.entryId)" />
+              <VIconButton icon="lucide:trash-2" :label="t('common.delete')" danger @click="toDelete = e.entryId" />
             </div>
           </li>
         </ul>

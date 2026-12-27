@@ -392,9 +392,9 @@
       "auth": "رفض Hubstaff الرمز. أنشئ رمزًا جديدًا واربط من جديد.",
       "unavailable": "تعذّر الوصول إلى Hubstaff حاليًا. حاول بعد قليل."
     },
-    "overview": {
-      "title": "المسجَّل في Hubstaff",
-      "refresh": "تحديث"
+    "row": {
+      "note": "Hubstaff · {time} مسجَّل",
+      "source": "من Hubstaff"
     }
   }
 }
