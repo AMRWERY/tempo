@@ -364,5 +364,37 @@
     "empty": "Nothing to compare yet",
     "emptyBody": "Add overtime entries or take a vacation and your months will show up here.",
     "days": "{n} days | {n} day | {n} days"
+  },
+  "hubstaff": {
+    "title": "Hubstaff sync",
+    "subtitle": "Pull the time you tracked in Hubstaff and turn it into overtime entries.",
+    "open": "Sync Hubstaff",
+    "connect": {
+      "title": "Connect Hubstaff",
+      "body": "Create a personal access token at developer.hubstaff.com (Personal access tokens, read-only scope hubstaff:read) and paste it here. It is stored privately in your database and is only used to read your tracked time.",
+      "label": "Personal access token",
+      "action": "Connect"
+    },
+    "sync": {
+      "title": "Tracked time · {month}",
+      "note": "Only time above {daily} counts as overtime (all of it on Fri/Sat).",
+      "fetch": "Fetch from Hubstaff",
+      "empty": "No tracked time found in this period.",
+      "worked": "{time} tracked",
+      "none": "No overtime"
+    },
+    "disconnect": "Disconnect Hubstaff",
+    "toast": {
+      "connected": "Hubstaff connected"
+    },
+    "error": {
+      "token": "Paste your personal access token.",
+      "auth": "Hubstaff rejected the token. Create a new one and connect again.",
+      "unavailable": "Hubstaff is not reachable right now. Try again in a moment."
+    },
+    "overview": {
+      "title": "Tracked in Hubstaff",
+      "refresh": "Refresh"
+    }
   }
 }

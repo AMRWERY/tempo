@@ -15,7 +15,7 @@
         <dt class="text-[11px] text-text-muted">{{ t("work.total") }}</dt>
         <dd class="mt-1 flex items-end justify-between gap-3">
           <span class="numeric text-lg font-bold" :class="total > 0 ? 'text-positive' : ''">{{ fmt.duration(Math.round(shownTotal)) }}</span>
-          <span class="pb-0.5 text-[11px] text-text-subtle">{{ t("overtime.savedEntries", inPeriod.length, { named: { n: fmt.number(inPeriod.length) } }) }}</span>
+          <span class="pb-0.5 text-[11px] text-text-subtle">{{ t("overtime.savedEntries", dayCount, { named: { n: fmt.number(dayCount) } }) }}</span>
         </dd>
       </div>
       <div class="rounded-control border border-border bg-surface-muted/60 px-3 py-2.5">
@@ -42,7 +42,14 @@ const today = todayISO();
 const period = workPeriod(today);
 
 const inPeriod = computed(() => store.entries.filter((e) => inWorkPeriod(e.date, today)));
-const total = computed(() => inPeriod.value.reduce((s, e) => s + e.duration, 0));
+const hubstaff = useHubstaff();
+// Hubstaff days count too, unless the same date was entered by hand (never counted twice)
+const hubstaffDays = computed(() => {
+  const manual = new Set(inPeriod.value.map((e) => e.date));
+  return (hubstaff.days.value ?? []).filter((d) => d.overtime > 0 && !manual.has(d.date) && inWorkPeriod(d.date, today));
+});
+const total = computed(() => inPeriod.value.reduce((s, e) => s + e.duration, 0) + hubstaffDays.value.reduce((s, d) => s + d.overtime, 0));
+const dayCount = computed(() => inPeriod.value.length + hubstaffDays.value.length);
 
 /** Fridays and Saturdays in the current work month. */
 const daysOff = daysOffBetween(period.start, period.end);

@@ -43,15 +43,22 @@ const pagedEntries = computed(() => monthEntries.value.slice((page.value - 1) * 
         <h1 class="text-2xl font-bold leading-tight sm:text-[28px]">{{ t("overtime.title") }}</h1>
         <p class="mt-1 text-sm text-text-muted">{{ t("overtime.subtitle") }}</p>
       </div>
-      <VButton variant="primary" class="max-lg:hidden" :to="localePath('overtime-new')">
-        <Icon name="lucide:plus" aria-hidden="true" />
-        {{ t("overtime.add") }}
-      </VButton>
+      <div class="flex items-center gap-2">
+        <VButton :to="localePath('overtime-hubstaff')">
+          <Icon name="lucide:refresh-cw" aria-hidden="true" />
+          <span class="max-sm:sr-only">{{ t("hubstaff.open") }}</span>
+        </VButton>
+        <VButton variant="primary" class="max-lg:hidden" :to="localePath('overtime-new')">
+          <Icon name="lucide:plus" aria-hidden="true" />
+          {{ t("overtime.add") }}
+        </VButton>
+      </div>
     </div>
     <!-- mobile: floating add button -->
     <VFab :label="t('overtime.add')" :to="localePath('overtime-new')" />
 
     <work-hours-card v-if="store.loaded" />
+    <hubstaff-days v-if="store.loaded" />
 
     <section aria-labelledby="entries-heading" class="flex flex-col gap-3">
       <div class="flex flex-wrap items-center justify-between gap-2">

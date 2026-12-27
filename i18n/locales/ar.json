@@ -364,5 +364,37 @@
     "empty": "لا يوجد ما يمكن مقارنته بعد",
     "emptyBody": "أضف أوفر تايم أو إجازة وستظهر أشهرك هنا.",
     "days": "{n} أيام | يوم واحد | {n} أيام"
+  },
+  "hubstaff": {
+    "title": "مزامنة Hubstaff",
+    "subtitle": "اسحب الوقت الذي سجّلته في Hubstaff وحوّله إلى سجلات أوفر تايم.",
+    "open": "مزامنة Hubstaff",
+    "connect": {
+      "title": "ربط Hubstaff",
+      "body": "أنشئ رمز وصول شخصي من developer.hubstaff.com (Personal access tokens بصلاحية القراءة hubstaff:read فقط) والصقه هنا. يُحفظ بشكل خاص في قاعدة بياناتك ويُستخدم فقط لقراءة وقتك المسجَّل.",
+      "label": "رمز الوصول الشخصي",
+      "action": "ربط"
+    },
+    "sync": {
+      "title": "الوقت المسجَّل · {month}",
+      "note": "يُحتسب أوفر تايم فقط الوقت الزائد عن {daily} (وكل الوقت يوم الجمعة/السبت).",
+      "fetch": "جلب من Hubstaff",
+      "empty": "لا يوجد وقت مسجَّل في هذه الفترة.",
+      "worked": "{time} مسجَّل",
+      "none": "لا أوفر تايم"
+    },
+    "disconnect": "فصل Hubstaff",
+    "toast": {
+      "connected": "تم ربط Hubstaff"
+    },
+    "error": {
+      "token": "الصق رمز الوصول الشخصي.",
+      "auth": "رفض Hubstaff الرمز. أنشئ رمزًا جديدًا واربط من جديد.",
+      "unavailable": "تعذّر الوصول إلى Hubstaff حاليًا. حاول بعد قليل."
+    },
+    "overview": {
+      "title": "المسجَّل في Hubstaff",
+      "refresh": "تحديث"
+    }
   }
 }

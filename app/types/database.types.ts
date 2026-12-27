@@ -44,6 +44,14 @@ export type TransactionRow = {
   reversal_of: string | null;
 };
 
+export type HubstaffConnectionRow = {
+  user_id: string;
+  refresh_token: string;
+  access_token: string | null;
+  access_expires_at: string | null;
+  updated_at: string;
+};
+
 type Insert<Row, Optional extends keyof Row> = Omit<Row, Optional> & Partial<Pick<Row, Optional>>;
 
 export type Database = {
@@ -59,6 +67,12 @@ export type Database = {
         Row: OvertimeEntryRow;
         Insert: Insert<OvertimeEntryRow, "id" | "user_id" | "start_time" | "end_time" | "overnight" | "break_min" | "notes" | "created_at" | "deleted_at">;
         Update: Partial<OvertimeEntryRow>;
+        Relationships: [];
+      };
+      hubstaff_connections: {
+        Row: HubstaffConnectionRow;
+        Insert: Insert<HubstaffConnectionRow, "user_id" | "access_token" | "access_expires_at" | "updated_at">;
+        Update: Partial<HubstaffConnectionRow>;
         Relationships: [];
       };
       transactions: {
