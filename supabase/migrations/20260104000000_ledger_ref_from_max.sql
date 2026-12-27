@@ -4,7 +4,7 @@
 -- ledger_before_insert() built the next reference as "row count + 1". After rows were deleted by hand
 -- (the one-off vacation cleanup), the count fell below the highest reference, so the next insert reused an
 -- existing one and failed with "duplicate" (unique (user_id, ref)). That broke every edit and every new row.
--- Now the next reference is the highest existing number + 1. Gaps in the sequence are fine; clashes are not.
+-- Now the naext reference is the highest existing number + 1. Gaps in the sequence are fine; clashes are not.
 --
 -- Everything else is exactly as in 20260103000000_leave_taken.sql (including the allow_negative exception).
 

@@ -16,7 +16,8 @@ begin
   perform pg_advisory_xact_lock(hashtext(new.user_id::text));
   select coalesce(sum(amount), 0) into bal
     from public.transactions where user_id = new.user_id and balance_key = new.balance_key;
-  select count(*) into n from public.transactions where user_id = new.user_id;
+  select coalesce(max(substring(ref from '^TX-(\d+)$')::integer), 0) into n
+    from public.transactions where user_id = new.user_id;
   new.balance_before := bal;
   new.balance_after := bal + new.amount;
   new.ref := 'TX-' || lpad((n + 1)::text, 5, '0');

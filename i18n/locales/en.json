@@ -75,7 +75,9 @@
       "notesPlaceholder": "e.g., Release deployment verification",
       "hours": "Hours",
       "minutes": "Minutes",
-      "extraHint": "Extra time on top of your regular days, for example work on a day off (Fri/Sat). The regular hours are entered on the work-hours card."
+      "workedHint": "Enter the time you worked that day. Only time above your {daily} day is recorded as overtime (e.g., 7 h 23 min records 23m).",
+      "breakdown": "{worked} worked − {regular} regular day",
+      "breakdownDayOff": "{worked} worked on a day off: all of it counts"
     },
     "delete": {
       "title": "Delete this entry?",
@@ -92,7 +94,9 @@
     "dateRequired": "Choose a date.",
     "hoursInvalid": "Hours must be a whole number from 0 to 24.",
     "minutesInvalid": "Minutes must be a whole number from 0 to 59.",
-    "durationPositive": "Enter a duration greater than zero."
+    "durationPositive": "Enter a duration greater than zero.",
+    "workedUnder": "Enter more than {daily}: only time above your regular day is overtime.",
+    "workedPositive": "Enter a time greater than zero."
   },
   "units": {
     "days": "{n} days | {n} day | {n} days",
@@ -329,21 +333,12 @@
   },
   "work": {
     "title": "Work hours · {month}",
-    "rule": "{daily} a day, Sun–Thu. Target = working days × {daily}; time above it is overtime.",
-    "above": "Above target",
+    "rule": "{daily} a day, Sun–Thu. Only the time above {daily} is overtime; on days off (Fri/Sat) every hour counts.",
     "dayOff": "Total days off this month",
     "dayOffHint": "This is a day off (Fri/Sat): every hour counts as overtime.",
     "annualTitle": "Annual vacation · {year}",
     "annualLeft": "{n} days left",
     "annualUsed": "{used} used of {total} days",
-    "target": "Monthly target",
-    "targetNote": "{n} working days × {daily}",
-    "worked": "Hours worked this month (Sun–Thu)",
-    "hoursUnit": "h",
-    "minutesUnit": "min",
-    "remaining": "{time} left to reach the target",
-    "reached": "Target reached",
-    "extra": "Extra entries",
     "total": "Total overtime"
   },
   "statistics": {

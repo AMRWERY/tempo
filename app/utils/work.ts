@@ -77,9 +77,10 @@ export const previousWorkPeriod = (start: string): { start: string; end: string 
   return workPeriod(toISO(d));
 };
 
-/** Minutes to work in the work month that contains `iso`: its working days (Sun–Thu) × the regular day. */
-export const monthlyTarget = (iso: string): { minutes: number; workingDays: number } => {
-  const { start, end } = workPeriod(iso);
-  const days = workingDays(start, end);
-  return { minutes: days * WORK.dailyMinutes, workingDays: days };
-};
+/** Overtime of one entry: the time above the regular 7-hour day; on a day off (Fri/Sat) all of it counts. */
+export const overtimeFromWorked = (workedMinutes: number, iso: string): number =>
+  isDayOff(iso) ? workedMinutes : workedMinutes - WORK.dailyMinutes;
+
+/** The time worked that produces `overtimeMinutes` of overtime on that date (inverse of overtimeFromWorked). */
+export const workedFromOvertime = (overtimeMinutes: number, iso: string): number =>
+  isDayOff(iso) ? overtimeMinutes : overtimeMinutes + WORK.dailyMinutes;
